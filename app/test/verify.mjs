@@ -23,11 +23,13 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
 
 // ---------- server lifecycle ----------
 let srv = null
+const serverProblems = [] // server-side save errors: must stay empty
 async function startServer() {
   srv = spawn(process.execPath, [path.join(APP, 'dist/server.mjs')], { env: { ...process.env, STUDIO_PORT: String(PORT), STUDIO_DATA: DATA }, stdio: ['ignore', 'pipe', 'pipe'] })
   let early = null
   srv.on('exit', (c) => { early = c })
   srv.stderr.on('data', (d) => process.stdout.write(`[server!] ${d}`))
+  srv.stdout.on('data', (d) => { for (const l of String(d).split('\n')) if (/save failed|rejected malformed/.test(l)) serverProblems.push(l) })
   for (let i = 0; i < 300; i++) {
     if (early !== null) throw new Error(`server exited (${early}) — port ${PORT} in use?`)
     try { if ((await fetch(`${BASE}/health`)).ok) return } catch {}
@@ -200,17 +202,41 @@ const back = await call('apply_diagram', { spec: L1 })
 const post2 = await boxes()
 check('update: removing it again leaves everything else in place', !back.isError && back.body.removed?.includes('search') && !post2.search && !sameBoxes(pre, post2, Object.keys(pre).filter((k) => !['data', 'region'].includes(k))).length)
 
+// A lesson grows a new tier: a NEW group with two new nodes, and an existing node moved into another group.
+const pre3 = await boxes()
+const grow = { ...L1,
+  groups: [...L1.groups, { id: 'async', label: 'Async processing' }],
+  nodes: [...L1.nodes.map((n) => (n.id === 'dns' ? { ...n, group: 'clients' } : n)), { id: 'q2', type: 'queue', label: 'Jobs', tech: 'SQS', group: 'async', step: 5 }, { id: 'wk', type: 'worker', label: 'Worker', group: 'async', step: 5 }],
+  edges: [...L1.edges, { id: 'e-app1-q2', from: 'app1', to: 'q2', label: 'enqueue', async: true, step: 5 }, { id: 'e-q2-wk', from: 'q2', to: 'wk', async: true, step: 5 }] }
+const gr = await call('apply_diagram', { spec: grow })
+const post3 = await boxes()
+const nodeKeys = Object.keys(pre3).filter((k) => !['clients', 'region', 'app', 'data'].includes(k))
+const nonMemberCovered = await page.evaluate(() => {
+  const ed = window.editor, f = ed.getCurrentPageShapes().find((s) => s.meta.elementId === 'async'); if (!f) return ['no async frame']
+  const fb = ed.getShapePageBounds(f.id), kids = new Set(ed.getSortedChildIdsForParent(f.id))
+  return ed.getCurrentPageShapes().filter((s) => s.type === 'icon-node' && !kids.has(s.id)).filter((s) => { const b = ed.getShapePageBounds(s.id); return b.x < fb.maxX && fb.x < b.maxX && b.y < fb.maxY && fb.y < b.maxY }).map((s) => s.meta.elementId ?? 'user card')
+})
+const dnsParent = await page.evaluate(() => { const ed = window.editor, s = ed.getCurrentPageShapes().find((x) => x.meta.elementId === 'dns'); return ed.getShape(s.parentId)?.meta.elementId })
+check('new group: no existing node moves (dns moved into Clients keeps its spot)', !gr.isError && !sameBoxes(pre3, post3, nodeKeys).length && dnsParent === 'clients', sameBoxes(pre3, post3, nodeKeys).join(', ') || `dns in ${dnsParent}`)
+check('new group: its frame holds both new nodes and covers no other card', !(await framesContainChildren(['q2', 'wk'])).length && !nonMemberCovered.length, [...(await framesContainChildren(['q2', 'wk'])), ...nonMemberCovered].join('; '))
+check('new group: no overlaps, no edge through a card', !(await overlapsAll()).length && !(await crossings()).length, [...(await overlapsAll()), ...(await crossings())].join('; '))
+await page.screenshot({ path: path.join(SHOTS, 'update-new-group.png') })
+await call('apply_diagram', { spec: L1 })
+const l1BeforeSwitch = await boxes() // frames stay grown after the revert (grow-only); this is the state to come back to
+
 // A second diagram, switching, highlight, reveal.
 const url = { id: 'url-shortener', title: 'URL shortener', steps: [{ n: 1, title: 'Write path' }, { n: 2, title: 'Read path' }], groups: [],
   nodes: [{ id: 'client', type: 'client', label: 'Client', step: 1 }, { id: 'api', type: 'service', label: 'API', step: 1 }, { id: 'db', type: 'database', label: 'URL store', step: 1 }, { id: 'cache', type: 'cache', label: 'Cache', step: 2 }],
   edges: [{ id: 'e1', from: 'client', to: 'api', step: 1 }, { id: 'e2', from: 'api', to: 'db', label: 'put', step: 1 }, { id: 'e3', from: 'api', to: 'cache', label: 'get', step: 2 }] }
 const u = await call('apply_diagram', { spec: url })
 check('new diagram id: created and opened', !u.isError && u.body.mode === 'fresh' && (await page.textContent('[data-testid=step-panel]')).includes('URL shortener'))
+await waitSaved()
+check('new diagram id: its canvas.json is saved right away', fs.existsSync(path.join(DATA, 'url-shortener', 'canvas.json')))
 const list = (await call('list_diagrams')).body
 check('list_diagrams: both, current = url-shortener', list.diagrams.length === 2 && list.current === 'url-shortener')
 await waitSaved()
 const o = await call('open_diagram', { id: 'L1-master' }); await page.waitForFunction(() => document.querySelector('[data-testid=step-panel]')?.textContent?.includes('HLD Basic'), null, { timeout: 15000 }); await sleep(400)
-check('open_diagram: L1 comes back exactly, user card included', !o.isError && !sameBoxes(post2, await boxes(), Object.keys(post2)).length)
+check('open_diagram: L1 comes back exactly, user card included', !o.isError && !sameBoxes(l1BeforeSwitch, await boxes(), Object.keys(l1BeforeSwitch)).length, sameBoxes(l1BeforeSwitch, await boxes(), Object.keys(l1BeforeSwitch)).join(', '))
 const hl = (await call('highlight', { ids: ['cache', 'nope'] })).body
 check('highlight selects by id and reports missing', hl.ok && hl.missing.join() === 'nope' && (await page.evaluate(() => window.editor.getSelectedShapes().map((s) => s.meta.elementId).join())) === 'cache')
 const rs = (await call('reveal_step', { n: 1 })).body
@@ -254,6 +280,7 @@ check('get_canvas sees the user arrow between the user cards', g2.edges.some((e)
 await page.evaluate(() => window.editor.user.updateUserPreferences({ colorScheme: 'dark' })); await page.evaluate(() => window.fit()); await sleep(300)
 await page.screenshot({ path: path.join(SHOTS, 'chat-dark.png') })
 
+check('server: no rejected or failed saves', !serverProblems.length, serverProblems.join(' | '))
 const realErrors = errors.filter((e) => !/unload is not allowed/.test(e))
 check('no page errors', !realErrors.length, realErrors.join(' | '))
 await mcp.close(); await browser.close(); await stopServer()

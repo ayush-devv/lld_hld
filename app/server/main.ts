@@ -91,9 +91,12 @@ function buildMcp() {
       return text({ drawn: false, stored: true, note: `Saved. The canvas is not open, so it will be laid out and drawn when the user opens ${URL_HINT}.` })
     }
     const prev = store.get(spec.id)
+    // Write the (already validated) spec BEFORE the canvas draws: the canvas saves canvas.json as soon as it has drawn, and the
+    // server only accepts canvas saves for diagrams whose spec exists. The spec is the source of truth either way: if drawing
+    // fails, the next load reconciles the canvas with it.
+    store.putSpec(spec); store.current = spec.id
     const r = await canvasCall('apply_diagram', { spec, canvas: prev?.canvas ?? null })
     if (!r.ok) return text({ drawn: false, errors: r.errors }, true)
-    store.putSpec(spec); store.current = spec.id
     return text({ drawn: true, ...(r.report as object) })
   }))
   s.registerTool('get_canvas', {

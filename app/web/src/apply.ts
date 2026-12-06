@@ -112,13 +112,17 @@ function updateInPlace(editor: Editor, spec: DiagramSpec, layout: Layout, existi
     const placed = new Map<string, B>()
     const pos = (id: string) => placed.get(id) ?? (byEl.get(id) ? editor.getShapePageBounds(byEl.get(id)!.id)! : undefined)
     const all = editor.getCurrentPageBounds()
+    // Frames of OTHER groups are obstacles too: a new node must not land inside a group it doesn't belong to.
+    const ancestors = (g: string | undefined) => { const out = new Set<string>(); for (let cur = g; cur; cur = spec.groups.find((x) => x.id === cur)?.parent) out.add(cur); return out }
+    const frames = spec.groups.filter((g) => byEl.has(g.id)).map((g) => ({ g: g.id, b: editor.getShapePageBounds(sid(spec.id, g.id))! }))
     const fresh = spec.nodes.filter((n) => !byEl.has(n.id)).sort((a, b) => layout.abs.get(a.id)!.x - layout.abs.get(b.id)!.x || layout.abs.get(a.id)!.y - layout.abs.get(b.id)!.y)
     for (const n of fresh) {
       const w = layout.nodes.get(n.id)!.w, h = layout.nodes.get(n.id)!.h
       const nb = spec.edges.flatMap((e) => (e.from === n.id ? [e.to] : e.to === n.id ? [e.from] : [])).find((id) => pos(id))
       const me = layout.abs.get(n.id)!
       const want = nb ? { x: pos(nb)!.x + me.x - layout.abs.get(nb)!.x, y: pos(nb)!.y + me.y - layout.abs.get(nb)!.y } : { x: (all ? all.maxX : 0) + 120, y: all ? all.y : 0 }
-      const at = freeSpot({ ...want, w, h }, taken)
+      const anc = ancestors(n.group)
+      const at = freeSpot({ ...want, w, h }, [...taken, ...frames.filter((f) => !anc.has(f.g)).map((f) => f.b)])
       taken.push(at); placed.set(n.id, at)
       editor.createShape({ id: sid(spec.id, n.id), type: ICON_NODE, x: at.x, y: at.y, props: { w, h, kind: n.type, label: n.label, tech: n.tech ?? '' }, meta: { specId: spec.id, elementId: n.id, step: n.step, until: n.until ?? null } })
       created.push(n.id); touch(n.group)
