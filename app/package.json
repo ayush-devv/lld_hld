@@ -1,0 +1,34 @@
+{
+  "name": "interview-studio",
+  "private": true,
+  "type": "module",
+  "description": "Interview Studio P1: studio server (owns state, MCP tools, persistence) + tldraw canvas",
+  "scripts": {
+    "build:web": "vite build",
+    "build:server": "esbuild server/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/server.mjs --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "build": "npm run build:web && npm run build:server",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/server.mjs",
+    "verify": "node test/verify.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32",
+    "elkjs": "^0.12.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tldraw": "5.7",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

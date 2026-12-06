@@ -1,0 +1,261 @@
+// P1 verifier: real server (built), real canvas in headless Chrome, real MCP client, throwaway data folder.
+// Exit test (PLAN §10 P1) + persistence + stability + MCP. Usage: npm run build && node test/verify.mjs
+import { spawn } from 'node:child_process'
+import fs from 'node:fs'
+import http from 'node:http'
+import os from 'node:os'
+import path from 'node:path'
+import WebSocket from 'ws'
+import { chromium } from 'playwright-core'
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
+
+const here = path.dirname(new URL(import.meta.url).pathname)
+const APP = path.join(here, '..')
+const PORT = Number(process.env.STUDIO_PORT || 4410) // never the user's 4400
+const BASE = `http://127.0.0.1:${PORT}`
+const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-verify-'))
+const SHOTS = path.join(here, 'shots')
+fs.mkdirSync(SHOTS, { recursive: true })
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const failures = []
+const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? `  — ${detail}` : ''}`); if (!ok) failures.push(name) }
+
+// ---------- server lifecycle ----------
+let srv = null
+async function startServer() {
+  srv = spawn(process.execPath, [path.join(APP, 'dist/server.mjs')], { env: { ...process.env, STUDIO_PORT: String(PORT), STUDIO_DATA: DATA }, stdio: ['ignore', 'pipe', 'pipe'] })
+  let early = null
+  srv.on('exit', (c) => { early = c })
+  srv.stderr.on('data', (d) => process.stdout.write(`[server!] ${d}`))
+  for (let i = 0; i < 300; i++) {
+    if (early !== null) throw new Error(`server exited (${early}) — port ${PORT} in use?`)
+    try { if ((await fetch(`${BASE}/health`)).ok) return } catch {}
+    await sleep(100)
+  }
+  throw new Error('server did not come up')
+}
+const stopServer = () => new Promise((r) => { srv.once('exit', r); srv.kill() })
+process.on('exit', () => { srv?.kill(); fs.rmSync(DATA, { recursive: true, force: true }) })
+
+await startServer()
+const browser = await chromium.launch({ channel: 'chrome', headless: true })
+let page
+const errors = []
+async function openPage() {
+  page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 2 })
+  page.on('pageerror', (e) => errors.push(String(e)))
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  await page.goto(BASE)
+  await page.waitForFunction(() => window.studioReady, null, { timeout: 30000 })
+  await sleep(300)
+}
+const waitSaved = () => sleep(1200) // canvas saves 400 ms after the last change
+const readCanvasFile = (id) => JSON.parse(fs.readFileSync(path.join(DATA, id, 'canvas.json'), 'utf8'))
+await openPage()
+
+// ---------- helpers that run in the page ----------
+const boxes = () => page.evaluate(() => {
+  const ed = window.editor, out = {}
+  for (const s of ed.getCurrentPageShapes()) {
+    if (s.type !== 'icon-node' && s.type !== 'frame') continue
+    const b = ed.getShapePageBounds(s.id)
+    out[s.meta.elementId ?? s.id] = [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)]
+  }
+  return out
+})
+const crossings = () => page.evaluate(() => {
+  const ed = window.editor
+  const shown = ed.getCurrentPageShapes().filter((s) => !ed.isShapeHidden(s))
+  const cards = shown.filter((s) => s.type === 'icon-node').map((s) => ({ s, b: ed.getShapePageBounds(s.id) }))
+  const out = []
+  for (const a of shown.filter((s) => s.type === 'spec-edge')) {
+    const pts = a.props.points, ends = new Set([a.props.fromId, a.props.toId])
+    for (const { s, b } of cards) {
+      if (ends.has(s.id)) continue
+      const x0 = b.x + 3, x1 = b.x + b.w - 3, y0 = b.y + 3, y1 = b.y + b.h - 3
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p = pts[i], q = pts[i + 1]
+        if (Math.max(p.x, q.x) > x0 && Math.min(p.x, q.x) < x1 && Math.max(p.y, q.y) > y0 && Math.min(p.y, q.y) < y1) { out.push(`${a.meta.elementId} crosses ${s.meta.elementId ?? 'user card'}`); break }
+      }
+    }
+  }
+  return out
+})
+// Frames must contain the given members (new ones). Members the USER dragged half out stay where the user put them.
+const framesContainChildren = (only) => page.evaluate((only) => {
+  const ed = window.editor, bad = []
+  for (const f of ed.getCurrentPageShapes().filter((s) => s.type === 'frame')) {
+    const fb = ed.getShapePageBounds(f.id)
+    for (const k of ed.getSortedChildIdsForParent(f.id)) {
+      if (!only.includes(ed.getShape(k).meta.elementId)) continue
+      const b = ed.getShapePageBounds(k)
+      if (b.x < fb.x - 0.5 || b.y < fb.y - 0.5 || b.maxX > fb.maxX + 0.5 || b.maxY > fb.maxY + 0.5) bad.push(`${f.meta.elementId} ⊅ ${ed.getShape(k).meta.elementId}`)
+    }
+  }
+  return bad
+}, only)
+const overlapsAll = () => page.evaluate(() => {
+  const ed = window.editor, c = ed.getCurrentPageShapes().filter((s) => s.type === 'icon-node').map((s) => ({ id: s.meta.elementId ?? 'user', b: ed.getShapePageBounds(s.id) }))
+  const out = []
+  for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) { const a = c[i].b, b = c[j].b; if (a.x < b.maxX && b.x < a.maxX && a.y < b.maxY && b.y < a.maxY) out.push(`${c[i].id}/${c[j].id}`) }
+  return out
+})
+const sameBoxes = (a, b, keys) => keys.filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k]))
+
+// ================= A. Exit test: aligned, nothing moves between steps =================
+console.log('\n# A. layout')
+const maxStep = await page.evaluate(() => Number(document.querySelector('[data-testid=step]').max))
+let base = null, moved = [], cross = []
+for (let n = 1; n <= maxStep; n++) {
+  await page.locator('[data-testid=step]').fill(String(n)); await sleep(250)
+  const bx = await boxes(); base ??= bx
+  moved.push(...sameBoxes(base, bx, Object.keys(bx)).map((k) => `step ${n}: ${k}`))
+  cross.push(...(await crossings()).map((c) => `step ${n}: ${c}`))
+  await page.screenshot({ path: path.join(SHOTS, `step-${n}.png`) })
+}
+check('L1 renders at every step with no edge through a card', !cross.length, cross.join('; '))
+check('nothing moves between steps', !moved.length, moved.join('; '))
+check('no overlapping cards', !(await overlapsAll()).length)
+const overlay = await page.evaluate(() => {
+  const ed = window.editor
+  const r = (sel) => { const e = document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height } }
+  const hit = (a, b) => a && b && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+  const covers = []
+  for (const s of ed.getCurrentPageShapes().filter((x) => (x.type === 'icon-node' || x.type === 'frame') && !ed.isShapeHidden(x))) {
+    const b = ed.getShapePageBounds(s.id), tl = ed.pageToScreen({ x: b.x, y: b.y }), br = ed.pageToScreen({ x: b.maxX, y: b.maxY })
+    const box = { x: tl.x, y: tl.y, w: br.x - tl.x, h: br.y - tl.y }
+    for (const sel of ['[data-testid=palette]', '[data-testid=step-panel]', '.tlui-style-panel']) if (hit(box, r(sel))) covers.push(`${sel} covers ${s.meta.elementId}`)
+  }
+  return covers
+})
+check('palette, step panel and style panel cover nothing after fit', !overlay.length, overlay.join('; '))
+
+// Drags: one card, then a whole frame; edges stay attached and clear of cards.
+const drag = (id, dx, dy) => page.evaluate(([id, dx, dy]) => {
+  const ed = window.editor, t = ed.getCurrentPageShapes().find((s) => s.meta.elementId === id)
+  ed.updateShape({ id: t.id, type: t.type, x: t.x + dx, y: t.y + dy })
+  const on = (p, b) => (Math.abs(p.x - b.x) < 1.5 || Math.abs(p.x - b.maxX) < 1.5 || Math.abs(p.y - b.y) < 1.5 || Math.abs(p.y - b.maxY) < 1.5) && p.x >= b.x - 1 && p.x <= b.maxX + 1 && p.y >= b.y - 1 && p.y <= b.maxY + 1
+  return ed.getCurrentPageShapes().filter((s) => s.type === 'spec-edge').filter((e) => !on(e.props.points[0], ed.getShapePageBounds(e.props.fromId)) || !on(e.props.points.at(-1), ed.getShapePageBounds(e.props.toId))).map((e) => e.meta.elementId)
+}, [id, dx, dy])
+for (const [id, dx, dy] of [['app2', 60, 40], ['data', 80, 60]]) {
+  const detached = await drag(id, dx, dy), c = await crossings()
+  check(`drag ${id}: edges attached and clear of cards`, !detached.length && !c.length, [...detached, ...c].join('; '))
+}
+
+// ================= B. Persistence: the server owns the state =================
+console.log('\n# B. persistence')
+await page.locator('[data-testid=step]').fill(String(maxStep))
+await page.click('[data-icon=database]') // the user's own card
+await page.evaluate(() => { const ed = window.editor, s = ed.getSelectedShapes()[0]; ed.updateShape({ id: s.id, type: s.type, x: s.x + 900, y: s.y + 700 }) })
+await page.locator('[data-testid=step]').fill('3'); await waitSaved()
+const before = await boxes()
+const file = readCanvasFile('L1-master')
+const userRecs = Object.values(file.document.store).filter((r) => r.typeName === 'shape' && r.type === 'icon-node' && !r.meta?.specId)
+check('canvas.json on disk has the user card, the dragged nodes and the step', userRecs.length === 1 && file.step === 3, `user cards ${userRecs.length}, step ${file.step}`)
+await page.reload(); await page.waitForFunction(() => window.studioReady, null, { timeout: 30000 }); await sleep(300)
+let after = await boxes()
+check('reload: everything exactly where it was', !sameBoxes(before, after, Object.keys(before)).length && Object.keys(after).length === Object.keys(before).length, sameBoxes(before, after, Object.keys(before)).join(', '))
+check('reload: step restored', (await page.inputValue('[data-testid=step]')) === '3')
+await page.close(); await stopServer(); await startServer(); await openPage()
+after = await boxes()
+check('server restart: everything exactly where it was', !sameBoxes(before, after, Object.keys(before)).length, sameBoxes(before, after, Object.keys(before)).join(', '))
+await page.locator('[data-testid=step]').fill(String(maxStep)); await waitSaved()
+
+// ================= C. MCP tools =================
+console.log('\n# C. MCP')
+const badHost = await new Promise((res) => { const r = http.request({ host: '127.0.0.1', port: PORT, path: '/mcp', method: 'POST', headers: { host: `evil.example:${PORT}`, 'content-type': 'application/json' } }, (x) => res(x.statusCode)); r.on('error', (e) => res(String(e))); r.end('{}') })
+check('MCP rejects a foreign Host header (DNS rebinding)', badHost === 403, `status ${badHost}`)
+const wsTry = (url, origin) => new Promise((res) => { const w = new WebSocket(url, { headers: { origin } }); w.on('open', () => { w.close(); res('open') }); w.on('error', () => res('rejected')) })
+check('canvas WS rejects other origins, even other local ports', (await wsTry(`ws://127.0.0.1:${PORT}/canvas`, 'http://127.0.0.1:5318')) === 'rejected' && (await wsTry(`ws://127.0.0.1:${PORT}/canvas`, 'http://evil.example')) === 'rejected')
+check('canvas WS rejects a wrong path', (await wsTry(`ws://127.0.0.1:${PORT}/x`, BASE)) === 'rejected')
+check('the real canvas is still linked', (await page.textContent('[data-testid=studio-link]')).includes('connected'))
+
+const mcp = new Client({ name: 'verify', version: '0' })
+await mcp.connect(new StreamableHTTPClientTransport(new URL(`${BASE}/mcp`)))
+const call = async (name, args = {}) => { const r = await mcp.callTool({ name, arguments: args }); let body; try { body = JSON.parse(r.content[0].text) } catch { body = r.content[0].text } return { isError: !!r.isError, body } }
+const tools = (await mcp.listTools()).tools.map((t) => t.name).sort()
+check('6 tools', JSON.stringify(tools) === JSON.stringify(['apply_diagram', 'get_canvas', 'highlight', 'list_diagrams', 'open_diagram', 'reveal_step']), tools.join(', '))
+
+const g = (await call('get_canvas')).body
+check('get_canvas: L1 graph + the user card', g.diagram.id === 'L1-master' && g.nodes.filter((n) => n.source === 'tutor').length === 14 && g.nodes.filter((n) => n.source === 'user').length === 1, `${g.nodes.length} nodes`)
+
+const L1 = JSON.parse(fs.readFileSync(path.join(DATA, 'L1-master', 'spec.json'), 'utf8'))
+const bad = await call('apply_diagram', { spec: { ...L1, edges: [...L1.edges, { id: 'x', from: 'app1', to: 'nope', step: 1 }] } })
+check('bad spec: fixable errors, nothing changes', bad.isError && bad.body.errors?.some((e) => e.code === 'dangling_edge') && !sameBoxes(after, await boxes(), Object.keys(after)).length)
+
+// Stability: Claude adds a node to the existing lesson. Nothing that exists may move — including the user's dragged nodes and card.
+const pre = await boxes()
+const plus = { ...L1, nodes: [...L1.nodes, { id: 'search', type: 'search', label: 'Search index', tech: 'OpenSearch', group: 'data', step: 5 }],
+  edges: [...L1.edges, { id: 'e-app1-search', from: 'app1', to: 'search', label: 'query', step: 5 }] }
+const up = await call('apply_diagram', { spec: plus })
+const post = await boxes()
+const movedByUpdate = sameBoxes(pre, post, Object.keys(pre).filter((k) => !['data', 'region'].includes(k)))
+check('update: existing nodes (and the user card) do not move', !up.isError && up.body.mode === 'update' && !movedByUpdate.length, movedByUpdate.join(', ') || `created ${up.body.created}`)
+check('update: new node placed with no overlap and no edge through a card', !!post.search && !(await overlapsAll()).length && !(await crossings()).length, (await crossings()).join('; '))
+const inFrame = await page.evaluate(() => { const ed = window.editor, s = ed.getCurrentPageShapes().find((x) => x.meta.elementId === 'search'); return ed.getShape(s.parentId)?.meta.elementId })
+check('update: the new node sits inside its group frame, fully', inFrame === 'data' && !(await framesContainChildren(['search'])).length, `parent ${inFrame} ${(await framesContainChildren(['search'])).join('; ')}`)
+await page.screenshot({ path: path.join(SHOTS, 'update-added-search.png') })
+const back = await call('apply_diagram', { spec: L1 })
+const post2 = await boxes()
+check('update: removing it again leaves everything else in place', !back.isError && back.body.removed?.includes('search') && !post2.search && !sameBoxes(pre, post2, Object.keys(pre).filter((k) => !['data', 'region'].includes(k))).length)
+
+// A second diagram, switching, highlight, reveal.
+const url = { id: 'url-shortener', title: 'URL shortener', steps: [{ n: 1, title: 'Write path' }, { n: 2, title: 'Read path' }], groups: [],
+  nodes: [{ id: 'client', type: 'client', label: 'Client', step: 1 }, { id: 'api', type: 'service', label: 'API', step: 1 }, { id: 'db', type: 'database', label: 'URL store', step: 1 }, { id: 'cache', type: 'cache', label: 'Cache', step: 2 }],
+  edges: [{ id: 'e1', from: 'client', to: 'api', step: 1 }, { id: 'e2', from: 'api', to: 'db', label: 'put', step: 1 }, { id: 'e3', from: 'api', to: 'cache', label: 'get', step: 2 }] }
+const u = await call('apply_diagram', { spec: url })
+check('new diagram id: created and opened', !u.isError && u.body.mode === 'fresh' && (await page.textContent('[data-testid=step-panel]')).includes('URL shortener'))
+const list = (await call('list_diagrams')).body
+check('list_diagrams: both, current = url-shortener', list.diagrams.length === 2 && list.current === 'url-shortener')
+await waitSaved()
+const o = await call('open_diagram', { id: 'L1-master' }); await page.waitForFunction(() => document.querySelector('[data-testid=step-panel]')?.textContent?.includes('HLD Basic'), null, { timeout: 15000 }); await sleep(400)
+check('open_diagram: L1 comes back exactly, user card included', !o.isError && !sameBoxes(post2, await boxes(), Object.keys(post2)).length)
+const hl = (await call('highlight', { ids: ['cache', 'nope'] })).body
+check('highlight selects by id and reports missing', hl.ok && hl.missing.join() === 'nope' && (await page.evaluate(() => window.editor.getSelectedShapes().map((s) => s.meta.elementId).join())) === 'cache')
+const rs = (await call('reveal_step', { n: 1 })).body
+const visible = await page.evaluate(() => window.editor.getCurrentPageShapes().filter((s) => s.type === 'icon-node' && s.meta.specId && !window.editor.isShapeHidden(s)).length)
+check('reveal_step(1)', rs.ok && visible > 0 && visible < 14, `${visible} visible`)
+await page.locator('[data-testid=step]').fill(String(maxStep))
+await page.selectOption('[data-testid=diagram-picker]', 'url-shortener')
+await page.waitForFunction(() => document.querySelector('[data-testid=step-panel]')?.textContent?.includes('URL shortener'), null, { timeout: 15000 })
+check('diagram picker switches diagrams', true)
+
+// Canvas closed: the spec is stored and drawn when the canvas opens.
+await page.close(); await sleep(300)
+const chat = { id: 'chat', title: 'Chat app', steps: [{ n: 1, title: 'Core' }], groups: [{ id: 'svc', label: 'Services' }],
+  nodes: [{ id: 'mob', type: 'mobile', label: 'Mobile', step: 1 }, { id: 'ws', type: 'gateway', label: 'WS gateway', group: 'svc', step: 1 }, { id: 'msg', type: 'service', label: 'Message svc', group: 'svc', step: 1 }, { id: 'q', type: 'queue', label: 'Fan-out', step: 1 }, { id: 'store', type: 'database', label: 'Messages', tech: 'Cassandra', step: 1 }],
+  edges: [{ id: 'a', from: 'mob', to: 'ws', label: 'WebSocket', step: 1 }, { id: 'b', from: 'ws', to: 'msg', step: 1 }, { id: 'c', from: 'msg', to: 'q', async: true, step: 1 }, { id: 'd', from: 'msg', to: 'store', label: 'write', step: 1 }] }
+const st = await call('apply_diagram', { spec: chat })
+check('canvas closed: spec stored, not drawn yet', !st.isError && st.body.stored === true && st.body.drawn === false)
+check('canvas closed: get_canvas says the canvas is not open', /canvas is not open/.test((await call('get_canvas')).body))
+await openPage()
+check('opening the canvas draws the stored diagram', (await page.textContent('[data-testid=step-panel]')).includes('Chat app') && !(await overlapsAll()).length && !(await crossings()).length)
+await page.screenshot({ path: path.join(SHOTS, 'chat-drawn-on-open.png') })
+
+// ================= D. The user's own drawing: native arrows bind and follow =================
+console.log('\n# D. user drawing')
+const userDraw = await page.evaluate(() => {
+  const ed = window.editor
+  const ids = ['shape:ua', 'shape:ub']
+  ed.createShape({ id: ids[0], type: 'icon-node', x: 1500, y: 0, props: { w: 132, h: 104, kind: 'cache', label: 'Mine', tech: '' } })
+  ed.createShape({ id: ids[1], type: 'icon-node', x: 1800, y: 0, props: { w: 132, h: 104, kind: 'worker', label: 'Mine 2', tech: '' } })
+  const arrow = 'shape:user-arrow'
+  ed.createShape({ id: arrow, type: 'arrow', x: 0, y: 0, props: { start: { x: 1500, y: 0 }, end: { x: 1800, y: 0 } } })
+  for (const [terminal, to] of [['start', ids[0]], ['end', ids[1]]]) ed.createBinding({ type: 'arrow', fromId: arrow, toId: to, props: { terminal, normalizedAnchor: { x: 0.5, y: 0.5 }, isExact: false, isPrecise: false, snap: 'none' } })
+  const b0 = JSON.stringify(ed.getShapePageBounds(arrow))
+  ed.updateShape({ id: ids[1], type: 'icon-node', x: 1900, y: 150 })
+  return { bindings: ed.getBindingsFromShape(arrow, 'arrow').length, followed: b0 !== JSON.stringify(ed.getShapePageBounds(arrow)) }
+})
+check('user arrow binds to user cards and follows a drag', userDraw.bindings === 2 && userDraw.followed)
+const g2 = (await call('get_canvas')).body
+check('get_canvas sees the user arrow between the user cards', g2.edges.some((e) => e.source === 'user' && e.from && e.to))
+
+await page.evaluate(() => window.editor.user.updateUserPreferences({ colorScheme: 'dark' })); await page.evaluate(() => window.fit()); await sleep(300)
+await page.screenshot({ path: path.join(SHOTS, 'chat-dark.png') })
+
+const realErrors = errors.filter((e) => !/unload is not allowed/.test(e))
+check('no page errors', !realErrors.length, realErrors.join(' | '))
+await mcp.close(); await browser.close(); await stopServer()
+console.log(failures.length ? `\n${failures.length} FAILED: ${failures.join('; ')}` : '\nALL PASS')
+process.exit(failures.length ? 1 : 0)
