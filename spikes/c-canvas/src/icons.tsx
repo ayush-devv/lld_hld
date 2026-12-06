@@ -21,6 +21,23 @@ export const CATEGORY: Record<IconType, { color: string; tint: string }> = {
   external: { color: '#cbd5e1', tint: '#23262d' },
 }
 
+// Light theme: Excalidraw's open-color palette (stroke, fill). Picked by the user on 7 Dec ("the diff is just dark and light").
+export const CATEGORY_LIGHT: Record<IconType, { color: string; tint: string }> = {
+  client: { color: '#495057', tint: '#f1f3f5' }, mobile: { color: '#495057', tint: '#f1f3f5' }, external: { color: '#495057', tint: '#f8f9fa' },
+  dns: { color: '#6741d9', tint: '#f3f0ff' }, cdn: { color: '#6741d9', tint: '#f3f0ff' },
+  lb: { color: '#1971c2', tint: '#e7f5ff' }, gateway: { color: '#1971c2', tint: '#e7f5ff' },
+  service: { color: '#2f9e44', tint: '#ebfbee' }, server: { color: '#2f9e44', tint: '#ebfbee' }, worker: { color: '#2f9e44', tint: '#ebfbee' },
+  database: { color: '#e8590c', tint: '#fff4e6' }, replica: { color: '#e8590c', tint: '#fff4e6' }, search: { color: '#e8590c', tint: '#fff4e6' },
+  cache: { color: '#e03131', tint: '#fff5f5' }, queue: { color: '#c2255c', tint: '#fff0f6' }, blob: { color: '#f08c00', tint: '#fff9db' },
+}
+export const paletteOf = (kind: IconType, dark: boolean) => (dark ? CATEGORY : CATEGORY_LIGHT)[kind]
+
+// UI chrome colours per theme (panels, labels, edges).
+export const CHROME = {
+  dark: { panel: '#1b1d22ee', border: '#2c2f36', text: '#e6e8ec', muted: '#8b93a1', pill: '#16181d', pillText: '#c3c8d1' },
+  light: { panel: '#ffffffee', border: '#dee2e6', text: '#212529', muted: '#868e96', pill: '#ffffff', pillText: '#495057' },
+}
+
 const P: Record<IconType, ReactElement> = {
   client: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></>,
   mobile: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>,
@@ -40,9 +57,9 @@ const P: Record<IconType, ReactElement> = {
   external: <><path d="M14 3h7v7M21 3l-9 9" /><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" /></>,
 }
 
-export function Icon({ type, size = 30 }: { type: IconType; size?: number }) {
+export function Icon({ type, size = 30, color }: { type: IconType; size?: number; color?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={CATEGORY[type].color}
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color ?? CATEGORY[type].color}
       strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">{P[type]}</svg>
   )
 }

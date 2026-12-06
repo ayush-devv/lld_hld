@@ -100,7 +100,7 @@ await page.evaluate(() => {
 })
 await page.waitForTimeout(300)
 await page.screenshot({ path: `${out}/detail-100pct.png` })
-await page.evaluate(() => { window.editor.zoomToFit({ animation: { duration: 0 } }) })
+await page.evaluate(() => { window.fit() })
 const fresh = await page.evaluate(() => window.editor.getSnapshot())
 
 // Drag tests. Edge endpoints must sit on their nodes' borders after (1) dragging one node, (2) dragging a whole frame.
@@ -176,9 +176,15 @@ const userDraw = await page.evaluate(() => {
 })
 console.log('user-draw', JSON.stringify(userDraw))
 if (userDraw.error || userDraw.bindings !== 2 || !userDraw.followed) failures.push(`user-draw: ${JSON.stringify(userDraw)}`)
-await page.evaluate(() => { window.editor.selectNone(); window.editor.zoomToFit({ animation: { duration: 0 } }) })
+await page.evaluate(() => { window.editor.selectNone(); window.fit() })
 await page.waitForTimeout(300)
 await page.screenshot({ path: `${out}/user-drawn.png` })
+
+// Dark theme shot of the fresh diagram (default is light): same layout, theme only.
+await page.evaluate((snap) => { window.editor.loadSnapshot(snap); window.editor.selectNone(); window.editor.user.updateUserPreferences({ colorScheme: 'dark' }); window.fit() }, fresh)
+await page.waitForTimeout(400)
+await page.screenshot({ path: `${out}/step-5-dark.png` })
+await page.evaluate(() => window.editor.user.updateUserPreferences({ colorScheme: 'light' }))
 
 if (report.overlaps.length) failures.push(`overlaps: ${report.overlaps.join(', ')}`)
 if (logs.length) console.log('console errors:\n ' + logs.join('\n '))

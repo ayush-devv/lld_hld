@@ -2,6 +2,7 @@
 // so some cut through nodes). Points are in page space (shape sits at 0,0 on the page).
 // When endpoints move, rerouteEdges() rewrites the points: translate the ELK route if both ends moved
 // together (frame drag) and it is still clear; otherwise route around every card (route.ts).
+import { CHROME } from './icons'
 import { crossesAny, routeAround } from './route'
 import { Polyline2d, ShapeUtil, SVGContainer, T, Vec, type Editor, type RecordProps, type TLShape, type TLShapeId } from 'tldraw'
 
@@ -45,18 +46,20 @@ export class SpecEdgeShapeUtil extends ShapeUtil<SpecEdgeShape> {
   }
 
   component(shape: SpecEdgeShape) {
-    const { points, label, labelAt, dashed, color } = shape.props
+    const { points, label, labelAt, dashed } = shape.props
     if (points.length < 2) return null
     const d = roundedPath(points, 8)
     const head = arrowHead(points[points.length - 2], points[points.length - 1])
+    const dark = this.editor.user.getIsDarkMode(), ui = dark ? CHROME.dark : CHROME.light
+    const color = dark ? shape.props.color : dashed ? '#7950f2' : '#868e96' // stored colours are tuned for dark
     return (
       <SVGContainer style={{ overflow: 'visible' }}>
         <path d={d} fill="none" stroke={color} strokeWidth={1.5} strokeDasharray={dashed ? '6 5' : undefined} strokeLinejoin="round" />
         <path d={head} fill={color} />
         {label && labelAt && (
           <g transform={`translate(${labelAt.x}, ${labelAt.y})`}>
-            <rect x={-(label.length * 6.2 + 12) / 2} y={-9} width={label.length * 6.2 + 12} height={18} rx={9} fill="#16181d" stroke="#2c2f36" />
-            <text textAnchor="middle" dominantBaseline="central" fill="#c3c8d1" fontSize={11} fontFamily="Inter, -apple-system, system-ui, sans-serif">{label}</text>
+            <rect x={-(label.length * 6.2 + 12) / 2} y={-9} width={label.length * 6.2 + 12} height={18} rx={9} fill={ui.pill} stroke={ui.border} />
+            <text textAnchor="middle" dominantBaseline="central" fill={ui.pillText} fontSize={11} fontFamily="Inter, -apple-system, system-ui, sans-serif">{label}</text>
           </g>
         )}
       </SVGContainer>

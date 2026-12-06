@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { createShapeId, getArrowInfo, Tldraw, useValue, type Editor, type TLShape } from 'tldraw'
-import { applySpec, maxStepOf, report$, spec$, step$ } from './apply'
+import { applySpec, fitToFreeArea, maxStepOf, report$, spec$, step$ } from './apply'
 import { registerEdgeRerouting, SpecEdgeShapeUtil } from './EdgeShape'
 import { ICON_NODE, IconNodeShapeUtil } from './IconNodeShape'
-import { CATEGORY, Icon } from './icons'
+import { CHROME, Icon, paletteOf } from './icons'
 import { ICON_TYPES, type IconType } from './spec/types'
 import { connectStudio } from './studioLink'
 
@@ -21,11 +21,14 @@ export function App() {
   const [editor, setEditor] = useState<Editor | null>(null)
 
   const [link, setLink] = useState<'connected' | 'offline' | 'off'>('offline')
+  const dark = useValue('dark', () => editor?.user.getIsDarkMode() ?? false, [editor])
 
   const onMount = async (editor: Editor) => {
     window.editor = editor
     ;(window as any).getArrowInfo = getArrowInfo // verifier uses it to count edge-through-node crossings
-    editor.user.updateUserPreferences({ colorScheme: 'dark' })
+    ;(window as any).fit = () => fitToFreeArea(editor) // verifier: the app's own overlay-aware fit
+    // Light by default (user's pick, 7 Dec); ?theme=dark for dark. tldraw's menu toggle flips everything live.
+    editor.user.updateUserPreferences({ colorScheme: new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light' })
     setEditor(editor)
     registerEdgeRerouting(editor) // before the early return, so edges still follow drags after a reload
     connectStudio(editor, setLink) // spike d: Claude's MCP tool calls arrive here
@@ -38,14 +41,15 @@ export function App() {
   return (
     <div style={{ position: 'fixed', inset: 0 }}>
       <Tldraw shapeUtils={[IconNodeShapeUtil, SpecEdgeShapeUtil]} getShapeVisibility={visibility} onMount={(e) => { void onMount(e) }} />
-      <StepPanel link={link} />
-      {editor && <IconPalette editor={editor} />}
+      <StepPanel link={link} dark={dark} />
+      {editor && <IconPalette editor={editor} dark={dark} />}
     </div>
   )
 }
 
 // The Claude-link status lives in the panel header (a corner badge collided with tldraw's license badge).
-function StepPanel({ link }: { link: 'connected' | 'offline' | 'off' }) {
+function StepPanel({ link, dark }: { link: 'connected' | 'offline' | 'off'; dark: boolean }) {
+  const ui = dark ? CHROME.dark : CHROME.light
   const report = useValue('report', () => report$.get(), [])
   const step = useValue('step', () => step$.get(), [])
   const spec = useValue('spec', () => spec$.get(), [])
@@ -54,25 +58,26 @@ function StepPanel({ link }: { link: 'connected' | 'offline' | 'off' }) {
   return (
     <div data-testid="step-panel" style={{
       position: 'absolute', left: '50%', bottom: 64, transform: 'translateX(-50%)', zIndex: 1000,
-      background: '#1b1d22ee', color: '#e6e8ec', border: '1px solid #2c2f36', borderRadius: 12,
+      background: ui.panel, color: ui.text, border: `1px solid ${ui.border}`, borderRadius: 12,
       padding: '10px 14px', font: '13px Inter, system-ui, sans-serif', minWidth: 460, pointerEvents: 'all',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <b>{spec.title}</b>
         <span data-testid="studio-link" title="Connection to the studio server (Claude's canvas tools)" style={{ marginLeft: 'auto', fontSize: 11,
-          color: link === 'connected' ? '#4ade80' : '#8b93a1' }}>● Claude link: {link}</span>
-        <span style={{ color: '#8b93a1' }}>step {step}/{maxStep}</span>
+          color: link === 'connected' ? (dark ? '#4ade80' : '#2f9e44') : ui.muted }}>● Claude link: {link}</span>
+        <span style={{ color: ui.muted }}>step {step}/{maxStep}</span>
       </div>
       <input type="range" min={1} max={maxStep} value={step} onChange={(e) => step$.set(Number(e.target.value))}
         style={{ width: '100%', margin: '8px 0 4px' }} data-testid="step" />
       <div>{title}</div>
-      <div style={{ color: '#8b93a1', fontSize: 11, marginTop: 4, whiteSpace: 'pre-wrap' }}>{report}</div>
+      <div style={{ color: ui.muted, fontSize: 11, marginTop: 4, whiteSpace: 'pre-wrap' }}>{report}</div>
     </div>
   )
 }
 
 // "You draw" half: drop any icon card at the viewport centre, then connect cards with tldraw's arrow tool (A).
-function IconPalette({ editor }: { editor: Editor }) {
+function IconPalette({ editor, dark }: { editor: Editor; dark: boolean }) {
+  const ui = dark ? CHROME.dark : CHROME.light
   const add = (kind: IconType) => {
     const c = editor.getViewportPageBounds().center
     const label = kind[0].toUpperCase() + kind.slice(1)
@@ -84,13 +89,13 @@ function IconPalette({ editor }: { editor: Editor }) {
   return (
     <div data-testid="palette" style={{
       position: 'absolute', left: 12, top: 72, zIndex: 1000, display: 'grid', gridTemplateColumns: 'repeat(2, 40px)', gap: 6,
-      background: '#1b1d22ee', border: '1px solid #2c2f36', borderRadius: 12, padding: 8, pointerEvents: 'all',
+      background: ui.panel, border: `1px solid ${ui.border}`, borderRadius: 12, padding: 8, pointerEvents: 'all',
     }}>
       {ICON_TYPES.map((k) => (
         <button key={k} title={k} data-icon={k} onClick={() => add(k)} style={{
-          width: 40, height: 40, borderRadius: 8, border: '1px solid #2c2f36', background: CATEGORY[k].tint,
+          width: 40, height: 40, borderRadius: 8, border: `1px solid ${ui.border}`, background: paletteOf(k, dark).tint,
           display: 'grid', placeItems: 'center', cursor: 'pointer', padding: 0,
-        }}><Icon type={k} size={22} /></button>
+        }}><Icon type={k} size={22} color={paletteOf(k, dark).color} /></button>
       ))}
     </div>
   )

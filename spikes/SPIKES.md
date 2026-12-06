@@ -7,7 +7,7 @@ Throwaway code. Each spike is judged against the exit test in PLAN.md §10. Star
 | (a) `claude` in xterm.js via node-pty | **Plumbing passes; real login still to check (user)** | `a-pty/smoke.js` gets a real TTY. Server + browser terminal built |
 | (b) Safe injection while busy or in a dialog | **Logic passes 7/7; real-claude adversarial test still to run (user)** | `node a-pty/selftest.js` |
 | (c) tldraw + ELK, dense L1 diagram, every step | **Passes; look approved by the user 7 Dec ("perfect"). Drag-reroute gap fixed 7 Dec** (19 single-node drags, 0 crossings) | `c-canvas/shots/*.png`, `cd c-canvas && npm run build && npm run preview` + `npm run verify` |
-| (c2) Same L1 diagram in Excalidraw (clean mode), for a side-by-side look test | **Built 7 Dec; waiting for the user's pick** | `c2-excalidraw/shots/excalidraw-{light,dark}.png` vs `c-canvas/shots/step-5.png` |
+| (c2) Same L1 diagram in Excalidraw (clean mode), for a side-by-side look test | **Decided 7 Dec: stay on tldraw, light theme by default.** User: "the diff is just the dark and the light mode" | `c2-excalidraw/shots/excalidraw-{light,dark}.png` vs `c-canvas/shots/step-5.png` |
 | (d) Claude calls a studio MCP tool → canvas updates | **Plumbing passes 17/17 with a real MCP client; the real-Claude call is folded into your (a) run** | `node d-mcp/selftest.mjs`, `d-mcp/shots/url-shortener-*.png` |
 | (e) Our UserPromptSubmit hook alongside lean-ctx's | **Ready; graded in the combined run** (see "Combined run") | `node check-run.mjs` |
 | (f) Our skills win over global `interview-mentor` / `excalidraw` | **Ready; graded in the combined run**. Stub skills `studio-tutor` / `studio-draw` + project CLAUDE.md in `a-pty/workspace` | `node check-run.mjs` |
@@ -194,3 +194,8 @@ What switching would cost:
 - **Step reveal.** There is no visibility API, so steps mean rebuilding the scene, or using opacity.
 - Text is measured when created, so fonts must load first (the first shots clipped "Mobile app" → "Mobile apr").
 - **Gains:** no license key or watermark, a very familiar UI, and a clean light look by default.
+
+**Outcome:** the user saw that the difference was only light vs dark. tldraw stays (nested frames, one-shape cards,
+our routing). It gets a **light theme by default**, with Excalidraw's open-color palette and thin full-colour borders; dark stays
+available. Our colours follow tldraw's own theme switch (menu → dark mode), and `?theme=dark` forces dark. The verifier passes in light
+and also shoots `step-5-dark.png`.

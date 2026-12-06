@@ -97,6 +97,8 @@ broken diagrams never reach you.
   - an official MIT **agent starter kit** with validated actions to borrow from
 - **License:** not open source. Free on localhost in development. For daily personal use we take the free
   **hobby key** (small "made with tldraw" watermark + telemetry).
+- **Theme (decided 7 Dec):** light by default, using Excalidraw's open-color palette (the user found it cleaner, and spike c2 showed
+  the only difference was light vs dark). Dark is still available through tldraw's theme toggle.
 - **Fallback:** Excalidraw (MIT), if the license is ever a problem. Our graph + layout layers don't depend on the
   engine, so switching only rewrites the element mapping.
 - **Rejected:**
