@@ -25,7 +25,7 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
 let srv = null
 const serverProblems = [] // server-side save errors: must stay empty
 async function startServer() {
-  srv = spawn(process.execPath, [path.join(APP, 'dist/server.mjs')], { env: { ...process.env, STUDIO_PORT: String(PORT), STUDIO_DATA: DATA }, stdio: ['ignore', 'pipe', 'pipe'] })
+  srv = spawn(process.execPath, [path.join(APP, 'dist/server.mjs')], { env: { ...process.env, STUDIO_PORT: String(PORT), STUDIO_DATA: DATA, CLAUDE_BIN: path.join(here, 'fake-claude.mjs') }, stdio: ['ignore', 'pipe', 'pipe'] })
   let early = null
   srv.on('exit', (c) => { early = c })
   srv.stderr.on('data', (d) => process.stdout.write(`[server!] ${d}`))
@@ -276,6 +276,55 @@ const userDraw = await page.evaluate(() => {
 check('user arrow binds to user cards and follows a drag', userDraw.bindings === 2 && userDraw.followed)
 const g2 = (await call('get_canvas')).body
 check('get_canvas sees the user arrow between the user cards', g2.edges.some((e) => e.source === 'user' && e.from && e.to))
+
+// ================= E. One screen: the Claude panel next to the canvas (fake claude, same plumbing) =================
+console.log('\n# E. Claude panel')
+const termText = () => page.evaluate(() => { const b = window.claudeTerm?.buffer.active; if (!b) return ''; let s = ''; for (let i = 0; i < b.length; i++) { const l = b.getLine(i); s += (l.isWrapped || !i ? '' : '\n') + l.translateToString(true) } return s + '\n' }) // wrapped rows joined
+const waitTerm = async (re, ms = 15000) => { for (let t = 0; t < ms; t += 200) { const s = await termText(); if (re.test(s)) return s; await sleep(200) } return await termText() }
+const pill = () => page.getAttribute('[data-testid=claude-state]', 'data-state')
+const layout = await page.evaluate(() => { const r = (s) => document.querySelector(s)?.getBoundingClientRect(); const c = r('[data-testid=canvas-pane]'), p = r('[data-testid=claude-panel]'); return c && p && { canvasRight: c.right, panelLeft: p.left, panelW: p.width } })
+check('one screen: canvas left, Claude panel right', !!layout && layout.panelLeft >= layout.canvasRight && layout.panelW >= 340, JSON.stringify(layout))
+const banner = await waitTerm(/FAKE CLAUDE/)
+check('claude starts in the panel with studio tools via --mcp-config (strict) and pre-allowed', /strict=true tools=6 allow=mcp__studio__\*/.test(banner), banner.split('\n').find((l) => l.includes('FAKE')) ?? 'no banner')
+for (let t = 0; t < 50 && (await pill()) !== 'idle'; t++) await sleep(200)
+check('SessionStart hook (hook.sh + token) → ready', (await pill()) === 'idle', await pill())
+
+await page.evaluate(() => { const ed = window.editor; ed.select(ed.getCurrentPageShapes().find((s) => s.meta.elementId === 'mob').id) })
+await sleep(300)
+const chip = await page.locator('[data-testid=ask-chip]').first().textContent()
+check('Ask chips name the selected node', chip === 'Explain Mobile in this design', chip)
+await page.locator('[data-testid=ask-chip]').first().click()
+await waitTerm(/PROMPT: Explain Mobile/)
+await page.fill('[data-testid=ask-input]', 'second question'); await page.press('[data-testid=ask-input]', 'Enter')
+await sleep(300)
+const busyPill = await page.textContent('[data-testid=claude-state]')
+check('an Ask while Claude is busy is queued, not typed in', (await pill()) === 'busy' && /1 queued/.test(busyPill), busyPill)
+const t2 = await waitTerm(/PROMPT: second question/, 20000)
+const ctxLine = t2.split('\n').find((l) => l.startsWith('CONTEXT:')) ?? ''
+check('every prompt carries the canvas context (diagram, step, selection)', /diagram "Chat app" \(id chat\) · step 1\/1 "Core" · selected: mob "Mobile" \(mobile\)/.test(ctxLine), ctxLine)
+const iAns = t2.indexOf('ANSWER: done (29'), iSecond = t2.indexOf('PROMPT: second question')
+check('the queued Ask goes in only after Claude finished (Stop + quiet)', iAns >= 0 && iSecond > iAns && !t2.includes('[ignored: busy]'), `answer@${iAns} second@${iSecond}`)
+await waitTerm(/ANSWER: done \(15/, 20000)
+
+await page.click('[data-testid=claude-term]'); await sleep(150)
+const toolBefore = await page.evaluate(() => window.editor.getCurrentToolId())
+await page.keyboard.type('ar'); await sleep(400)
+const toolAfter = await page.evaluate(() => window.editor.getCurrentToolId())
+check('typing in the terminal reaches Claude, not tldraw shortcuts', toolBefore === toolAfter && /> ar\s*$/m.test(await termText()), `tool ${toolBefore}→${toolAfter}`)
+await page.screenshot({ path: path.join(SHOTS, 'one-screen.png') })
+
+const postStatus = (p, headers = {}) => fetch(`${BASE}${p}`, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: '{}' }).then((r) => r.status)
+check('hooks need the token', (await postStatus('/hook/Stop')) === 403 && (await postStatus('/hook/Stop', { 'x-studio-token': 'nope' })) === 403)
+check('foreign-origin POSTs to /mcp and /hook are refused', (await postStatus('/mcp', { origin: 'http://evil.example' })) === 403 && (await postStatus('/hook/Stop', { origin: 'http://evil.example' })) === 403)
+check('terminal WS rejects other origins', (await wsTry(`ws://127.0.0.1:${PORT}/pty`, 'http://127.0.0.1:5318')) === 'rejected' && (await wsTry(`ws://127.0.0.1:${PORT}/pty`, 'http://evil.example')) === 'rejected')
+
+const canvasW = async () => page.evaluate(() => document.querySelector('[data-testid=canvas-pane]').getBoundingClientRect().width)
+const w0 = await canvasW()
+await page.click('[data-testid=claude-panel] button[title="Hide the Claude panel"]'); await sleep(300)
+const w1 = await canvasW()
+await page.click('[data-testid=claude-open]'); await sleep(500)
+const replay = await waitTerm(/ANSWER: done \(15/, 5000)
+check('panel hides (canvas goes full width) and comes back with its history', w1 > w0 + 300 && (await canvasW()) === w0 && /PROMPT: second question/.test(replay), `${w0} → ${w1} → ${await canvasW()}`)
 
 await page.evaluate(() => window.editor.user.updateUserPreferences({ colorScheme: 'dark' })); await page.evaluate(() => window.fit()); await sleep(300)
 await page.screenshot({ path: path.join(SHOTS, 'chat-dark.png') })

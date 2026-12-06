@@ -35,6 +35,16 @@ export function connectStudio(editor: Editor, onStatus: (s: Status) => void) {
   const stopDoc = editor.store.listen(scheduleSave, { scope: 'document' })
   const stopStep = react('save step', () => { step$.get(); scheduleSave() })
 
+  // Push what the user is looking at (diagram, step, selection) so every prompt to Claude carries it (UserPromptSubmit hook).
+  let lastCtx = ''
+  const pushContext = () => {
+    const str = JSON.stringify(contextOf(editor))
+    if (str === lastCtx || ws?.readyState !== 1) return
+    lastCtx = str
+    ws.send(`{"type":"context","context":${str}}`)
+  }
+  const stopCtx = react('push context', pushContext)
+
   async function open(d: Diagram): Promise<ApplyResult> {
     saveNow() // flush the diagram we are leaving
     currentId$.set(d.id)
@@ -59,7 +69,7 @@ export function connectStudio(editor: Editor, onStatus: (s: Status) => void) {
 
   const connect = () => {
     ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/canvas`)
-    ws.onopen = () => onStatus('connected')
+    ws.onopen = () => { onStatus('connected'); lastCtx = ''; pushContext() }
     ws.onclose = () => { onStatus('offline'); if (!stopped) setTimeout(connect, 2000) }
     ws.onmessage = (ev) => {
       const msg = JSON.parse(ev.data as string)
@@ -81,7 +91,7 @@ export function connectStudio(editor: Editor, onStatus: (s: Status) => void) {
   connect()
   return {
     openRequest: (id: string) => { saveNow(); ws?.send(JSON.stringify({ type: 'open_request', id })) },
-    stop: () => { stopped = true; saveNow(); stopDoc(); stopStep(); ws?.close() },
+    stop: () => { stopped = true; saveNow(); stopDoc(); stopStep(); stopCtx(); ws?.close() },
   }
 }
 
@@ -116,6 +126,18 @@ const diagramsHave = (id: string) => diagrams$.get().some((d) => d.id === id)
 
 const meta = (s: TLShape) => s.meta as { specId?: string; elementId?: string }
 const idOf = (s: TLShape) => meta(s).elementId ?? s.id
+
+/** A selected shape as Claude and the Ask chips see it: element id, label, kind. */
+export function describe(s: TLShape): { id: string; label?: string; kind: string } {
+  const p = s.props as { label?: string; name?: string; kind?: string }
+  const label = (s.type === ICON_NODE || s.type === SPEC_EDGE ? p.label : s.type === 'frame' ? p.name : extractText(s)) || undefined
+  return { id: idOf(s), label, kind: s.type === ICON_NODE ? p.kind! : s.type === SPEC_EDGE ? 'edge' : s.type }
+}
+export function contextOf(editor: Editor) {
+  const spec = spec$.get(), step = step$.get()
+  return { diagram: currentId$.get() || undefined, title: spec.title, step, maxStep: maxStepOf(spec), stepTitle: spec.steps.find((s) => s.n === step)?.title,
+    selected: editor.getSelectedShapes().map(describe) }
+}
 function resolveId(editor: Editor, id: string): TLShapeId | undefined {
   return editor.getCurrentPageShapes().find((s) => idOf(s) === id || s.id === id)?.id
 }

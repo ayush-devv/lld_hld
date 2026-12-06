@@ -5,15 +5,19 @@
   "description": "Interview Studio P1: studio server (owns state, MCP tools, persistence) + tldraw canvas",
   "scripts": {
     "build:web": "vite build",
-    "build:server": "esbuild server/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/server.mjs --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "build:server": "esbuild server/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/server.mjs --external:node-pty --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
     "build": "npm run build:web && npm run build:server",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "start": "node dist/server.mjs",
-    "verify": "node test/verify.mjs"
+    "verify": "node test/verify.mjs",
+    "postinstall": "chmod +x node_modules/node-pty/prebuilds/darwin-*/spawn-helper 2>/dev/null || true"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
     "elkjs": "^0.12.2",
+    "node-pty": "^1.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tldraw": "5.7",

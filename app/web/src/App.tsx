@@ -6,6 +6,10 @@ import { ICON_NODE, IconNodeShapeUtil } from './IconNodeShape'
 import { CHROME, Icon, paletteOf } from './icons'
 import { ICON_TYPES, type IconType } from '../../shared/types'
 import { connectStudio, currentId$, diagrams$, type Status } from './link'
+import { ClaudePanel } from './ClaudePanel'
+
+const CLAUDE = new URLSearchParams(location.search).get('claude') !== 'off' // ?claude=off: canvas only (no Claude started)
+const savedWidth = () => Math.min(Math.max(Number(localStorage.getItem('studio.panelWidth')) || Math.round(window.innerWidth * 0.4), 340), window.innerWidth - 400)
 
 // Reveal by step: tldraw re-evaluates this reactively when step$ changes. Nothing moves.
 function visibility(shape: TLShape) {
@@ -23,6 +27,16 @@ export function App() {
   const [link, setLink] = useState<Status>('offline')
   const studio = useRef<ReturnType<typeof connectStudio> | null>(null)
   const dark = useValue('dark', () => editor?.user.getIsDarkMode() ?? false, [editor])
+  const [width, setWidth] = useState(savedWidth)
+  const [open, setOpen] = useState(() => localStorage.getItem('studio.panelOpen') !== '0')
+  const togglePanel = (v: boolean) => { setOpen(v); localStorage.setItem('studio.panelOpen', v ? '1' : '0') }
+  const startDrag = (e: React.PointerEvent) => {
+    e.preventDefault()
+    const move = (ev: PointerEvent) => setWidth(Math.min(Math.max(window.innerWidth - ev.clientX, 340), window.innerWidth - 400))
+    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); setWidth((w) => { localStorage.setItem('studio.panelWidth', String(w)); return w }) }
+    addEventListener('pointermove', move); addEventListener('pointerup', up)
+  }
+  const ui = dark ? CHROME.dark : CHROME.light
 
   const onMount = async (editor: Editor) => {
     window.editor = editor
@@ -38,10 +52,26 @@ export function App() {
   }
 
   return (
-    <div style={{ position: 'fixed', inset: 0 }}>
-      <Tldraw shapeUtils={[IconNodeShapeUtil, SpecEdgeShapeUtil]} getShapeVisibility={visibility} onMount={(e) => { void onMount(e) }} />
-      <StepPanel link={link} dark={dark} onOpen={(id) => studio.current?.openRequest(id)} />
-      {editor && <IconPalette editor={editor} dark={dark} />}
+    // One screen: the canvas (left) and Claude (right), a draggable divider between them.
+    <div style={{ position: 'fixed', inset: 0, display: 'flex' }}>
+      <div data-testid="canvas-pane" style={{ position: 'relative', flex: 1, minWidth: 0 }}>
+        <Tldraw shapeUtils={[IconNodeShapeUtil, SpecEdgeShapeUtil]} getShapeVisibility={visibility} onMount={(e) => { void onMount(e) }} />
+        <StepPanel link={link} dark={dark} onOpen={(id) => studio.current?.openRequest(id)} />
+        {editor && <IconPalette editor={editor} dark={dark} />}
+        {CLAUDE && !open && (
+          <button data-testid="claude-open" onClick={() => togglePanel(true)} title="Show Claude" style={{
+            position: 'absolute', right: 0, top: '45%', zIndex: 1000, writingMode: 'vertical-rl', padding: '12px 6px', cursor: 'pointer',
+            background: ui.panel, color: ui.text, border: `1px solid ${ui.border}`, borderRight: 0, borderRadius: '8px 0 0 8px', font: '12px Inter, system-ui, sans-serif',
+          }}>⟨ Claude</button>
+        )}
+      </div>
+      {CLAUDE && editor && open && <>
+        <div data-testid="splitter" onPointerDown={startDrag} title="Drag to resize"
+          style={{ width: 5, cursor: 'col-resize', background: ui.border, flex: 'none' }} />
+        <div style={{ width, flex: 'none', minWidth: 0 }}>
+          <ClaudePanel editor={editor} dark={dark} onCollapse={() => togglePanel(false)} />
+        </div>
+      </>}
     </div>
   )
 }
@@ -63,15 +93,15 @@ function StepPanel({ link, dark, onOpen }: { link: Status; dark: boolean; onOpen
       padding: '10px 14px', font: '13px Inter, system-ui, sans-serif', minWidth: 460, pointerEvents: 'all',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <b>{spec.title}</b>
+        <b style={{ whiteSpace: 'nowrap' }}>{spec.title}</b>
         {list.length > 1 && (
           <select data-testid="diagram-picker" value={current} onChange={(e) => onOpen(e.target.value)} title="Open another saved diagram"
             style={{ background: 'transparent', color: ui.muted, border: `1px solid ${ui.border}`, borderRadius: 6, font: 'inherit', fontSize: 11, padding: '1px 4px' }}>
             {list.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
           </select>
         )}
-        <span data-testid="studio-link" title="Connection to the studio server (Claude's canvas tools)" style={{ marginLeft: 'auto', fontSize: 11,
-          color: link === 'connected' ? (dark ? '#4ade80' : '#2f9e44') : ui.muted }}>● Claude link: {link}</span>
+        <span data-testid="studio-link" title="Canvas link to the studio server (saving, and Claude's canvas tools)" style={{ marginLeft: 'auto', fontSize: 11,
+          color: link === 'connected' ? (dark ? '#4ade80' : '#2f9e44') : ui.muted }}>● {link}</span>
         <span style={{ color: ui.muted }}>step {step}/{maxStep}</span>
       </div>
       <input type="range" min={1} max={maxStep} value={step} onChange={(e) => step$.set(Number(e.target.value))}

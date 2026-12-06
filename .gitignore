@@ -9,3 +9,4 @@ shots-test/
 **/.claude/settings.local.json
 # plugin eval run output
 **/evals/results/
+app/test/shots/smoke-real.png
