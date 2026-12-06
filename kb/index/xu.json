@@ -1,0 +1,175 @@
+{
+ "id": "xu",
+ "repo": "liquidslr/system-design-notes",
+ "fetchedAt": "2026-12-06",
+ "entries": [
+  {
+   "ch": 1,
+   "title": "Scaling",
+   "folder": "01. Scaling",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/01.%20Scaling"
+  },
+  {
+   "ch": 2,
+   "title": "Back Of the Envelope Estimation",
+   "folder": "02. Back Of the Envelope Estimation",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/02.%20Back%20Of%20the%20Envelope%20Estimation"
+  },
+  {
+   "ch": 3,
+   "title": "System Design Framework",
+   "folder": "03. System Design Framework",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/03.%20System%20Design%20Framework"
+  },
+  {
+   "ch": 4,
+   "title": "Rate Limiter",
+   "folder": "04. Rate Limiter",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/04.%20Rate%20Limiter"
+  },
+  {
+   "ch": 5,
+   "title": "Consistent Hashing",
+   "folder": "05. Consistent Hashing",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/05.%20Consistent%20Hashing"
+  },
+  {
+   "ch": 6,
+   "title": "Key-Value Store",
+   "folder": "06. Key-Value Store",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/06.%20Key-Value%20Store"
+  },
+  {
+   "ch": 7,
+   "title": "Unique-Id Generator",
+   "folder": "07. Unique-Id Generator",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/07.%20Unique-Id%20Generator"
+  },
+  {
+   "ch": 8,
+   "title": "URL Shortener",
+   "folder": "08. URL Shortener",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/08.%20URL%20Shortener"
+  },
+  {
+   "ch": 9,
+   "title": "Web Crawler",
+   "folder": "09. Web Crawler",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/09.%20Web%20Crawler"
+  },
+  {
+   "ch": 10,
+   "title": "Notification System",
+   "folder": "10. Notification System",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/10.%20Notification%20System"
+  },
+  {
+   "ch": 11,
+   "title": "News Feed System",
+   "folder": "11. News Feed System",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/11.%20News%20Feed%20System"
+  },
+  {
+   "ch": 12,
+   "title": "Chat System",
+   "folder": "12. Chat System",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/12.%20Chat%20System"
+  },
+  {
+   "ch": 13,
+   "title": "Search Autocomplete",
+   "folder": "13. Search Autocomplete",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/13.%20Search%20Autocomplete"
+  },
+  {
+   "ch": 14,
+   "title": "Youtube",
+   "folder": "14. Youtube",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/14.%20Youtube"
+  },
+  {
+   "ch": 15,
+   "title": "Google Drive",
+   "folder": "15. Google Drive",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/15.%20Google%20Drive"
+  },
+  {
+   "ch": 16,
+   "title": "Proximity Service",
+   "folder": "16. Proximity Service",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/16.%20Proximity%20Service"
+  },
+  {
+   "ch": 17,
+   "title": "Nearby Friends",
+   "folder": "17. Nearby Friends",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/17.%20Nearby%20Friends"
+  },
+  {
+   "ch": 18,
+   "title": "Google Maps",
+   "folder": "18. Google Maps",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/18.%20Google%20Maps"
+  },
+  {
+   "ch": 19,
+   "title": "Distributed Message Queue",
+   "folder": "19. Distributed Message Queue",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/19.%20Distributed%20Message%20Queue"
+  },
+  {
+   "ch": 20,
+   "title": "Metrics Monitoring and Alerting System",
+   "folder": "20. Metrics Monitoring and Alerting System",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/20.%20Metrics%20Monitoring%20and%20Alerting%20System"
+  },
+  {
+   "ch": 21,
+   "title": "Ad Click Event Aggregation",
+   "folder": "21. Ad Click Event Aggregation",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/21.%20Ad%20Click%20Event%20Aggregation"
+  },
+  {
+   "ch": 22,
+   "title": "Hotel Reservation System",
+   "folder": "22. Hotel Reservation System",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/22.%20Hotel%20Reservation%20System"
+  },
+  {
+   "ch": 23,
+   "title": "Distributed Email Service",
+   "folder": "23. Distributed Email Service",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/23.%20Distributed%20Email%20Service"
+  },
+  {
+   "ch": 24,
+   "title": "S3-like Object Storage",
+   "folder": "24. S3-like Object Storage",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/24.%20S3-like%20Object%20Storage"
+  },
+  {
+   "ch": 25,
+   "title": "Real-time Gaming Leaderboard",
+   "folder": "25. Real-time Gaming Leaderboard",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/25.%20Real-time%20Gaming%20Leaderboard"
+  },
+  {
+   "ch": 26,
+   "title": "Payment System",
+   "folder": "26. Payment System",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/26.%20Payment%20System"
+  },
+  {
+   "ch": 27,
+   "title": "Digital Wallet",
+   "folder": "27.  Digital Wallet",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/27.%20%20Digital%20Wallet"
+  },
+  {
+   "ch": 28,
+   "title": "Stock Exchange",
+   "folder": "28. Stock Exchange",
+   "url": "https://github.com/liquidslr/system-design-notes/tree/main/28.%20Stock%20Exchange"
+  }
+ ]
+}

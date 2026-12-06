@@ -1,0 +1,572 @@
+{
+ "id": "algomaster-hld",
+ "repo": "ashishps1/awesome-system-design-resources",
+ "fetchedAt": "2026-12-06",
+ "entries": [
+  {
+   "title": "Scalability",
+   "section": "Core Concepts",
+   "url": "https://algomaster.io/learn/system-design/scalability"
+  },
+  {
+   "title": "Availability",
+   "section": "Core Concepts",
+   "url": "https://algomaster.io/learn/system-design/availability"
+  },
+  {
+   "title": "Reliability",
+   "section": "Core Concepts",
+   "url": "https://algomaster.io/learn/system-design/reliability"
+  },
+  {
+   "title": "SPOF",
+   "section": "Core Concepts",
+   "url": "https://algomaster.io/learn/system-design/single-point-of-failure-spof"
+  },
+  {
+   "title": "Latency vs Throughput vs Bandwidth",
+   "section": "Core Concepts",
+   "url": "https://algomaster.io/learn/system-design/latency-vs-throughput"
+  },
+  {
+   "title": "Consistent Hashing",
+   "section": "Core Concepts",
+   "url": "https://algomaster.io/learn/system-design/consistent-hashing"
+  },
+  {
+   "title": "CAP Theorem",
+   "section": "Core Concepts",
+   "url": "https://algomaster.io/learn/system-design/cap-theorem"
+  },
+  {
+   "title": "Failover",
+   "section": "Core Concepts",
+   "url": "https://www.druva.com/glossary/what-is-a-failover-definition-and-related-faqs"
+  },
+  {
+   "title": "Fault Tolerance",
+   "section": "Core Concepts",
+   "url": "https://www.cockroachlabs.com/blog/what-is-fault-tolerance/"
+  },
+  {
+   "title": "OSI Model",
+   "section": "Networking Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/osi"
+  },
+  {
+   "title": "IP Addresses",
+   "section": "Networking Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/ip-address"
+  },
+  {
+   "title": "Domain Name System (DNS)",
+   "section": "Networking Fundamentals",
+   "url": "https://blog.algomaster.io/p/how-dns-actually-works"
+  },
+  {
+   "title": "Proxy vs Reverse Proxy",
+   "section": "Networking Fundamentals",
+   "url": "https://blog.algomaster.io/p/proxy-vs-reverse-proxy-explained"
+  },
+  {
+   "title": "HTTP/HTTPS",
+   "section": "Networking Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/http-https"
+  },
+  {
+   "title": "TCP vs UDP",
+   "section": "Networking Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/tcp-vs-udp"
+  },
+  {
+   "title": "Load Balancing",
+   "section": "Networking Fundamentals",
+   "url": "https://blog.algomaster.io/p/load-balancing-algorithms-explained-with-code"
+  },
+  {
+   "title": "Checksums",
+   "section": "Networking Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/checksums"
+  },
+  {
+   "title": "APIs",
+   "section": "API Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/what-is-an-api"
+  },
+  {
+   "title": "API Gateway",
+   "section": "API Fundamentals",
+   "url": "https://blog.algomaster.io/p/what-is-an-api-gateway"
+  },
+  {
+   "title": "REST vs GraphQL",
+   "section": "API Fundamentals",
+   "url": "https://blog.algomaster.io/p/rest-vs-graphql"
+  },
+  {
+   "title": "WebSockets",
+   "section": "API Fundamentals",
+   "url": "https://blog.algomaster.io/p/websockets"
+  },
+  {
+   "title": "Webhooks",
+   "section": "API Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/webhooks"
+  },
+  {
+   "title": "Idempotency",
+   "section": "API Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/idempotency"
+  },
+  {
+   "title": "Rate limiting",
+   "section": "API Fundamentals",
+   "url": "https://blog.algomaster.io/p/rate-limiting-algorithms-explained-with-code"
+  },
+  {
+   "title": "API Design",
+   "section": "API Fundamentals",
+   "url": "https://abdulrwahab.medium.com/api-architecture-best-practices-for-designing-rest-apis-bf907025f5f"
+  },
+  {
+   "title": "Databases Types",
+   "section": "Database Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/database-types"
+  },
+  {
+   "title": "ACID Transactions",
+   "section": "Database Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/acid-transactions"
+  },
+  {
+   "title": "SQL vs NoSQL",
+   "section": "Database Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/sql-vs-nosql"
+  },
+  {
+   "title": "Database Scaling",
+   "section": "Database Fundamentals",
+   "url": "https://blog.algomaster.io/p/system-design-how-to-scale-a-database"
+  },
+  {
+   "title": "Database Indexes",
+   "section": "Database Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/indexing"
+  },
+  {
+   "title": "Database Partitioning",
+   "section": "Database Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/database-partitioning"
+  },
+  {
+   "title": "Database Sharding",
+   "section": "Database Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/sharding"
+  },
+  {
+   "title": "Database Replication",
+   "section": "Database Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/database-replication"
+  },
+  {
+   "title": "Bloom Filters",
+   "section": "Database Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/bloom-filters"
+  },
+  {
+   "title": "Caching 101",
+   "section": "Caching Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/what-is-caching"
+  },
+  {
+   "title": "Caching Strategies",
+   "section": "Caching Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/caching-strategies"
+  },
+  {
+   "title": "Cache Eviction Policies",
+   "section": "Caching Fundamentals",
+   "url": "https://blog.algomaster.io/p/7-cache-eviction-strategies"
+  },
+  {
+   "title": "Distributed Caching",
+   "section": "Caching Fundamentals",
+   "url": "https://blog.algomaster.io/p/distributed-caching"
+  },
+  {
+   "title": "Content Delivery Network (CDN)",
+   "section": "Caching Fundamentals",
+   "url": "https://algomaster.io/learn/system-design/content-delivery-network-cdn"
+  },
+  {
+   "title": "Pub/Sub",
+   "section": "Asynchronous Communication",
+   "url": "https://algomaster.io/learn/system-design/pub-sub"
+  },
+  {
+   "title": "Message Queues",
+   "section": "Asynchronous Communication",
+   "url": "https://algomaster.io/learn/system-design/message-queues"
+  },
+  {
+   "title": "Message Brokers",
+   "section": "Asynchronous Communication",
+   "url": "https://algomaster.io/learn/system-design/message-brokers"
+  },
+  {
+   "title": "Change Data Capture (CDC)",
+   "section": "Asynchronous Communication",
+   "url": "https://algomaster.io/learn/system-design/change-data-capture-cdc"
+  },
+  {
+   "title": "HeartBeats",
+   "section": "Distributed System and Microservices",
+   "url": "https://blog.algomaster.io/p/heartbeats-in-distributed-systems"
+  },
+  {
+   "title": "Service Discovery",
+   "section": "Distributed System and Microservices",
+   "url": "https://blog.algomaster.io/p/service-discovery-in-distributed-systems"
+  },
+  {
+   "title": "Consensus Algorithms",
+   "section": "Distributed System and Microservices",
+   "url": "https://medium.com/@sourabhatta1819/consensus-in-distributed-system-ac79f8ba2b8c"
+  },
+  {
+   "title": "Distributed Locking",
+   "section": "Distributed System and Microservices",
+   "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html"
+  },
+  {
+   "title": "Gossip Protocol",
+   "section": "Distributed System and Microservices",
+   "url": "http://highscalability.com/blog/2023/7/16/gossip-protocol-explained.html"
+  },
+  {
+   "title": "Circuit Breaker",
+   "section": "Distributed System and Microservices",
+   "url": "https://medium.com/geekculture/design-patterns-for-microservices-circuit-breaker-pattern-276249ffab33"
+  },
+  {
+   "title": "Disaster Recovery",
+   "section": "Distributed System and Microservices",
+   "url": "https://cloud.google.com/learn/what-is-disaster-recovery"
+  },
+  {
+   "title": "Distributed Tracing",
+   "section": "Distributed System and Microservices",
+   "url": "https://www.dynatrace.com/news/blog/what-is-distributed-tracing/"
+  },
+  {
+   "title": "Client-Server Architecture",
+   "section": "Architectural Patterns",
+   "url": "https://algomaster.io/learn/system-design/client-server-architecture"
+  },
+  {
+   "title": "Microservices Architecture",
+   "section": "Architectural Patterns",
+   "url": "https://medium.com/hashmapinc/the-what-why-and-how-of-a-microservices-architecture-4179579423a9"
+  },
+  {
+   "title": "Serverless Architecture",
+   "section": "Architectural Patterns",
+   "url": "https://blog.algomaster.io/p/2edeb23b-cfa5-4b24-845e-3f6f7a39d162"
+  },
+  {
+   "title": "Event-Driven Architecture",
+   "section": "Architectural Patterns",
+   "url": "https://www.confluent.io/learn/event-driven-architecture/"
+  },
+  {
+   "title": "Peer-to-Peer (P2P) Architecture",
+   "section": "Architectural Patterns",
+   "url": "https://www.spiceworks.com/tech/networking/articles/what-is-peer-to-peer/"
+  },
+  {
+   "title": "Top 15 Tradeoffs",
+   "section": "System Design Tradeoffs",
+   "url": "https://blog.algomaster.io/p/system-design-top-15-trade-offs"
+  },
+  {
+   "title": "Vertical vs Horizontal Scaling",
+   "section": "System Design Tradeoffs",
+   "url": "https://algomaster.io/learn/system-design/vertical-vs-horizontal-scaling"
+  },
+  {
+   "title": "Concurrency vs Parallelism",
+   "section": "System Design Tradeoffs",
+   "url": "https://blog.algomaster.io/p/concurrency-vs-parallelism"
+  },
+  {
+   "title": "Long Polling vs WebSockets",
+   "section": "System Design Tradeoffs",
+   "url": "https://blog.algomaster.io/p/long-polling-vs-websockets"
+  },
+  {
+   "title": "Batch vs Stream Processing",
+   "section": "System Design Tradeoffs",
+   "url": "https://blog.algomaster.io/p/batch-processing-vs-stream-processing"
+  },
+  {
+   "title": "Stateful vs Stateless Design",
+   "section": "System Design Tradeoffs",
+   "url": "https://blog.algomaster.io/p/stateful-vs-stateless-architecture"
+  },
+  {
+   "title": "Strong vs Eventual Consistency",
+   "section": "System Design Tradeoffs",
+   "url": "https://blog.algomaster.io/p/strong-vs-eventual-consistency"
+  },
+  {
+   "title": "Read-Through vs Write-Through Cache",
+   "section": "System Design Tradeoffs",
+   "url": "https://blog.algomaster.io/p/59cae60d-9717-4e20-a59e-759e370db4e5"
+  },
+  {
+   "title": "Push vs Pull Architecture",
+   "section": "System Design Tradeoffs",
+   "url": "https://blog.algomaster.io/p/af5fe2fe-9a4f-4708-af43-184945a243af"
+  },
+  {
+   "title": "REST vs RPC",
+   "section": "System Design Tradeoffs",
+   "url": "https://blog.algomaster.io/p/106604fb-b746-41de-88fb-60e932b2ff68"
+  },
+  {
+   "title": "Synchronous vs. asynchronous communications",
+   "section": "System Design Tradeoffs",
+   "url": "https://blog.algomaster.io/p/aec1cebf-6060-45a7-8e00-47364ca70761"
+  },
+  {
+   "title": "Latency vs Throughput",
+   "section": "System Design Tradeoffs",
+   "url": "https://aws.amazon.com/compare/the-difference-between-throughput-and-latency/"
+  },
+  {
+   "title": "Design URL Shortener like TinyURL",
+   "section": "Easy",
+   "url": "https://algomaster.io/learn/system-design-interviews/design-url-shortener"
+  },
+  {
+   "title": "Design Autocomplete for Search Engines",
+   "section": "Easy",
+   "url": "https://algomaster.io/learn/system-design-interviews/design-instagram"
+  },
+  {
+   "title": "Design Load Balancer",
+   "section": "Easy",
+   "url": "https://algomaster.io/learn/system-design-interviews/design-load-balancer"
+  },
+  {
+   "title": "Design Content Delivery Network (CDN)",
+   "section": "Easy",
+   "url": "https://www.youtube.com/watch?v=8zX0rue2Hic"
+  },
+  {
+   "title": "Design Parking Garage",
+   "section": "Easy",
+   "url": "https://www.youtube.com/watch?v=NtMvNh0WFVM"
+  },
+  {
+   "title": "Design Vending Machine",
+   "section": "Easy",
+   "url": "https://www.youtube.com/watch?v=D0kDMUgo27c"
+  },
+  {
+   "title": "Design Distributed Key-Value Store",
+   "section": "Easy",
+   "url": "https://www.youtube.com/watch?v=rnZmdmlR-2M"
+  },
+  {
+   "title": "Design Distributed Cache",
+   "section": "Easy",
+   "url": "https://www.youtube.com/watch?v=iuqZvajTOyA"
+  },
+  {
+   "title": "Design Authentication System",
+   "section": "Easy",
+   "url": "https://www.youtube.com/watch?v=uj_4vxm9u90"
+  },
+  {
+   "title": "Design Unified Payments Interface (UPI)",
+   "section": "Easy",
+   "url": "https://www.youtube.com/watch?v=QpLy0_c_RXk"
+  },
+  {
+   "title": "Design WhatsApp",
+   "section": "Medium",
+   "url": "https://algomaster.io/learn/system-design-interviews/design-whatsapp"
+  },
+  {
+   "title": "Design Spotify",
+   "section": "Medium",
+   "url": "https://algomaster.io/learn/system-design-interviews/design-spotify"
+  },
+  {
+   "title": "Design Instagram",
+   "section": "Medium",
+   "url": "https://algomaster.io/learn/system-design-interviews/design-instagram"
+  },
+  {
+   "title": "Design Notification Service",
+   "section": "Medium",
+   "url": "https://algomaster.io/learn/system-design-interviews/design-notification-service"
+  },
+  {
+   "title": "Design Distributed Job Scheduler",
+   "section": "Medium",
+   "url": "https://blog.algomaster.io/p/design-a-distributed-job-scheduler"
+  },
+  {
+   "title": "Design Tinder",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=tndzLznxq40"
+  },
+  {
+   "title": "Design Facebook",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=9-hjBGxuiEs"
+  },
+  {
+   "title": "Design Twitter",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=wYk0xPP_P_8"
+  },
+  {
+   "title": "Design Reddit",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=KYExYE_9nIY"
+  },
+  {
+   "title": "Design Netflix",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=psQzyFfsUGU"
+  },
+  {
+   "title": "Design Youtube",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=jPKTo1iGQiE"
+  },
+  {
+   "title": "Design Google Search",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=CeGtqouT8eA"
+  },
+  {
+   "title": "Design E-commerce Store like Amazon",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=EpASu_1dUdE"
+  },
+  {
+   "title": "Design TikTok",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=Z-0g_aJL5Fw"
+  },
+  {
+   "title": "Design Shopify",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=lEL4F_0J3l8"
+  },
+  {
+   "title": "Design Airbnb",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=YyOXt2MEkv4"
+  },
+  {
+   "title": "Design Rate Limiter",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=mhUQe4BKZXs"
+  },
+  {
+   "title": "Design Distributed Message Queue like Kafka",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=iJLL-KPqBpM"
+  },
+  {
+   "title": "Design Flight Booking System",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=qsGcfVGvFSs"
+  },
+  {
+   "title": "Design Online Code Editor",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=07jkn4jUtso"
+  },
+  {
+   "title": "Design an Analytics Platform (Metrics & Logging)",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=kIcq1_pBQSY"
+  },
+  {
+   "title": "Design Payment System",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=olfaBgJrUBI"
+  },
+  {
+   "title": "Design a Digital Wallet",
+   "section": "Medium",
+   "url": "https://www.youtube.com/watch?v=4ijjIUeq6hE"
+  },
+  {
+   "title": "Design Location Based Service like Yelp",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=M4lR_Va97cQ"
+  },
+  {
+   "title": "Design Uber",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=umWABit-wbk"
+  },
+  {
+   "title": "Design Food Delivery App like Doordash",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=iRhSAR3ldTw"
+  },
+  {
+   "title": "Design Google Docs",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=2auwirNBvGg"
+  },
+  {
+   "title": "Design Google Maps",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=jk3yvVfNvds"
+  },
+  {
+   "title": "Design Zoom",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=G32ThJakeHk"
+  },
+  {
+   "title": "Design File Sharing System like Dropbox",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=U0xTu6E2CT8"
+  },
+  {
+   "title": "Design Ticket Booking System like BookMyShow",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=lBAwJgoO3Ek"
+  },
+  {
+   "title": "Design Distributed Web Crawler",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=BKZxZwUgL3Y"
+  },
+  {
+   "title": "Design Code Deployment System",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=q0KGYwNbf-0"
+  },
+  {
+   "title": "Design Distributed Cloud Storage like S3",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=UmWtcgC96X8"
+  },
+  {
+   "title": "Design Distributed Locking Service",
+   "section": "Hard",
+   "url": "https://www.youtube.com/watch?v=v7x75aN9liM"
+  }
+ ]
+}

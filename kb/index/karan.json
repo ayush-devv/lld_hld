@@ -1,0 +1,3713 @@
+{
+ "id": "karan",
+ "repo": "karanpratapsingh/system-design",
+ "fetchedAt": "2026-12-06",
+ "entries": [
+  {
+   "title": "System Design",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#system-design",
+   "unique": true
+  },
+  {
+   "title": "Table of contents",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#table-of-contents",
+   "unique": true
+  },
+  {
+   "title": "What is system design?",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-system-design",
+   "unique": true
+  },
+  {
+   "title": "Why is System Design so important?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-is-system-design-so-important",
+   "unique": true
+  },
+  {
+   "title": "IP",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#ip",
+   "unique": true
+  },
+  {
+   "title": "Versions",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#versions",
+   "unique": true
+  },
+  {
+   "title": "IPv4",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#ipv4",
+   "unique": true
+  },
+  {
+   "title": "IPv6",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#ipv6",
+   "unique": true
+  },
+  {
+   "title": "Types",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#types",
+   "unique": false
+  },
+  {
+   "title": "Public",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#public",
+   "unique": true
+  },
+  {
+   "title": "Private",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#private",
+   "unique": true
+  },
+  {
+   "title": "Static",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#static",
+   "unique": true
+  },
+  {
+   "title": "Dynamic",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#dynamic",
+   "unique": true
+  },
+  {
+   "title": "OSI Model",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#osi-model",
+   "unique": true
+  },
+  {
+   "title": "Why does the OSI model matter?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-does-the-osi-model-matter",
+   "unique": true
+  },
+  {
+   "title": "Layers",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#layers",
+   "unique": false
+  },
+  {
+   "title": "Application",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#application",
+   "unique": true
+  },
+  {
+   "title": "Presentation",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#presentation",
+   "unique": true
+  },
+  {
+   "title": "Session",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#session",
+   "unique": true
+  },
+  {
+   "title": "Transport",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#transport",
+   "unique": true
+  },
+  {
+   "title": "Network",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#network",
+   "unique": true
+  },
+  {
+   "title": "Data Link",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-link",
+   "unique": true
+  },
+  {
+   "title": "Physical",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#physical",
+   "unique": true
+  },
+  {
+   "title": "TCP and UDP",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#tcp-and-udp",
+   "unique": true
+  },
+  {
+   "title": "TCP",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#tcp",
+   "unique": true
+  },
+  {
+   "title": "UDP",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#udp",
+   "unique": true
+  },
+  {
+   "title": "TCP vs UDP",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#tcp-vs-udp",
+   "unique": true
+  },
+  {
+   "title": "Domain Name System (DNS)",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#domain-name-system-dns",
+   "unique": true
+  },
+  {
+   "title": "How DNS works",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#how-dns-works",
+   "unique": true
+  },
+  {
+   "title": "Server types",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#server-types",
+   "unique": true
+  },
+  {
+   "title": "DNS Resolver",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#dns-resolver",
+   "unique": true
+  },
+  {
+   "title": "DNS root server",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#dns-root-server",
+   "unique": true
+  },
+  {
+   "title": "TLD nameserver",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#tld-nameserver",
+   "unique": true
+  },
+  {
+   "title": "Authoritative DNS server",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#authoritative-dns-server",
+   "unique": true
+  },
+  {
+   "title": "Query Types",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#query-types",
+   "unique": true
+  },
+  {
+   "title": "Recursive",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#recursive",
+   "unique": true
+  },
+  {
+   "title": "Iterative",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#iterative",
+   "unique": true
+  },
+  {
+   "title": "Non-recursive",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#non-recursive",
+   "unique": true
+  },
+  {
+   "title": "Record Types",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#record-types",
+   "unique": true
+  },
+  {
+   "title": "Subdomains",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#subdomains",
+   "unique": true
+  },
+  {
+   "title": "DNS Zones",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#dns-zones",
+   "unique": true
+  },
+  {
+   "title": "DNS Caching",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#dns-caching",
+   "unique": true
+  },
+  {
+   "title": "Reverse DNS",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#reverse-dns",
+   "unique": true
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples",
+   "unique": false
+  },
+  {
+   "title": "Load Balancing",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#load-balancing",
+   "unique": true
+  },
+  {
+   "title": "But why?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#but-why",
+   "unique": true
+  },
+  {
+   "title": "Workload distribution",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#workload-distribution",
+   "unique": true
+  },
+  {
+   "title": "Layers",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#layers-1",
+   "unique": false
+  },
+  {
+   "title": "Network layer",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#network-layer",
+   "unique": true
+  },
+  {
+   "title": "Application layer",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#application-layer",
+   "unique": true
+  },
+  {
+   "title": "Types",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#types-1",
+   "unique": false
+  },
+  {
+   "title": "Software",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#software",
+   "unique": true
+  },
+  {
+   "title": "Hardware",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#hardware",
+   "unique": true
+  },
+  {
+   "title": "DNS",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#dns",
+   "unique": true
+  },
+  {
+   "title": "Routing Algorithms",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#routing-algorithms",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages",
+   "unique": false
+  },
+  {
+   "title": "Redundant load balancers",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#redundant-load-balancers",
+   "unique": true
+  },
+  {
+   "title": "Features",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#features",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-1",
+   "unique": false
+  },
+  {
+   "title": "Clustering",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#clustering",
+   "unique": true
+  },
+  {
+   "title": "Types",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#types-2",
+   "unique": false
+  },
+  {
+   "title": "Configurations",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#configurations",
+   "unique": true
+  },
+  {
+   "title": "Active-Active",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#active-active",
+   "unique": true
+  },
+  {
+   "title": "Active-Passive",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#active-passive",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-1",
+   "unique": false
+  },
+  {
+   "title": "Load balancing vs Clustering",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#load-balancing-vs-clustering",
+   "unique": true
+  },
+  {
+   "title": "Challenges",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#challenges",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-2",
+   "unique": false
+  },
+  {
+   "title": "Caching",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#caching",
+   "unique": false
+  },
+  {
+   "title": "Caching and Memory",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#caching-and-memory",
+   "unique": true
+  },
+  {
+   "title": "Cache hit and Cache miss",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cache-hit-and-cache-miss",
+   "unique": true
+  },
+  {
+   "title": "Cache hit",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cache-hit",
+   "unique": true
+  },
+  {
+   "title": "Cache miss",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cache-miss",
+   "unique": true
+  },
+  {
+   "title": "Cache Invalidation",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cache-invalidation",
+   "unique": true
+  },
+  {
+   "title": "Write-through cache",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#write-through-cache",
+   "unique": true
+  },
+  {
+   "title": "Write-around cache",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#write-around-cache",
+   "unique": true
+  },
+  {
+   "title": "Write-back cache",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#write-back-cache",
+   "unique": true
+  },
+  {
+   "title": "Eviction policies",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#eviction-policies",
+   "unique": true
+  },
+  {
+   "title": "Distributed Cache",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#distributed-cache",
+   "unique": true
+  },
+  {
+   "title": "Global Cache",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#global-cache",
+   "unique": true
+  },
+  {
+   "title": "Use cases",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#use-cases",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-2",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-3",
+   "unique": false
+  },
+  {
+   "title": "Content Delivery Network (CDN)",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#content-delivery-network-cdn",
+   "unique": false
+  },
+  {
+   "title": "Why use a CDN?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-use-a-cdn",
+   "unique": true
+  },
+  {
+   "title": "How does a CDN work?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#how-does-a-cdn-work",
+   "unique": true
+  },
+  {
+   "title": "Types",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#types-3",
+   "unique": false
+  },
+  {
+   "title": "Push CDNs",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#push-cdns",
+   "unique": true
+  },
+  {
+   "title": "Pull CDNs",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#pull-cdns",
+   "unique": true
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-4",
+   "unique": false
+  },
+  {
+   "title": "Proxy",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#proxy",
+   "unique": true
+  },
+  {
+   "title": "Types",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#types-4",
+   "unique": false
+  },
+  {
+   "title": "Forward Proxy",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#forward-proxy",
+   "unique": true
+  },
+  {
+   "title": "Reverse Proxy",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#reverse-proxy",
+   "unique": true
+  },
+  {
+   "title": "Load balancer vs Reverse Proxy",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#load-balancer-vs-reverse-proxy",
+   "unique": true
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-5",
+   "unique": false
+  },
+  {
+   "title": "Availability",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#availability",
+   "unique": false
+  },
+  {
+   "title": "The Nine's of availability",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#the-nines-of-availability",
+   "unique": true
+  },
+  {
+   "title": "Availability in Sequence vs Parallel",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#availability-in-sequence-vs-parallel",
+   "unique": true
+  },
+  {
+   "title": "Sequence",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sequence",
+   "unique": true
+  },
+  {
+   "title": "Parallel",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#parallel",
+   "unique": true
+  },
+  {
+   "title": "Availability vs Reliability",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#availability-vs-reliability",
+   "unique": true
+  },
+  {
+   "title": "High availability vs Fault Tolerance",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-availability-vs-fault-tolerance",
+   "unique": true
+  },
+  {
+   "title": "Scalability",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#scalability",
+   "unique": false
+  },
+  {
+   "title": "Vertical scaling",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#vertical-scaling",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-3",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-1",
+   "unique": false
+  },
+  {
+   "title": "Horizontal scaling",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#horizontal-scaling",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-4",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-2",
+   "unique": false
+  },
+  {
+   "title": "Storage",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#storage",
+   "unique": false
+  },
+  {
+   "title": "RAID",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#raid",
+   "unique": true
+  },
+  {
+   "title": "Comparison",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#comparison",
+   "unique": true
+  },
+  {
+   "title": "Volumes",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#volumes",
+   "unique": true
+  },
+  {
+   "title": "File storage",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#file-storage",
+   "unique": true
+  },
+  {
+   "title": "Block storage",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#block-storage",
+   "unique": true
+  },
+  {
+   "title": "Object Storage",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#object-storage",
+   "unique": true
+  },
+  {
+   "title": "NAS",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#nas",
+   "unique": true
+  },
+  {
+   "title": "HDFS",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#hdfs",
+   "unique": true
+  },
+  {
+   "title": "Databases and DBMS",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#databases-and-dbms",
+   "unique": true
+  },
+  {
+   "title": "What is a Database?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-a-database",
+   "unique": true
+  },
+  {
+   "title": "What is DBMS?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-dbms",
+   "unique": true
+  },
+  {
+   "title": "Components",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#components",
+   "unique": false
+  },
+  {
+   "title": "Schema",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#schema",
+   "unique": false
+  },
+  {
+   "title": "Table",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#table",
+   "unique": true
+  },
+  {
+   "title": "Column",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#column",
+   "unique": true
+  },
+  {
+   "title": "Row",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#row",
+   "unique": true
+  },
+  {
+   "title": "Types",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#types-5",
+   "unique": false
+  },
+  {
+   "title": "Challenges",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#challenges-1",
+   "unique": false
+  },
+  {
+   "title": "SQL databases",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sql-databases",
+   "unique": true
+  },
+  {
+   "title": "Materialized views",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#materialized-views",
+   "unique": true
+  },
+  {
+   "title": "N+1 query problem",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#n1-query-problem",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-5",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-3",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-6",
+   "unique": false
+  },
+  {
+   "title": "NoSQL databases",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#nosql-databases",
+   "unique": true
+  },
+  {
+   "title": "Document",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#document",
+   "unique": true
+  },
+  {
+   "title": "Key-value",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#key-value",
+   "unique": true
+  },
+  {
+   "title": "Graph",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#graph",
+   "unique": true
+  },
+  {
+   "title": "Time series",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#time-series",
+   "unique": true
+  },
+  {
+   "title": "Wide column",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#wide-column",
+   "unique": true
+  },
+  {
+   "title": "Multi-model",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#multi-model",
+   "unique": true
+  },
+  {
+   "title": "SQL vs NoSQL databases",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sql-vs-nosql-databases",
+   "unique": true
+  },
+  {
+   "title": "High-level differences",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-differences",
+   "unique": true
+  },
+  {
+   "title": "Storage",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#storage-1",
+   "unique": false
+  },
+  {
+   "title": "Schema",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#schema-1",
+   "unique": false
+  },
+  {
+   "title": "Querying",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#querying",
+   "unique": true
+  },
+  {
+   "title": "Scalability",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#scalability-1",
+   "unique": false
+  },
+  {
+   "title": "Reliability",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#reliability",
+   "unique": true
+  },
+  {
+   "title": "Reasons",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#reasons",
+   "unique": true
+  },
+  {
+   "title": "Database Replication",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#database-replication",
+   "unique": true
+  },
+  {
+   "title": "Master-Slave Replication",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#master-slave-replication",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-6",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-4",
+   "unique": false
+  },
+  {
+   "title": "Master-Master Replication",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#master-master-replication",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-7",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-5",
+   "unique": false
+  },
+  {
+   "title": "Synchronous vs Asynchronous replication",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#synchronous-vs-asynchronous-replication",
+   "unique": true
+  },
+  {
+   "title": "Indexes",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#indexes",
+   "unique": true
+  },
+  {
+   "title": "Dense Index",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#dense-index",
+   "unique": true
+  },
+  {
+   "title": "Sparse Index",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sparse-index",
+   "unique": true
+  },
+  {
+   "title": "Normalization and Denormalization",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#normalization-and-denormalization",
+   "unique": true
+  },
+  {
+   "title": "Terms",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#terms",
+   "unique": false
+  },
+  {
+   "title": "Keys",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#keys",
+   "unique": true
+  },
+  {
+   "title": "Dependencies",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#dependencies",
+   "unique": true
+  },
+  {
+   "title": "Anomalies",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#anomalies",
+   "unique": true
+  },
+  {
+   "title": "Normalization",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#normalization",
+   "unique": true
+  },
+  {
+   "title": "Why do we need normalization?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-normalization",
+   "unique": true
+  },
+  {
+   "title": "Normal forms",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#normal-forms",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-8",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-6",
+   "unique": false
+  },
+  {
+   "title": "Denormalization",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#denormalization",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-9",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-7",
+   "unique": false
+  },
+  {
+   "title": "ACID and BASE consistency models",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#acid-and-base-consistency-models",
+   "unique": true
+  },
+  {
+   "title": "ACID",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#acid",
+   "unique": true
+  },
+  {
+   "title": "Atomic",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#atomic",
+   "unique": true
+  },
+  {
+   "title": "Consistent",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#consistent",
+   "unique": true
+  },
+  {
+   "title": "Isolated",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#isolated",
+   "unique": true
+  },
+  {
+   "title": "Durable",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#durable",
+   "unique": true
+  },
+  {
+   "title": "BASE",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#base",
+   "unique": true
+  },
+  {
+   "title": "Basic Availability",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#basic-availability",
+   "unique": true
+  },
+  {
+   "title": "Soft-state",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#soft-state",
+   "unique": true
+  },
+  {
+   "title": "Eventual consistency",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#eventual-consistency",
+   "unique": true
+  },
+  {
+   "title": "ACID vs BASE Trade-offs",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#acid-vs-base-trade-offs",
+   "unique": true
+  },
+  {
+   "title": "CAP Theorem",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cap-theorem",
+   "unique": true
+  },
+  {
+   "title": "Consistency",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#consistency",
+   "unique": true
+  },
+  {
+   "title": "Availability",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#availability-1",
+   "unique": false
+  },
+  {
+   "title": "Partition tolerance",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#partition-tolerance",
+   "unique": true
+  },
+  {
+   "title": "Consistency-Availability Tradeoff",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#consistency-availability-tradeoff",
+   "unique": true
+  },
+  {
+   "title": "CA database",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#ca-database",
+   "unique": true
+  },
+  {
+   "title": "CP database",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cp-database",
+   "unique": true
+  },
+  {
+   "title": "AP database",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#ap-database",
+   "unique": true
+  },
+  {
+   "title": "PACELC Theorem",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#pacelc-theorem",
+   "unique": true
+  },
+  {
+   "title": "Transactions",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#transactions",
+   "unique": true
+  },
+  {
+   "title": "States",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#states",
+   "unique": false
+  },
+  {
+   "title": "Active",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#active",
+   "unique": true
+  },
+  {
+   "title": "Partially Committed",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#partially-committed",
+   "unique": true
+  },
+  {
+   "title": "Committed",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#committed",
+   "unique": true
+  },
+  {
+   "title": "Failed",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#failed",
+   "unique": true
+  },
+  {
+   "title": "Aborted",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#aborted",
+   "unique": true
+  },
+  {
+   "title": "Terminated",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#terminated",
+   "unique": true
+  },
+  {
+   "title": "Distributed Transactions",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#distributed-transactions",
+   "unique": true
+  },
+  {
+   "title": "Why do we need distributed transactions?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-distributed-transactions",
+   "unique": true
+  },
+  {
+   "title": "Two-Phase commit",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#two-phase-commit",
+   "unique": true
+  },
+  {
+   "title": "Phases",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#phases",
+   "unique": false
+  },
+  {
+   "title": "Problems",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#problems",
+   "unique": false
+  },
+  {
+   "title": "Three-phase commit",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#three-phase-commit",
+   "unique": true
+  },
+  {
+   "title": "Phases",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#phases-1",
+   "unique": false
+  },
+  {
+   "title": "Why is the Pre-commit phase helpful?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-is-the-pre-commit-phase-helpful",
+   "unique": true
+  },
+  {
+   "title": "Sagas",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sagas",
+   "unique": true
+  },
+  {
+   "title": "Coordination",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#coordination",
+   "unique": true
+  },
+  {
+   "title": "Problems",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#problems-1",
+   "unique": false
+  },
+  {
+   "title": "Sharding",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sharding",
+   "unique": true
+  },
+  {
+   "title": "Data Partitioning",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-partitioning",
+   "unique": false
+  },
+  {
+   "title": "Methods",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#methods",
+   "unique": true
+  },
+  {
+   "title": "What is sharding?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-sharding",
+   "unique": true
+  },
+  {
+   "title": "Partitioning criteria",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#partitioning-criteria",
+   "unique": true
+  },
+  {
+   "title": "Hash-Based",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#hash-based",
+   "unique": true
+  },
+  {
+   "title": "List-Based",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#list-based",
+   "unique": true
+  },
+  {
+   "title": "Range Based",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#range-based",
+   "unique": true
+  },
+  {
+   "title": "Composite",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#composite",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-10",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-8",
+   "unique": false
+  },
+  {
+   "title": "When to use sharding?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#when-to-use-sharding",
+   "unique": true
+  },
+  {
+   "title": "Consistent Hashing",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#consistent-hashing",
+   "unique": true
+  },
+  {
+   "title": "Why do we need this?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-this",
+   "unique": true
+  },
+  {
+   "title": "How does it work",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#how-does-it-work",
+   "unique": true
+  },
+  {
+   "title": "Virtual Nodes",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#virtual-nodes",
+   "unique": true
+  },
+  {
+   "title": "Data Replication",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-replication",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-11",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-9",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-7",
+   "unique": false
+  },
+  {
+   "title": "Database Federation",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#database-federation",
+   "unique": true
+  },
+  {
+   "title": "Characteristics",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#characteristics",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-12",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-10",
+   "unique": false
+  },
+  {
+   "title": "N-tier architecture",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#n-tier-architecture",
+   "unique": true
+  },
+  {
+   "title": "Types of N-Tier architectures",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#types-of-n-tier-architectures",
+   "unique": true
+  },
+  {
+   "title": "3-Tier architecture",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#3-tier-architecture",
+   "unique": true
+  },
+  {
+   "title": "2-Tier architecture",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#2-tier-architecture",
+   "unique": true
+  },
+  {
+   "title": "Single Tier or 1-Tier architecture",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#single-tier-or-1-tier-architecture",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-13",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-11",
+   "unique": false
+  },
+  {
+   "title": "Message Brokers",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#message-brokers",
+   "unique": true
+  },
+  {
+   "title": "Models",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#models",
+   "unique": true
+  },
+  {
+   "title": "Message brokers vs Event streaming",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#message-brokers-vs-event-streaming",
+   "unique": true
+  },
+  {
+   "title": "Message brokers vs Enterprise Service Bus (ESB)",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#message-brokers-vs-enterprise-service-bus-esb",
+   "unique": true
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-8",
+   "unique": false
+  },
+  {
+   "title": "Message Queues",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#message-queues",
+   "unique": true
+  },
+  {
+   "title": "Working",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#working",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-14",
+   "unique": false
+  },
+  {
+   "title": "Features",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#features-1",
+   "unique": false
+  },
+  {
+   "title": "Push or Pull Delivery",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#push-or-pull-delivery",
+   "unique": true
+  },
+  {
+   "title": "FIFO (First-In-First-Out) Queues",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#fifo-first-in-first-out-queues",
+   "unique": true
+  },
+  {
+   "title": "Schedule or Delay Delivery",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#schedule-or-delay-delivery",
+   "unique": true
+  },
+  {
+   "title": "At-Least-Once Delivery",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#at-least-once-delivery",
+   "unique": true
+  },
+  {
+   "title": "Exactly-Once Delivery",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#exactly-once-delivery",
+   "unique": true
+  },
+  {
+   "title": "Dead-letter Queues",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#dead-letter-queues",
+   "unique": true
+  },
+  {
+   "title": "Ordering",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#ordering",
+   "unique": true
+  },
+  {
+   "title": "Poison-pill Messages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#poison-pill-messages",
+   "unique": true
+  },
+  {
+   "title": "Security",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#security",
+   "unique": false
+  },
+  {
+   "title": "Task Queues",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#task-queues",
+   "unique": true
+  },
+  {
+   "title": "Backpressure",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#backpressure",
+   "unique": true
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-9",
+   "unique": false
+  },
+  {
+   "title": "Publish-Subscribe",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#publish-subscribe",
+   "unique": true
+  },
+  {
+   "title": "Working",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#working-1",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-15",
+   "unique": false
+  },
+  {
+   "title": "Features",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#features-2",
+   "unique": false
+  },
+  {
+   "title": "Push Delivery",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#push-delivery",
+   "unique": true
+  },
+  {
+   "title": "Multiple Delivery Protocols",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#multiple-delivery-protocols",
+   "unique": true
+  },
+  {
+   "title": "Fanout",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#fanout",
+   "unique": true
+  },
+  {
+   "title": "Filtering",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#filtering",
+   "unique": true
+  },
+  {
+   "title": "Durability",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#durability",
+   "unique": true
+  },
+  {
+   "title": "Security",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#security-1",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-10",
+   "unique": false
+  },
+  {
+   "title": "Enterprise Service Bus (ESB)",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#enterprise-service-bus-esb",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-16",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-12",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-11",
+   "unique": false
+  },
+  {
+   "title": "Monoliths and Microservices",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#monoliths-and-microservices",
+   "unique": true
+  },
+  {
+   "title": "Monoliths",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#monoliths",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-17",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-13",
+   "unique": false
+  },
+  {
+   "title": "Modular Monoliths",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#modular-monoliths",
+   "unique": true
+  },
+  {
+   "title": "Microservices",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#microservices",
+   "unique": true
+  },
+  {
+   "title": "Characteristics",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#characteristics-1",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-18",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-14",
+   "unique": false
+  },
+  {
+   "title": "Best practices",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#best-practices",
+   "unique": true
+  },
+  {
+   "title": "Pitfalls",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#pitfalls",
+   "unique": true
+  },
+  {
+   "title": "Beware of the distributed monolith",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#beware-of-the-distributed-monolith",
+   "unique": true
+  },
+  {
+   "title": "Microservices vs Service-oriented architecture (SOA)",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#microservices-vs-service-oriented-architecture-soa",
+   "unique": true
+  },
+  {
+   "title": "Why you don't need microservices",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-you-dont-need-microservices",
+   "unique": true
+  },
+  {
+   "title": "Event-Driven Architecture (EDA)",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#event-driven-architecture-eda",
+   "unique": true
+  },
+  {
+   "title": "What is an event?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-an-event",
+   "unique": true
+  },
+  {
+   "title": "Components",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#components-1",
+   "unique": false
+  },
+  {
+   "title": "Patterns",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#patterns",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-19",
+   "unique": false
+  },
+  {
+   "title": "Challenges",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#challenges-2",
+   "unique": false
+  },
+  {
+   "title": "Use cases",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#use-cases-1",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-12",
+   "unique": false
+  },
+  {
+   "title": "Event Sourcing",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#event-sourcing",
+   "unique": true
+  },
+  {
+   "title": "Event sourcing vs Event-Driven Architecture (EDA)",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#event-sourcing-vs-event-driven-architecture-eda",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-20",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-15",
+   "unique": false
+  },
+  {
+   "title": "Command and Query Responsibility Segregation (CQRS)",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#command-and-query-responsibility-segregation-cqrs",
+   "unique": true
+  },
+  {
+   "title": "CQRS with Event Sourcing",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cqrs-with-event-sourcing",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-21",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-16",
+   "unique": false
+  },
+  {
+   "title": "Use cases",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#use-cases-2",
+   "unique": false
+  },
+  {
+   "title": "API Gateway",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#api-gateway",
+   "unique": true
+  },
+  {
+   "title": "Why do we need an API Gateway?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-an-api-gateway",
+   "unique": true
+  },
+  {
+   "title": "Features",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#features-3",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-22",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-17",
+   "unique": false
+  },
+  {
+   "title": "Backend For Frontend (BFF) pattern",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#backend-for-frontend-bff-pattern",
+   "unique": true
+  },
+  {
+   "title": "When to use this pattern?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#when-to-use-this-pattern",
+   "unique": true
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-13",
+   "unique": false
+  },
+  {
+   "title": "REST, GraphQL, gRPC",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#rest-graphql-grpc",
+   "unique": true
+  },
+  {
+   "title": "What's an API?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#whats-an-api",
+   "unique": true
+  },
+  {
+   "title": "REST",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#rest",
+   "unique": true
+  },
+  {
+   "title": "Concepts",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#concepts",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-23",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-18",
+   "unique": false
+  },
+  {
+   "title": "Use cases",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#use-cases-3",
+   "unique": false
+  },
+  {
+   "title": "Example",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#example",
+   "unique": false
+  },
+  {
+   "title": "GraphQL",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#graphql",
+   "unique": true
+  },
+  {
+   "title": "Concepts",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#concepts-1",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-24",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-19",
+   "unique": false
+  },
+  {
+   "title": "Use cases",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#use-cases-4",
+   "unique": false
+  },
+  {
+   "title": "Example",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#example-1",
+   "unique": false
+  },
+  {
+   "title": "gRPC",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#grpc",
+   "unique": true
+  },
+  {
+   "title": "Concepts",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#concepts-2",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-25",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-20",
+   "unique": false
+  },
+  {
+   "title": "Use cases",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#use-cases-5",
+   "unique": false
+  },
+  {
+   "title": "Example",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#example-2",
+   "unique": false
+  },
+  {
+   "title": "REST vs GraphQL vs gRPC",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#rest-vs-graphql-vs-grpc",
+   "unique": true
+  },
+  {
+   "title": "Which API technology is better?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#which-api-technology-is-better",
+   "unique": true
+  },
+  {
+   "title": "Long polling, WebSockets, Server-Sent Events (SSE)",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#long-polling-websockets-server-sent-events-sse",
+   "unique": true
+  },
+  {
+   "title": "Long polling",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#long-polling",
+   "unique": true
+  },
+  {
+   "title": "Working",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#working-2",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-26",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-21",
+   "unique": false
+  },
+  {
+   "title": "WebSockets",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#websockets",
+   "unique": true
+  },
+  {
+   "title": "Working",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#working-3",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-27",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-22",
+   "unique": false
+  },
+  {
+   "title": "Server-Sent Events (SSE)",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#server-sent-events-sse",
+   "unique": true
+  },
+  {
+   "title": "Working",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#working-4",
+   "unique": false
+  },
+  {
+   "title": "Advantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-28",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-23",
+   "unique": false
+  },
+  {
+   "title": "Geohashing and Quadtrees",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#geohashing-and-quadtrees",
+   "unique": true
+  },
+  {
+   "title": "Geohashing",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#geohashing",
+   "unique": true
+  },
+  {
+   "title": "How does Geohashing work?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#how-does-geohashing-work",
+   "unique": true
+  },
+  {
+   "title": "Use cases",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#use-cases-6",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-14",
+   "unique": false
+  },
+  {
+   "title": "Quadtrees",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#quadtrees",
+   "unique": true
+  },
+  {
+   "title": "Types of Quadtrees",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#types-of-quadtrees",
+   "unique": true
+  },
+  {
+   "title": "Why do we need Quadtrees?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-quadtrees",
+   "unique": true
+  },
+  {
+   "title": "Use cases",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#use-cases-7",
+   "unique": false
+  },
+  {
+   "title": "Circuit breaker",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#circuit-breaker",
+   "unique": true
+  },
+  {
+   "title": "Why do we need circuit breaking?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-circuit-breaking",
+   "unique": true
+  },
+  {
+   "title": "States",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#states-1",
+   "unique": false
+  },
+  {
+   "title": "Closed",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#closed",
+   "unique": true
+  },
+  {
+   "title": "Open",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#open",
+   "unique": true
+  },
+  {
+   "title": "Half-open",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#half-open",
+   "unique": true
+  },
+  {
+   "title": "Rate Limiting",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#rate-limiting",
+   "unique": true
+  },
+  {
+   "title": "Why do we need Rate Limiting?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-rate-limiting",
+   "unique": true
+  },
+  {
+   "title": "Algorithms",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#algorithms",
+   "unique": true
+  },
+  {
+   "title": "Leaky Bucket",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#leaky-bucket",
+   "unique": true
+  },
+  {
+   "title": "Token Bucket",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#token-bucket",
+   "unique": true
+  },
+  {
+   "title": "Fixed Window",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#fixed-window",
+   "unique": true
+  },
+  {
+   "title": "Sliding Log",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sliding-log",
+   "unique": true
+  },
+  {
+   "title": "Sliding Window",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sliding-window",
+   "unique": true
+  },
+  {
+   "title": "Rate Limiting in Distributed Systems",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#rate-limiting-in-distributed-systems",
+   "unique": true
+  },
+  {
+   "title": "Inconsistencies",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#inconsistencies",
+   "unique": true
+  },
+  {
+   "title": "Race Conditions",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#race-conditions",
+   "unique": true
+  },
+  {
+   "title": "Idempotency",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#idempotency",
+   "unique": true
+  },
+  {
+   "title": "Why do we need Idempotency?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-idempotency",
+   "unique": true
+  },
+  {
+   "title": "Idempotency in HTTP",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#idempotency-in-http",
+   "unique": true
+  },
+  {
+   "title": "Idempotency keys",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#idempotency-keys",
+   "unique": true
+  },
+  {
+   "title": "Idempotent consumers",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#idempotent-consumers",
+   "unique": true
+  },
+  {
+   "title": "Tradeoffs",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#tradeoffs",
+   "unique": true
+  },
+  {
+   "title": "Service Discovery",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#service-discovery",
+   "unique": true
+  },
+  {
+   "title": "Why do we need Service Discovery?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-service-discovery",
+   "unique": true
+  },
+  {
+   "title": "Implementations",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#implementations",
+   "unique": true
+  },
+  {
+   "title": "Client-side discovery",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#client-side-discovery",
+   "unique": true
+  },
+  {
+   "title": "Server-side discovery",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#server-side-discovery",
+   "unique": true
+  },
+  {
+   "title": "Service Registry",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#service-registry",
+   "unique": true
+  },
+  {
+   "title": "Service Registration",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#service-registration",
+   "unique": true
+  },
+  {
+   "title": "Self-Registration",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#self-registration",
+   "unique": true
+  },
+  {
+   "title": "Third-party Registration",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#third-party-registration",
+   "unique": true
+  },
+  {
+   "title": "Service mesh",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#service-mesh",
+   "unique": true
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-15",
+   "unique": false
+  },
+  {
+   "title": "SLA, SLO, SLI",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sla-slo-sli",
+   "unique": true
+  },
+  {
+   "title": "Why are they important?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-are-they-important",
+   "unique": true
+  },
+  {
+   "title": "SLA",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sla",
+   "unique": true
+  },
+  {
+   "title": "SLO",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#slo",
+   "unique": true
+  },
+  {
+   "title": "SLI",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sli",
+   "unique": true
+  },
+  {
+   "title": "Disaster recovery",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disaster-recovery",
+   "unique": true
+  },
+  {
+   "title": "Why is disaster recovery important?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-is-disaster-recovery-important",
+   "unique": true
+  },
+  {
+   "title": "Terms",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#terms-1",
+   "unique": false
+  },
+  {
+   "title": "RTO",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#rto",
+   "unique": true
+  },
+  {
+   "title": "RPO",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#rpo",
+   "unique": true
+  },
+  {
+   "title": "Strategies",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#strategies",
+   "unique": true
+  },
+  {
+   "title": "Back-up",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#back-up",
+   "unique": true
+  },
+  {
+   "title": "Cold Site",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cold-site",
+   "unique": true
+  },
+  {
+   "title": "Hot site",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#hot-site",
+   "unique": true
+  },
+  {
+   "title": "Virtual Machines (VMs) and Containers",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#virtual-machines-vms-and-containers",
+   "unique": true
+  },
+  {
+   "title": "Virtual Machines (VM)",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#virtual-machines-vm",
+   "unique": true
+  },
+  {
+   "title": "What is a Hypervisor?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-a-hypervisor",
+   "unique": true
+  },
+  {
+   "title": "Why use a Virtual Machine?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-use-a-virtual-machine",
+   "unique": true
+  },
+  {
+   "title": "Containers",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#containers",
+   "unique": true
+  },
+  {
+   "title": "Why do we need containers?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-containers",
+   "unique": true
+  },
+  {
+   "title": "Virtualization vs Containerization",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#virtualization-vs-containerization",
+   "unique": true
+  },
+  {
+   "title": "OAuth 2.0 and OpenID Connect (OIDC)",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#oauth-20-and-openid-connect-oidc",
+   "unique": true
+  },
+  {
+   "title": "OAuth 2.0",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#oauth-20",
+   "unique": true
+  },
+  {
+   "title": "Concepts",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#concepts-3",
+   "unique": false
+  },
+  {
+   "title": "How does OAuth 2.0 work?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#how-does-oauth-20-work",
+   "unique": true
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-24",
+   "unique": false
+  },
+  {
+   "title": "OpenID Connect",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#openid-connect",
+   "unique": true
+  },
+  {
+   "title": "Concepts",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#concepts-4",
+   "unique": false
+  },
+  {
+   "title": "Single Sign-On (SSO)",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#single-sign-on-sso",
+   "unique": true
+  },
+  {
+   "title": "Components",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#components-2",
+   "unique": false
+  },
+  {
+   "title": "Identity Provider (IdP)",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#identity-provider-idp",
+   "unique": true
+  },
+  {
+   "title": "Service Provider",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#service-provider",
+   "unique": true
+  },
+  {
+   "title": "Identity Broker",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#identity-broker",
+   "unique": true
+  },
+  {
+   "title": "SAML",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#saml",
+   "unique": true
+  },
+  {
+   "title": "How does SSO work?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#how-does-sso-work",
+   "unique": true
+  },
+  {
+   "title": "SAML vs OAuth 2.0 and OpenID Connect (OIDC)",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#saml-vs-oauth-20-and-openid-connect-oidc",
+   "unique": true
+  },
+  {
+   "title": "Advantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#advantages-29",
+   "unique": false
+  },
+  {
+   "title": "Disadvantages",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#disadvantages-25",
+   "unique": false
+  },
+  {
+   "title": "Examples",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#examples-16",
+   "unique": false
+  },
+  {
+   "title": "SSL, TLS, mTLS",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#ssl-tls-mtls",
+   "unique": true
+  },
+  {
+   "title": "SSL",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#ssl",
+   "unique": true
+  },
+  {
+   "title": "Why is it called an SSL certificate if it is deprecated?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-is-it-called-an-ssl-certificate-if-it-is-deprecated",
+   "unique": true
+  },
+  {
+   "title": "Why was SSL so important?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-was-ssl-so-important",
+   "unique": true
+  },
+  {
+   "title": "TLS",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#tls",
+   "unique": true
+  },
+  {
+   "title": "mTLS",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#mtls",
+   "unique": true
+  },
+  {
+   "title": "Why use mTLS?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-use-mtls",
+   "unique": true
+  },
+  {
+   "title": "System Design Interviews",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#system-design-interviews",
+   "unique": true
+  },
+  {
+   "title": "Requirements clarifications",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#requirements-clarifications",
+   "unique": true
+  },
+  {
+   "title": "Functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#functional-requirements",
+   "unique": false
+  },
+  {
+   "title": "Non-functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#non-functional-requirements",
+   "unique": false
+  },
+  {
+   "title": "Extended requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#extended-requirements",
+   "unique": false
+  },
+  {
+   "title": "Estimation and Constraints",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#estimation-and-constraints",
+   "unique": false
+  },
+  {
+   "title": "Data model design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-model-design",
+   "unique": false
+  },
+  {
+   "title": "API design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#api-design",
+   "unique": false
+  },
+  {
+   "title": "High-level component design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-component-design",
+   "unique": true
+  },
+  {
+   "title": "Detailed design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#detailed-design",
+   "unique": false
+  },
+  {
+   "title": "Identify and resolve bottlenecks",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#identify-and-resolve-bottlenecks",
+   "unique": false
+  },
+  {
+   "title": "URL Shortener",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#url-shortener",
+   "unique": true
+  },
+  {
+   "title": "What is a URL Shortener?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-a-url-shortener",
+   "unique": true
+  },
+  {
+   "title": "Why do we need a URL shortener?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-a-url-shortener",
+   "unique": true
+  },
+  {
+   "title": "Requirements",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#requirements",
+   "unique": false
+  },
+  {
+   "title": "Functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#functional-requirements-1",
+   "unique": false
+  },
+  {
+   "title": "Non-functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#non-functional-requirements-1",
+   "unique": false
+  },
+  {
+   "title": "Extended requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#extended-requirements-1",
+   "unique": false
+  },
+  {
+   "title": "Estimation and Constraints",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#estimation-and-constraints-1",
+   "unique": false
+  },
+  {
+   "title": "Traffic",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#traffic",
+   "unique": false
+  },
+  {
+   "title": "Bandwidth",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#bandwidth",
+   "unique": false
+  },
+  {
+   "title": "Storage",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#storage-2",
+   "unique": false
+  },
+  {
+   "title": "Cache",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cache",
+   "unique": false
+  },
+  {
+   "title": "High-level estimate",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-estimate",
+   "unique": false
+  },
+  {
+   "title": "Data model design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-model-design-1",
+   "unique": false
+  },
+  {
+   "title": "What kind of database should we use?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-kind-of-database-should-we-use",
+   "unique": false
+  },
+  {
+   "title": "API design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#api-design-1",
+   "unique": false
+  },
+  {
+   "title": "Create URL",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#create-url",
+   "unique": true
+  },
+  {
+   "title": "Get URL",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#get-url",
+   "unique": true
+  },
+  {
+   "title": "Delete URL",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#delete-url",
+   "unique": true
+  },
+  {
+   "title": "Why do we need an API key?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#why-do-we-need-an-api-key",
+   "unique": true
+  },
+  {
+   "title": "High-level design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-design",
+   "unique": false
+  },
+  {
+   "title": "URL Encoding",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#url-encoding",
+   "unique": true
+  },
+  {
+   "title": "Key Generation Service (KGS)",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#key-generation-service-kgs",
+   "unique": true
+  },
+  {
+   "title": "Caching",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#caching-1",
+   "unique": false
+  },
+  {
+   "title": "Design",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#design",
+   "unique": false
+  },
+  {
+   "title": "Detailed design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#detailed-design-1",
+   "unique": false
+  },
+  {
+   "title": "Data Partitioning",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-partitioning-1",
+   "unique": false
+  },
+  {
+   "title": "Database cleanup",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#database-cleanup",
+   "unique": true
+  },
+  {
+   "title": "Cache",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cache-1",
+   "unique": false
+  },
+  {
+   "title": "Metrics and Analytics",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#metrics-and-analytics",
+   "unique": false
+  },
+  {
+   "title": "Security",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#security-2",
+   "unique": false
+  },
+  {
+   "title": "Identify and resolve bottlenecks",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#identify-and-resolve-bottlenecks-1",
+   "unique": false
+  },
+  {
+   "title": "WhatsApp",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#whatsapp",
+   "unique": true
+  },
+  {
+   "title": "What is WhatsApp?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-whatsapp",
+   "unique": true
+  },
+  {
+   "title": "Requirements",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#requirements-1",
+   "unique": false
+  },
+  {
+   "title": "Functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#functional-requirements-2",
+   "unique": false
+  },
+  {
+   "title": "Non-functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#non-functional-requirements-2",
+   "unique": false
+  },
+  {
+   "title": "Extended requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#extended-requirements-2",
+   "unique": false
+  },
+  {
+   "title": "Estimation and Constraints",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#estimation-and-constraints-2",
+   "unique": false
+  },
+  {
+   "title": "Traffic",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#traffic-1",
+   "unique": false
+  },
+  {
+   "title": "Storage",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#storage-3",
+   "unique": false
+  },
+  {
+   "title": "Bandwidth",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#bandwidth-1",
+   "unique": false
+  },
+  {
+   "title": "High-level estimate",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-estimate-1",
+   "unique": false
+  },
+  {
+   "title": "Data model design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-model-design-2",
+   "unique": false
+  },
+  {
+   "title": "What kind of database should we use?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-kind-of-database-should-we-use-1",
+   "unique": false
+  },
+  {
+   "title": "API design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#api-design-2",
+   "unique": false
+  },
+  {
+   "title": "Get all chats or groups",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#get-all-chats-or-groups",
+   "unique": true
+  },
+  {
+   "title": "Get messages",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#get-messages",
+   "unique": true
+  },
+  {
+   "title": "Send message",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#send-message",
+   "unique": true
+  },
+  {
+   "title": "Join or leave a channel",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#join-or-leave-a-channel",
+   "unique": true
+  },
+  {
+   "title": "High-level design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-design-1",
+   "unique": false
+  },
+  {
+   "title": "Architecture",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#architecture",
+   "unique": false
+  },
+  {
+   "title": "Real-time messaging",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#real-time-messaging",
+   "unique": true
+  },
+  {
+   "title": "Last seen",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#last-seen",
+   "unique": true
+  },
+  {
+   "title": "Notifications",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#notifications",
+   "unique": false
+  },
+  {
+   "title": "Read receipts",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#read-receipts",
+   "unique": true
+  },
+  {
+   "title": "Design",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#design-1",
+   "unique": false
+  },
+  {
+   "title": "Detailed design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#detailed-design-2",
+   "unique": false
+  },
+  {
+   "title": "Data Partitioning",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-partitioning-2",
+   "unique": false
+  },
+  {
+   "title": "Caching",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#caching-2",
+   "unique": false
+  },
+  {
+   "title": "Media access and storage",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#media-access-and-storage",
+   "unique": false
+  },
+  {
+   "title": "Content Delivery Network (CDN)",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#content-delivery-network-cdn-1",
+   "unique": false
+  },
+  {
+   "title": "API gateway",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#api-gateway-1",
+   "unique": true
+  },
+  {
+   "title": "Identify and resolve bottlenecks",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#identify-and-resolve-bottlenecks-2",
+   "unique": false
+  },
+  {
+   "title": "Twitter",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#twitter",
+   "unique": true
+  },
+  {
+   "title": "What is Twitter?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-twitter",
+   "unique": true
+  },
+  {
+   "title": "Requirements",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#requirements-2",
+   "unique": false
+  },
+  {
+   "title": "Functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#functional-requirements-3",
+   "unique": false
+  },
+  {
+   "title": "Non-functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#non-functional-requirements-3",
+   "unique": false
+  },
+  {
+   "title": "Extended requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#extended-requirements-3",
+   "unique": false
+  },
+  {
+   "title": "Estimation and Constraints",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#estimation-and-constraints-3",
+   "unique": false
+  },
+  {
+   "title": "Traffic",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#traffic-2",
+   "unique": false
+  },
+  {
+   "title": "Storage",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#storage-4",
+   "unique": false
+  },
+  {
+   "title": "Bandwidth",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#bandwidth-2",
+   "unique": false
+  },
+  {
+   "title": "High-level estimate",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-estimate-2",
+   "unique": false
+  },
+  {
+   "title": "Data model design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-model-design-3",
+   "unique": false
+  },
+  {
+   "title": "What kind of database should we use?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-kind-of-database-should-we-use-2",
+   "unique": false
+  },
+  {
+   "title": "API design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#api-design-3",
+   "unique": false
+  },
+  {
+   "title": "Post a tweet",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#post-a-tweet",
+   "unique": true
+  },
+  {
+   "title": "Follow or unfollow a user",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#follow-or-unfollow-a-user",
+   "unique": true
+  },
+  {
+   "title": "Get newsfeed",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#get-newsfeed",
+   "unique": true
+  },
+  {
+   "title": "High-level design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-design-2",
+   "unique": false
+  },
+  {
+   "title": "Architecture",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#architecture-1",
+   "unique": false
+  },
+  {
+   "title": "Newsfeed",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#newsfeed",
+   "unique": true
+  },
+  {
+   "title": "Ranking Algorithm",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#ranking-algorithm",
+   "unique": true
+  },
+  {
+   "title": "Retweets",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#retweets",
+   "unique": true
+  },
+  {
+   "title": "Search",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#search",
+   "unique": true
+  },
+  {
+   "title": "Notifications",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#notifications-1",
+   "unique": false
+  },
+  {
+   "title": "Detailed design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#detailed-design-3",
+   "unique": false
+  },
+  {
+   "title": "Data Partitioning",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-partitioning-3",
+   "unique": false
+  },
+  {
+   "title": "Mutual friends",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#mutual-friends",
+   "unique": true
+  },
+  {
+   "title": "Metrics and Analytics",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#metrics-and-analytics-1",
+   "unique": false
+  },
+  {
+   "title": "Caching",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#caching-3",
+   "unique": false
+  },
+  {
+   "title": "Media access and storage",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#media-access-and-storage-1",
+   "unique": false
+  },
+  {
+   "title": "Content Delivery Network (CDN)",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#content-delivery-network-cdn-2",
+   "unique": false
+  },
+  {
+   "title": "Identify and resolve bottlenecks",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#identify-and-resolve-bottlenecks-3",
+   "unique": false
+  },
+  {
+   "title": "Netflix",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#netflix",
+   "unique": true
+  },
+  {
+   "title": "What is Netflix?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-netflix",
+   "unique": true
+  },
+  {
+   "title": "Requirements",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#requirements-3",
+   "unique": false
+  },
+  {
+   "title": "Functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#functional-requirements-4",
+   "unique": false
+  },
+  {
+   "title": "Non-functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#non-functional-requirements-4",
+   "unique": false
+  },
+  {
+   "title": "Extended requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#extended-requirements-4",
+   "unique": false
+  },
+  {
+   "title": "Estimation and Constraints",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#estimation-and-constraints-4",
+   "unique": false
+  },
+  {
+   "title": "Traffic",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#traffic-3",
+   "unique": false
+  },
+  {
+   "title": "Storage",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#storage-5",
+   "unique": false
+  },
+  {
+   "title": "Bandwidth",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#bandwidth-3",
+   "unique": false
+  },
+  {
+   "title": "High-level estimate",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-estimate-3",
+   "unique": false
+  },
+  {
+   "title": "Data model design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-model-design-4",
+   "unique": false
+  },
+  {
+   "title": "What kind of database should we use?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-kind-of-database-should-we-use-3",
+   "unique": false
+  },
+  {
+   "title": "API design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#api-design-4",
+   "unique": false
+  },
+  {
+   "title": "Upload a video",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#upload-a-video",
+   "unique": true
+  },
+  {
+   "title": "Streaming a video",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#streaming-a-video",
+   "unique": true
+  },
+  {
+   "title": "Search for a video",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#search-for-a-video",
+   "unique": true
+  },
+  {
+   "title": "Add a comment",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#add-a-comment",
+   "unique": true
+  },
+  {
+   "title": "High-level design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-design-3",
+   "unique": false
+  },
+  {
+   "title": "Architecture",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#architecture-2",
+   "unique": false
+  },
+  {
+   "title": "Video processing",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#video-processing",
+   "unique": true
+  },
+  {
+   "title": "Video streaming",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#video-streaming",
+   "unique": true
+  },
+  {
+   "title": "Searching",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#searching",
+   "unique": true
+  },
+  {
+   "title": "Sharing",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#sharing",
+   "unique": true
+  },
+  {
+   "title": "Detailed design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#detailed-design-4",
+   "unique": false
+  },
+  {
+   "title": "Data Partitioning",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-partitioning-4",
+   "unique": false
+  },
+  {
+   "title": "Geo-blocking",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#geo-blocking",
+   "unique": true
+  },
+  {
+   "title": "Recommendations",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#recommendations",
+   "unique": true
+  },
+  {
+   "title": "Metrics and Analytics",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#metrics-and-analytics-2",
+   "unique": false
+  },
+  {
+   "title": "Caching",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#caching-4",
+   "unique": false
+  },
+  {
+   "title": "Media streaming and storage",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#media-streaming-and-storage",
+   "unique": true
+  },
+  {
+   "title": "Content Delivery Network (CDN)",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#content-delivery-network-cdn-3",
+   "unique": false
+  },
+  {
+   "title": "Identify and resolve bottlenecks",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#identify-and-resolve-bottlenecks-4",
+   "unique": false
+  },
+  {
+   "title": "Uber",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#uber",
+   "unique": true
+  },
+  {
+   "title": "What is Uber?",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-is-uber",
+   "unique": true
+  },
+  {
+   "title": "Requirements",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#requirements-4",
+   "unique": false
+  },
+  {
+   "title": "Functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#functional-requirements-5",
+   "unique": false
+  },
+  {
+   "title": "Non-functional requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#non-functional-requirements-5",
+   "unique": false
+  },
+  {
+   "title": "Extended requirements",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#extended-requirements-5",
+   "unique": false
+  },
+  {
+   "title": "Estimation and Constraints",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#estimation-and-constraints-5",
+   "unique": false
+  },
+  {
+   "title": "Traffic",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#traffic-4",
+   "unique": false
+  },
+  {
+   "title": "Storage",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#storage-6",
+   "unique": false
+  },
+  {
+   "title": "Bandwidth",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#bandwidth-4",
+   "unique": false
+  },
+  {
+   "title": "High-level estimate",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-estimate-4",
+   "unique": false
+  },
+  {
+   "title": "Data model design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-model-design-5",
+   "unique": false
+  },
+  {
+   "title": "What kind of database should we use?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#what-kind-of-database-should-we-use-4",
+   "unique": false
+  },
+  {
+   "title": "API design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#api-design-5",
+   "unique": false
+  },
+  {
+   "title": "Request a Ride",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#request-a-ride",
+   "unique": true
+  },
+  {
+   "title": "Cancel the Ride",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#cancel-the-ride",
+   "unique": true
+  },
+  {
+   "title": "Accept or Deny the Ride",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#accept-or-deny-the-ride",
+   "unique": true
+  },
+  {
+   "title": "Start or End the Trip",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#start-or-end-the-trip",
+   "unique": true
+  },
+  {
+   "title": "Rate the Trip",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#rate-the-trip",
+   "unique": true
+  },
+  {
+   "title": "High-level design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#high-level-design-4",
+   "unique": false
+  },
+  {
+   "title": "Architecture",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#architecture-3",
+   "unique": false
+  },
+  {
+   "title": "How is the service expected to work?",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#how-is-the-service-expected-to-work",
+   "unique": true
+  },
+  {
+   "title": "Location Tracking",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#location-tracking",
+   "unique": true
+  },
+  {
+   "title": "Ride Matching",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#ride-matching",
+   "unique": true
+  },
+  {
+   "title": "Payments",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#payments",
+   "unique": true
+  },
+  {
+   "title": "Notifications",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#notifications-2",
+   "unique": false
+  },
+  {
+   "title": "Detailed design",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#detailed-design-5",
+   "unique": false
+  },
+  {
+   "title": "Data Partitioning",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#data-partitioning-5",
+   "unique": false
+  },
+  {
+   "title": "Metrics and Analytics",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#metrics-and-analytics-3",
+   "unique": false
+  },
+  {
+   "title": "Caching",
+   "depth": 3,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#caching-5",
+   "unique": false
+  },
+  {
+   "title": "Identify and resolve bottlenecks",
+   "depth": 2,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#identify-and-resolve-bottlenecks-5",
+   "unique": false
+  },
+  {
+   "title": "Next Steps",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#next-steps",
+   "unique": true
+  },
+  {
+   "title": "References",
+   "depth": 1,
+   "url": "https://github.com/karanpratapsingh/system-design/blob/main/README.md#references",
+   "unique": true
+  }
+ ],
+ "toc": {
+  "links": 59,
+  "unmatched": []
+ }
+}

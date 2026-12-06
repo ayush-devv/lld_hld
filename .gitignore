@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-test/
+shots-test/
+*.log
+*.tsbuildinfo
+.DS_Store
+# machine-local Claude Code settings
+**/.claude/settings.local.json
+# plugin eval run output
+**/evals/results/

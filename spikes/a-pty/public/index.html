@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Spike a+b — embedded claude</title>
+  <link rel="stylesheet" href="/xterm/css/xterm.css" />
+  <style>
+    body { margin: 0; background: #0f1115; color: #d6d9e0; font: 13px/1.4 -apple-system, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+    header { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #23262d; }
+    #state { padding: 2px 8px; border-radius: 10px; background: #333; font-weight: 600; }
+    #state.idle { background: #1f6f43; } #state.busy { background: #8a6d1c; } #state.dialog { background: #9b2c2c; }
+    input { flex: 1; background: #181b21; border: 1px solid #2c3038; color: inherit; padding: 6px 8px; border-radius: 6px; }
+    button { background: #2b5cff; color: white; border: 0; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+    button.secondary { background: #2c3038; }
+    main { flex: 1; display: flex; min-height: 0; }
+    #term { flex: 1; padding: 6px; }
+    #log { width: 300px; overflow: auto; border-left: 1px solid #23262d; padding: 6px 8px; font: 11px ui-monospace, monospace; color: #9aa0ab; }
+  </style>
+</head>
+<body>
+  <header>
+    <span id="state">…</span><span id="queue">queue 0</span>
+    <input id="ask" placeholder='Ask (simulates the canvas "Ask" button) — e.g. why a queue here?' />
+    <button id="send">Ask</button>
+    <button id="force" class="secondary" title="Use after Esc-interrupt (Stop hook does not fire)">force idle</button>
+  </header>
+  <main><div id="term"></div><div id="log"></div></main>
+  <script src="/xterm/lib/xterm.js"></script>
+  <script src="/xterm-fit/lib/addon-fit.js"></script>
+  <script>
+    const term = new Terminal({ fontFamily: 'Menlo, monospace', fontSize: 13, cursorBlink: true, theme: { background: '#0f1115' } });
+    const fit = new FitAddon.FitAddon();
+    term.loadAddon(fit);
+    term.open(document.getElementById('term'));
+    fit.fit();
+
+    const ws = new WebSocket(`ws://${location.host}/ws`);
+    const stateEl = document.getElementById('state'), queueEl = document.getElementById('queue'), logEl = document.getElementById('log');
+    const log = (s) => { const d = document.createElement('div'); d.textContent = `${new Date().toLocaleTimeString()} ${s}`; logEl.prepend(d); };
+    const sendResize = () => ws.readyState === 1 && ws.send(JSON.stringify({ type: 'resize', cols: term.cols, rows: term.rows }));
+
+    ws.onopen = sendResize;
+    ws.onmessage = (e) => {
+      const m = JSON.parse(e.data);
+      if (m.type === 'out') term.write(m.data);
+      if (m.type === 'state') { stateEl.textContent = m.state; stateEl.className = m.state; queueEl.textContent = `queue ${m.queue}`; log(`state=${m.state} (${m.why})`); }
+      if (m.type === 'hook') log(`hook ${m.ev} ${m.detail}`);
+    };
+    term.onData((d) => ws.send(JSON.stringify({ type: 'in', data: d })));
+    window.addEventListener('resize', () => { fit.fit(); sendResize(); });
+
+    const ask = async () => {
+      const input = document.getElementById('ask');
+      if (!input.value.trim()) return;
+      const r = await fetch('/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: input.value }) });
+      log(`ask → ${JSON.stringify(await r.json())}`);
+      input.value = '';
+    };
+    document.getElementById('send').onclick = ask;
+    document.getElementById('ask').onkeydown = (e) => e.key === 'Enter' && ask();
+    document.getElementById('force').onclick = () => fetch('/force-idle', { method: 'POST' });
+  </script>
+</body>
+</html>

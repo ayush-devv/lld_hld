@@ -1,0 +1,522 @@
+{
+ "id": "algomaster-lld",
+ "repo": "ashishps1/awesome-low-level-design",
+ "fetchedAt": "2026-12-06",
+ "entries": [
+  {
+   "title": "Classes and Objects",
+   "section": "OOP Fundamentals",
+   "url": "https://algomaster.io/learn/lld/classes-and-objects"
+  },
+  {
+   "title": "Enums",
+   "section": "OOP Fundamentals",
+   "url": "https://algomaster.io/learn/lld/enums"
+  },
+  {
+   "title": "Interfaces",
+   "section": "OOP Fundamentals",
+   "url": "https://algomaster.io/learn/lld/interfaces"
+  },
+  {
+   "title": "Encapsulation",
+   "section": "OOP Fundamentals",
+   "url": "https://algomaster.io/learn/lld/encapsulation"
+  },
+  {
+   "title": "Abstraction",
+   "section": "OOP Fundamentals",
+   "url": "https://algomaster.io/learn/lld/abstraction"
+  },
+  {
+   "title": "Inheritance",
+   "section": "OOP Fundamentals",
+   "url": "https://algomaster.io/learn/lld/inheritance"
+  },
+  {
+   "title": "Polymorphism",
+   "section": "OOP Fundamentals",
+   "url": "https://algomaster.io/learn/lld/polymorphism"
+  },
+  {
+   "title": "Association",
+   "section": "Class Relationships",
+   "url": "https://algomaster.io/learn/lld/association"
+  },
+  {
+   "title": "Aggregation",
+   "section": "Class Relationships",
+   "url": "https://algomaster.io/learn/lld/aggregation"
+  },
+  {
+   "title": "Composition",
+   "section": "Class Relationships",
+   "url": "https://algomaster.io/learn/lld/composition"
+  },
+  {
+   "title": "Dependency",
+   "section": "Class Relationships",
+   "url": "https://algomaster.io/learn/lld/dependency"
+  },
+  {
+   "title": "DRY Principle",
+   "section": "Design Principles",
+   "url": "https://algomaster.io/learn/lld/dry"
+  },
+  {
+   "title": "YAGNI Principle",
+   "section": "Design Principles",
+   "url": "https://algomaster.io/learn/lld/yagni"
+  },
+  {
+   "title": "KISS Principle",
+   "section": "Design Principles",
+   "url": "https://algomaster.io/learn/lld/kiss"
+  },
+  {
+   "title": "SOLID Principles with Pictures",
+   "section": "Design Principles",
+   "url": "https://medium.com/backticks-tildes/the-s-o-l-i-d-principles-in-pictures-b34ce2f1e898"
+  },
+  {
+   "title": "SOLID Principles with Code",
+   "section": "Design Principles",
+   "url": "https://blog.algomaster.io/p/solid-principles-explained-with-code"
+  },
+  {
+   "title": "Singleton",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/singleton"
+  },
+  {
+   "title": "Adapter",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/adapter"
+  },
+  {
+   "title": "Iterator",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/iterator"
+  },
+  {
+   "title": "Factory Method",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/factory-method"
+  },
+  {
+   "title": "Bridge",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/bridge"
+  },
+  {
+   "title": "Observer",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/observer"
+  },
+  {
+   "title": "Abstract Factory",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/abstract-factory"
+  },
+  {
+   "title": "Composite",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/composite"
+  },
+  {
+   "title": "Strategy",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/strategy"
+  },
+  {
+   "title": "Builder",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/builder"
+  },
+  {
+   "title": "Decorator",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/decorator"
+  },
+  {
+   "title": "Command",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/command"
+  },
+  {
+   "title": "Prototype",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/prototype"
+  },
+  {
+   "title": "Facade",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/facade"
+  },
+  {
+   "title": "State",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/state"
+  },
+  {
+   "title": "Flyweight",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/flyweight"
+  },
+  {
+   "title": "Template Method",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/template-method"
+  },
+  {
+   "title": "Proxy",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/proxy"
+  },
+  {
+   "title": "Visitor",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/visitor"
+  },
+  {
+   "title": "Mediator",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/mediator"
+  },
+  {
+   "title": "Memento",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/memento"
+  },
+  {
+   "title": "Chain of Responsibility",
+   "section": "Design Patterns",
+   "url": "https://algomaster.io/learn/lld/chain-of-responsibility"
+  },
+  {
+   "title": "Class Diagram",
+   "section": "UML",
+   "url": "https://algomaster.io/learn/lld/class-diagram"
+  },
+  {
+   "title": "Use Case Diagram",
+   "section": "UML",
+   "url": "https://algomaster.io/learn/lld/use-case-diagram"
+  },
+  {
+   "title": "Sequence Diagram",
+   "section": "UML",
+   "url": "https://algomaster.io/learn/lld/sequence-diagram"
+  },
+  {
+   "title": "Activity Diagram",
+   "section": "UML",
+   "url": "https://algomaster.io/learn/lld/activity-diagram"
+  },
+  {
+   "title": "State Machine Diagram",
+   "section": "UML",
+   "url": "https://algomaster.io/learn/lld/state-machine-diagram"
+  },
+  {
+   "title": "Introduction to Concurrency",
+   "section": "Concurrency 101",
+   "url": "https://algomaster.io/learn/concurrency-interview/introduction-to-concurrency"
+  },
+  {
+   "title": "Concurrency vs Parallelism",
+   "section": "Concurrency 101",
+   "url": "https://algomaster.io/learn/concurrency-interview/concurrency-vs-parallelism"
+  },
+  {
+   "title": "Processes vs Threads",
+   "section": "Concurrency 101",
+   "url": "https://algomaster.io/learn/concurrency-interview/processes-vs-threads"
+  },
+  {
+   "title": "Thread Lifecycle and States",
+   "section": "Concurrency 101",
+   "url": "https://algomaster.io/learn/concurrency-interview/thread-lifecycle-and-states"
+  },
+  {
+   "title": "Race Conditions and Critical Sections",
+   "section": "Concurrency 101",
+   "url": "https://algomaster.io/learn/concurrency-interview/race-conditions-and-critical-sections"
+  },
+  {
+   "title": "Mutex (Mutual Exclusion)",
+   "section": "Synchronization Primitives",
+   "url": "https://algomaster.io/learn/concurrency-interview/mutex"
+  },
+  {
+   "title": "Semaphores",
+   "section": "Synchronization Primitives",
+   "url": "https://algomaster.io/learn/concurrency-interview/semaphores"
+  },
+  {
+   "title": "Condition Variables",
+   "section": "Synchronization Primitives",
+   "url": "https://algomaster.io/learn/concurrency-interview/condition-variables"
+  },
+  {
+   "title": "Coarse-grained vs Fine-grained Locking",
+   "section": "Synchronization Primitives",
+   "url": "https://algomaster.io/learn/concurrency-interview/coarse-vs-fine-grained-locking"
+  },
+  {
+   "title": "Reentrant Locks",
+   "section": "Synchronization Primitives",
+   "url": "https://algomaster.io/learn/concurrency-interview/reentrant-locks"
+  },
+  {
+   "title": "Try-Lock and Timed Locking",
+   "section": "Synchronization Primitives",
+   "url": "https://algomaster.io/learn/concurrency-interview/try-lock-and-timed-locking"
+  },
+  {
+   "title": "Compare-and-Swap (CAS)",
+   "section": "Synchronization Primitives",
+   "url": "https://algomaster.io/learn/concurrency-interview/compare-and-swap"
+  },
+  {
+   "title": "Deadlock",
+   "section": "Concurrency Challenges",
+   "url": "https://algomaster.io/learn/concurrency-interview/deadlock"
+  },
+  {
+   "title": "Livelock",
+   "section": "Concurrency Challenges",
+   "url": "https://algomaster.io/learn/concurrency-interview/livelock"
+  },
+  {
+   "title": "Signaling Pattern",
+   "section": "Concurrency Patterns",
+   "url": "https://algomaster.io/learn/concurrency-interview/signaling-pattern"
+  },
+  {
+   "title": "Thread Pool Pattern",
+   "section": "Concurrency Patterns",
+   "url": "https://algomaster.io/learn/concurrency-interview/thread-pool-pattern"
+  },
+  {
+   "title": "Producer-Consumer Pattern",
+   "section": "Concurrency Patterns",
+   "url": "https://algomaster.io/learn/concurrency-interview/producer-consumer-pattern"
+  },
+  {
+   "title": "Reader-Writer Pattern",
+   "section": "Concurrency Patterns",
+   "url": "https://algomaster.io/learn/concurrency-interview/reader-writer-pattern"
+  },
+  {
+   "title": "Design Parking Lot",
+   "section": "Easy Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/parking-lot.md"
+  },
+  {
+   "title": "Design Stack Overflow",
+   "section": "Easy Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/stack-overflow.md"
+  },
+  {
+   "title": "Design a Vending Machine",
+   "section": "Easy Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/vending-machine.md"
+  },
+  {
+   "title": "Design Logging Framework",
+   "section": "Easy Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/logging-framework.md"
+  },
+  {
+   "title": "Design Traffic Signal Control System",
+   "section": "Easy Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/traffic-signal.md"
+  },
+  {
+   "title": "Design Coffee Vending Machine",
+   "section": "Easy Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/coffee-vending-machine.md"
+  },
+  {
+   "title": "Design a Task Management System",
+   "section": "Easy Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/task-management-system.md"
+  },
+  {
+   "title": "Design ATM",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/atm.md"
+  },
+  {
+   "title": "Design LinkedIn",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/linkedin.md"
+  },
+  {
+   "title": "Design LRU Cache",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/lru-cache.md"
+  },
+  {
+   "title": "Design Tic Tac Toe Game",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/tic-tac-toe.md"
+  },
+  {
+   "title": "Design Pub Sub System",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/pub-sub-system.md"
+  },
+  {
+   "title": "Design an Elevator System",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/elevator-system.md"
+  },
+  {
+   "title": "Design Car Rental System",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/car-rental-system.md"
+  },
+  {
+   "title": "Design an Online Auction System",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/online-auction-system.md"
+  },
+  {
+   "title": "Design Hotel Management System",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/hotel-management-system.md"
+  },
+  {
+   "title": "Design a Digital Wallet Service",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/digital-wallet-service.md"
+  },
+  {
+   "title": "Design Airline Management System",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/airline-management-system.md"
+  },
+  {
+   "title": "Design a Library Management System",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/library-management-system.md"
+  },
+  {
+   "title": "Design a Social Network like Facebook",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/social-networking-service.md"
+  },
+  {
+   "title": "Design Restaurant Management System",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/restaurant-management-system.md"
+  },
+  {
+   "title": "Design a Concert Ticket Booking System",
+   "section": "Medium Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/concert-ticket-booking-system.md"
+  },
+  {
+   "title": "Design CricInfo",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/cricinfo.md"
+  },
+  {
+   "title": "Design Splitwise",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/splitwise.md"
+  },
+  {
+   "title": "Design Chess Game",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/chess-game.md"
+  },
+  {
+   "title": "Design a Snake and Ladder game",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/snake-and-ladder.md"
+  },
+  {
+   "title": "Design Ride-Sharing Service like Uber",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/ride-sharing-service.md"
+  },
+  {
+   "title": "Design Course Registration System",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/course-registration-system.md"
+  },
+  {
+   "title": "Design Movie Ticket Booking System",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/movie-ticket-booking-system.md"
+  },
+  {
+   "title": "Design Online Shopping System like Amazon",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/online-shopping-service.md"
+  },
+  {
+   "title": "Design Online Stock Brokerage System",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/online-stock-brokerage-system.md"
+  },
+  {
+   "title": "Design Music Streaming Service like Spotify",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/music-streaming-service.md"
+  },
+  {
+   "title": "Design Online Food Delivery Service like Swiggy",
+   "section": "Hard Problems",
+   "url": "https://github.com/ashishps1/awesome-low-level-design/blob/main/problems/food-delivery-service.md"
+  },
+  {
+   "title": "Print FooBar Alternately",
+   "section": "Concurrency and Multi-threading Problems",
+   "url": "https://algomaster.io/learn/concurrency-interview/print-foobar-alternately"
+  },
+  {
+   "title": "Print Zero Even Odd",
+   "section": "Concurrency and Multi-threading Problems",
+   "url": "https://algomaster.io/learn/concurrency-interview/print-zero-even-odd"
+  },
+  {
+   "title": "Fizz Buzz Multithreaded",
+   "section": "Concurrency and Multi-threading Problems",
+   "url": "https://algomaster.io/learn/concurrency-interview/fizz-buzz-multithreaded"
+  },
+  {
+   "title": "Building H2O Molecule",
+   "section": "Concurrency and Multi-threading Problems",
+   "url": "https://algomaster.io/learn/concurrency-interview/building-h2o"
+  },
+  {
+   "title": "Design Thread-Safe Cache with TTL",
+   "section": "Concurrency and Multi-threading Problems",
+   "url": "https://algomaster.io/learn/concurrency-interview/design-thread-safe-cache-with-ttl"
+  },
+  {
+   "title": "Design Concurrent HashMap",
+   "section": "Concurrency and Multi-threading Problems",
+   "url": "https://algomaster.io/learn/concurrency-interview/design-concurrent-hashmap"
+  },
+  {
+   "title": "Design Thread-Safe Blocking Queue",
+   "section": "Concurrency and Multi-threading Problems",
+   "url": "https://algomaster.io/learn/concurrency-interview/design-thread-safe-blocking-queue"
+  },
+  {
+   "title": "Design Concurrent Bloom Filter",
+   "section": "Concurrency and Multi-threading Problems",
+   "url": "https://algomaster.io/learn/concurrency-interview/design-concurrent-bloom-filter"
+  },
+  {
+   "title": "Multi-threaded Merge Sort",
+   "section": "Concurrency and Multi-threading Problems",
+   "url": "https://algomaster.io/learn/concurrency-interview/multi-threaded-merge-sort"
+  }
+ ]
+}

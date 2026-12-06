@@ -1,0 +1,1043 @@
+{
+ "id": "primer",
+ "repo": "donnemartin/system-design-primer",
+ "fetchedAt": "2026-12-06",
+ "entries": [
+  {
+   "title": "The System Design Primer",
+   "depth": 1,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#the-system-design-primer",
+   "unique": true
+  },
+  {
+   "title": "Motivation",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#motivation",
+   "unique": true
+  },
+  {
+   "title": "Learn how to design large-scale systems",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#learn-how-to-design-large-scale-systems",
+   "unique": true
+  },
+  {
+   "title": "Learn from the open source community",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#learn-from-the-open-source-community",
+   "unique": true
+  },
+  {
+   "title": "Prep for the system design interview",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#prep-for-the-system-design-interview",
+   "unique": true
+  },
+  {
+   "title": "Anki flashcards",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#anki-flashcards",
+   "unique": true
+  },
+  {
+   "title": "Coding Resource: Interactive Coding Challenges",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#coding-resource-interactive-coding-challenges",
+   "unique": true
+  },
+  {
+   "title": "Contributing",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#contributing",
+   "unique": true
+  },
+  {
+   "title": "Index of system design topics",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#index-of-system-design-topics",
+   "unique": true
+  },
+  {
+   "title": "Study guide",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#study-guide",
+   "unique": true
+  },
+  {
+   "title": "How to approach a system design interview question",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#how-to-approach-a-system-design-interview-question",
+   "unique": true
+  },
+  {
+   "title": "Step 1: Outline use cases, constraints, and assumptions",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#step-1-outline-use-cases-constraints-and-assumptions",
+   "unique": true
+  },
+  {
+   "title": "Step 2: Create a high level design",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#step-2-create-a-high-level-design",
+   "unique": true
+  },
+  {
+   "title": "Step 3: Design core components",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#step-3-design-core-components",
+   "unique": true
+  },
+  {
+   "title": "Step 4: Scale the design",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#step-4-scale-the-design",
+   "unique": true
+  },
+  {
+   "title": "Back-of-the-envelope calculations",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#back-of-the-envelope-calculations",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading",
+   "unique": false
+  },
+  {
+   "title": "System design interview questions with solutions",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#system-design-interview-questions-with-solutions",
+   "unique": true
+  },
+  {
+   "title": "Design Pastebin.com (or Bit.ly)",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#design-pastebincom-or-bitly",
+   "unique": true
+  },
+  {
+   "title": "Design the Twitter timeline and search (or Facebook feed and search)",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#design-the-twitter-timeline-and-search-or-facebook-feed-and-search",
+   "unique": true
+  },
+  {
+   "title": "Design a web crawler",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#design-a-web-crawler",
+   "unique": true
+  },
+  {
+   "title": "Design Mint.com",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#design-mintcom",
+   "unique": true
+  },
+  {
+   "title": "Design the data structures for a social network",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#design-the-data-structures-for-a-social-network",
+   "unique": true
+  },
+  {
+   "title": "Design a key-value store for a search engine",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#design-a-key-value-store-for-a-search-engine",
+   "unique": true
+  },
+  {
+   "title": "Design Amazon's sales ranking by category feature",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#design-amazons-sales-ranking-by-category-feature",
+   "unique": true
+  },
+  {
+   "title": "Design a system that scales to millions of users on AWS",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#design-a-system-that-scales-to-millions-of-users-on-aws",
+   "unique": true
+  },
+  {
+   "title": "Object-oriented design interview questions with solutions",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#object-oriented-design-interview-questions-with-solutions",
+   "unique": true
+  },
+  {
+   "title": "System design topics: start here",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#system-design-topics-start-here",
+   "unique": true
+  },
+  {
+   "title": "Step 1: Review the scalability video lecture",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#step-1-review-the-scalability-video-lecture",
+   "unique": true
+  },
+  {
+   "title": "Step 2: Review the scalability article",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#step-2-review-the-scalability-article",
+   "unique": true
+  },
+  {
+   "title": "Next steps",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#next-steps",
+   "unique": true
+  },
+  {
+   "title": "Performance vs scalability",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#performance-vs-scalability",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-1",
+   "unique": false
+  },
+  {
+   "title": "Latency vs throughput",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#latency-vs-throughput",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-2",
+   "unique": false
+  },
+  {
+   "title": "Availability vs consistency",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#availability-vs-consistency",
+   "unique": true
+  },
+  {
+   "title": "CAP theorem",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#cap-theorem",
+   "unique": true
+  },
+  {
+   "title": "CP - consistency and partition tolerance",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#cp---consistency-and-partition-tolerance",
+   "unique": true
+  },
+  {
+   "title": "AP - availability and partition tolerance",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#ap---availability-and-partition-tolerance",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-3",
+   "unique": false
+  },
+  {
+   "title": "Consistency patterns",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#consistency-patterns",
+   "unique": true
+  },
+  {
+   "title": "Weak consistency",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#weak-consistency",
+   "unique": true
+  },
+  {
+   "title": "Eventual consistency",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#eventual-consistency",
+   "unique": true
+  },
+  {
+   "title": "Strong consistency",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#strong-consistency",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-4",
+   "unique": false
+  },
+  {
+   "title": "Availability patterns",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#availability-patterns",
+   "unique": true
+  },
+  {
+   "title": "Fail-over",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#fail-over",
+   "unique": true
+  },
+  {
+   "title": "Active-passive",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#active-passive",
+   "unique": true
+  },
+  {
+   "title": "Active-active",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#active-active",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): failover",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-failover",
+   "unique": true
+  },
+  {
+   "title": "Replication",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#replication",
+   "unique": true
+  },
+  {
+   "title": "Master-slave and master-master",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#master-slave-and-master-master",
+   "unique": true
+  },
+  {
+   "title": "Availability in numbers",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#availability-in-numbers",
+   "unique": true
+  },
+  {
+   "title": "99.9% availability - three 9s",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#999-availability---three-9s",
+   "unique": true
+  },
+  {
+   "title": "99.99% availability - four 9s",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#9999-availability---four-9s",
+   "unique": true
+  },
+  {
+   "title": "Availability in parallel vs in sequence",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#availability-in-parallel-vs-in-sequence",
+   "unique": true
+  },
+  {
+   "title": "In sequence",
+   "depth": 6,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#in-sequence",
+   "unique": true
+  },
+  {
+   "title": "In parallel",
+   "depth": 6,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#in-parallel",
+   "unique": true
+  },
+  {
+   "title": "Domain name system",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#domain-name-system",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): DNS",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-dns",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-5",
+   "unique": false
+  },
+  {
+   "title": "Content delivery network",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#content-delivery-network",
+   "unique": true
+  },
+  {
+   "title": "Push CDNs",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#push-cdns",
+   "unique": true
+  },
+  {
+   "title": "Pull CDNs",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#pull-cdns",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): CDN",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-cdn",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-6",
+   "unique": false
+  },
+  {
+   "title": "Load balancer",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#load-balancer",
+   "unique": true
+  },
+  {
+   "title": "Layer 4 load balancing",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#layer-4-load-balancing",
+   "unique": true
+  },
+  {
+   "title": "Layer 7 load balancing",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#layer-7-load-balancing",
+   "unique": true
+  },
+  {
+   "title": "Horizontal scaling",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#horizontal-scaling",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): horizontal scaling",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-horizontal-scaling",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): load balancer",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-load-balancer",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-7",
+   "unique": false
+  },
+  {
+   "title": "Reverse proxy (web server)",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#reverse-proxy-web-server",
+   "unique": true
+  },
+  {
+   "title": "Load balancer vs reverse proxy",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#load-balancer-vs-reverse-proxy",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): reverse proxy",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-reverse-proxy",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-8",
+   "unique": false
+  },
+  {
+   "title": "Application layer",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#application-layer",
+   "unique": true
+  },
+  {
+   "title": "Microservices",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#microservices",
+   "unique": true
+  },
+  {
+   "title": "Service Discovery",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#service-discovery",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): application layer",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-application-layer",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-9",
+   "unique": false
+  },
+  {
+   "title": "Database",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#database",
+   "unique": true
+  },
+  {
+   "title": "Relational database management system (RDBMS)",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#relational-database-management-system-rdbms",
+   "unique": true
+  },
+  {
+   "title": "Master-slave replication",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#master-slave-replication",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): master-slave replication",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-master-slave-replication",
+   "unique": true
+  },
+  {
+   "title": "Master-master replication",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#master-master-replication",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): master-master replication",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-master-master-replication",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): replication",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-replication",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: replication",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-replication",
+   "unique": true
+  },
+  {
+   "title": "Federation",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#federation",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): federation",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-federation",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: federation",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-federation",
+   "unique": true
+  },
+  {
+   "title": "Sharding",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sharding",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): sharding",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-sharding",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: sharding",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-sharding",
+   "unique": true
+  },
+  {
+   "title": "Denormalization",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#denormalization",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): denormalization",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-denormalization",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: denormalization",
+   "depth": 6,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-denormalization",
+   "unique": true
+  },
+  {
+   "title": "SQL tuning",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sql-tuning",
+   "unique": true
+  },
+  {
+   "title": "Tighten up the schema",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#tighten-up-the-schema",
+   "unique": true
+  },
+  {
+   "title": "Use good indices",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#use-good-indices",
+   "unique": true
+  },
+  {
+   "title": "Avoid expensive joins",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#avoid-expensive-joins",
+   "unique": true
+  },
+  {
+   "title": "Partition tables",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#partition-tables",
+   "unique": true
+  },
+  {
+   "title": "Tune the query cache",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#tune-the-query-cache",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: SQL tuning",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-sql-tuning",
+   "unique": true
+  },
+  {
+   "title": "NoSQL",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#nosql",
+   "unique": true
+  },
+  {
+   "title": "Key-value store",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#key-value-store",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: key-value store",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-key-value-store",
+   "unique": true
+  },
+  {
+   "title": "Document store",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#document-store",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: document store",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-document-store",
+   "unique": true
+  },
+  {
+   "title": "Wide column store",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#wide-column-store",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: wide column store",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-wide-column-store",
+   "unique": true
+  },
+  {
+   "title": "Graph database",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#graph-database",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: graph",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-graph",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: NoSQL",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-nosql",
+   "unique": true
+  },
+  {
+   "title": "SQL or NoSQL",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sql-or-nosql",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: SQL or NoSQL",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-sql-or-nosql",
+   "unique": true
+  },
+  {
+   "title": "Cache",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#cache",
+   "unique": true
+  },
+  {
+   "title": "Client caching",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#client-caching",
+   "unique": true
+  },
+  {
+   "title": "CDN caching",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#cdn-caching",
+   "unique": true
+  },
+  {
+   "title": "Web server caching",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#web-server-caching",
+   "unique": true
+  },
+  {
+   "title": "Database caching",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#database-caching",
+   "unique": true
+  },
+  {
+   "title": "Application caching",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#application-caching",
+   "unique": true
+  },
+  {
+   "title": "Caching at the database query level",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#caching-at-the-database-query-level",
+   "unique": true
+  },
+  {
+   "title": "Caching at the object level",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#caching-at-the-object-level",
+   "unique": true
+  },
+  {
+   "title": "When to update the cache",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#when-to-update-the-cache",
+   "unique": true
+  },
+  {
+   "title": "Cache-aside",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#cache-aside",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): cache-aside",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-cache-aside",
+   "unique": true
+  },
+  {
+   "title": "Write-through",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#write-through",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): write through",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-write-through",
+   "unique": true
+  },
+  {
+   "title": "Write-behind (write-back)",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#write-behind-write-back",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): write-behind",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-write-behind",
+   "unique": true
+  },
+  {
+   "title": "Refresh-ahead",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#refresh-ahead",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): refresh-ahead",
+   "depth": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-refresh-ahead",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): cache",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-cache",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-10",
+   "unique": false
+  },
+  {
+   "title": "Asynchronism",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#asynchronism",
+   "unique": true
+  },
+  {
+   "title": "Message queues",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#message-queues",
+   "unique": true
+  },
+  {
+   "title": "Task queues",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#task-queues",
+   "unique": true
+  },
+  {
+   "title": "Back pressure",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#back-pressure",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): asynchronism",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-asynchronism",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-11",
+   "unique": false
+  },
+  {
+   "title": "Communication",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#communication",
+   "unique": true
+  },
+  {
+   "title": "Hypertext transfer protocol (HTTP)",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#hypertext-transfer-protocol-http",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: HTTP",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-http",
+   "unique": true
+  },
+  {
+   "title": "Transmission control protocol (TCP)",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#transmission-control-protocol-tcp",
+   "unique": true
+  },
+  {
+   "title": "User datagram protocol (UDP)",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#user-datagram-protocol-udp",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: TCP and UDP",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-tcp-and-udp",
+   "unique": true
+  },
+  {
+   "title": "Remote procedure call (RPC)",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#remote-procedure-call-rpc",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): RPC",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-rpc",
+   "unique": true
+  },
+  {
+   "title": "Representational state transfer (REST)",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#representational-state-transfer-rest",
+   "unique": true
+  },
+  {
+   "title": "Disadvantage(s): REST",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#disadvantages-rest",
+   "unique": true
+  },
+  {
+   "title": "RPC and REST calls comparison",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#rpc-and-rest-calls-comparison",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading: REST and RPC",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-rest-and-rpc",
+   "unique": true
+  },
+  {
+   "title": "Security",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#security",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-12",
+   "unique": false
+  },
+  {
+   "title": "Appendix",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#appendix",
+   "unique": true
+  },
+  {
+   "title": "Powers of two table",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#powers-of-two-table",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-13",
+   "unique": false
+  },
+  {
+   "title": "Latency numbers every programmer should know",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#latency-numbers-every-programmer-should-know",
+   "unique": true
+  },
+  {
+   "title": "Latency numbers visualized",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#latency-numbers-visualized",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-14",
+   "unique": false
+  },
+  {
+   "title": "Additional system design interview questions",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#additional-system-design-interview-questions",
+   "unique": true
+  },
+  {
+   "title": "Real world architectures",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#real-world-architectures",
+   "unique": true
+  },
+  {
+   "title": "Company architectures",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#company-architectures",
+   "unique": true
+  },
+  {
+   "title": "Company engineering blogs",
+   "depth": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#company-engineering-blogs",
+   "unique": true
+  },
+  {
+   "title": "Source(s) and further reading",
+   "depth": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#sources-and-further-reading-15",
+   "unique": false
+  },
+  {
+   "title": "Under development",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#under-development",
+   "unique": true
+  },
+  {
+   "title": "Credits",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#credits",
+   "unique": true
+  },
+  {
+   "title": "Contact info",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#contact-info",
+   "unique": true
+  },
+  {
+   "title": "License",
+   "depth": 2,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/master/README.md#license",
+   "unique": true
+  }
+ ],
+ "toc": {
+  "links": 137,
+  "unmatched": []
+ }
+}
