@@ -7,6 +7,7 @@ Throwaway code. Each spike is judged against the exit test in PLAN.md §10. Star
 | (a) `claude` in xterm.js via node-pty | **Plumbing passes; real login still to check (user)** | `a-pty/smoke.js` gets a real TTY. Server + browser terminal built |
 | (b) Safe injection while busy or in a dialog | **Logic passes 7/7; real-claude adversarial test still to run (user)** | `node a-pty/selftest.js` |
 | (c) tldraw + ELK, dense L1 diagram, every step | **Passes; look approved by the user 7 Dec ("perfect"). Drag-reroute gap fixed 7 Dec** (19 single-node drags, 0 crossings) | `c-canvas/shots/*.png`, `cd c-canvas && npm run build && npm run preview` + `npm run verify` |
+| (c2) Same L1 diagram in Excalidraw (clean mode), for a side-by-side look test | **Built 7 Dec; waiting for the user's pick** | `c2-excalidraw/shots/excalidraw-{light,dark}.png` vs `c-canvas/shots/step-5.png` |
 | (d) Claude calls a studio MCP tool → canvas updates | **Plumbing passes 17/17 with a real MCP client; the real-Claude call is folded into your (a) run** | `node d-mcp/selftest.mjs`, `d-mcp/shots/url-shortener-*.png` |
 | (e) Our UserPromptSubmit hook alongside lean-ctx's | **Ready; graded in the combined run** (see "Combined run") | `node check-run.mjs` |
 | (f) Our skills win over global `interview-mentor` / `excalidraw` | **Ready; graded in the combined run**. Stub skills `studio-tutor` / `studio-draw` + project CLAUDE.md in `a-pty/workspace` | `node check-run.mjs` |
@@ -175,3 +176,21 @@ passing and failing logs; `a-pty/selftest.js` still passes 7/7.
   So (g) cannot catch the skill collision that (f) tests.
 - Cost of one case at the default `runs: 3`: about 6 agent runs (3 with the plugin, plus a 3-run no-plugin baseline) and 3 judge
   calls per `llm` grader per run. `--ablation none` skips the baseline. `--max-cost-usd` caps the list-price estimate, not plan usage.
+
+## (c2) Excalidraw look test, 7 Dec
+
+The user said Excalidraw's style looked cleaner, so `c2-excalidraw` renders the **same spec with the same ELK positions**
+in Excalidraw 0.18.1 (MIT): roughness 0 (no sketch), the Nunito font, Excalidraw's own palette, and our icons as SVG images.
+Light and dark themes (dark is Excalidraw's own colour-invert filter). `npm run build && npm run preview`, then `node shoot.mjs`.
+
+What switching would cost:
+- **Frames can't nest** in Excalidraw, and L1 nests App and Data tiers inside Region. Groups are drawn as rounded
+  rectangles plus a label, so you lose frame behaviour (drag the frame and its children follow; clipping).
+- **A card is 4 elements** (box, icon image, 2 texts) instead of one custom shape. They need to be grouped so they move as one, and
+  "click a node" has to map any of the four back to the node.
+- **Edges.** ELK's route draws fine as a plain arrow. But a bound arrow (one that follows a drag) gets its endpoints recomputed
+  by Excalidraw, and elbow arrows auto-route themselves (they won't follow ELK). So our drag rerouting (`route.ts`)
+  would have to be redone against Excalidraw's binding model.
+- **Step reveal.** There is no visibility API, so steps mean rebuilding the scene, or using opacity.
+- Text is measured when created, so fonts must load first (the first shots clipped "Mobile app" → "Mobile apr").
+- **Gains:** no license key or watermark, a very familiar UI, and a clean light look by default.
