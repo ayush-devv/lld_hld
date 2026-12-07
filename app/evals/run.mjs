@@ -58,9 +58,11 @@ ws.on('message', (raw) => {
 })
 await new Promise((r, j) => { ws.once('open', r); ws.once('error', j) })
 const send = (m) => ws.send(JSON.stringify(m))
+const LOGIN = /Please run \/login|Login expired|Not logged in/
 async function waitFor(pred, ms, what) {
   const t0 = Date.now()
-  while (!pred()) { if (Date.now() - t0 > ms) throw new Error(`timeout waiting for ${what} (state ${panel.state})`); await sleep(250) }
+  while (!pred()) {
+    if (LOGIN.test(panel.out.slice(-4000))) throw new Error('Claude is not logged in: run "claude" in a terminal and /login, then re-run the evals') if (Date.now() - t0 > ms) throw new Error(`timeout waiting for ${what} (state ${panel.state})`); await sleep(250) }
 }
 
 // ---------- transcript → turns ----------

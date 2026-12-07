@@ -23,6 +23,7 @@ export function ClaudePanel({ editor, dark, onCollapse, onMode }: { editor: Edit
   const [state, setState] = useState<State>('offline')
   const [queued, setQueued] = useState(0)
   const [text, setText] = useState('')
+  const [needsLogin, setNeedsLogin] = useState(false)
   const selected = useValue('selected', () => editor.getSelectedShapes().map(describe), [editor])
   const sess = useValue('session', () => session$.get(), [])
 
@@ -45,7 +46,7 @@ export function ClaudePanel({ editor, dark, onCollapse, onMode }: { editor: Edit
       ws.onclose = () => { setState('offline'); if (!stopped) retry = setTimeout(connect, 2000) }
       ws.onmessage = (e) => {
         const m = JSON.parse(e.data as string)
-        if (m.type === 'out') term.write(m.data)
+        if (m.type === 'out') { term.write(m.data); if (/Please run \/login|Login expired|Not logged in/.test(m.data)) setNeedsLogin(true) }
         else if (m.type === 'state') { setState(m.state); setQueued(m.queue) }
       }
     }
@@ -90,6 +91,12 @@ export function ClaudePanel({ editor, dark, onCollapse, onMode }: { editor: Edit
         onMode(m, pid)
         if (m !== 'free') ask(m === 'learn' ? `Start the lesson: ${title}.` : m === 'design' ? `Start a design session: ${title}.` : `Start the mock interview: ${title}.`)
       }} />
+      {needsLogin && (
+        <div data-testid="login-banner" style={{ padding: '6px 10px', background: '#fff3bf', color: '#5c3c00', fontSize: 12, display: 'flex', gap: 8, alignItems: 'center' }}>
+          Claude isn't logged in. Click the terminal below and type <code>/login</code> (uses your Claude subscription).
+          <button onClick={() => setNeedsLogin(false)} style={{ marginLeft: 'auto', border: 0, background: 'transparent', cursor: 'pointer' }}>✕</button>
+        </div>
+      )}
       <div ref={host} data-testid="claude-term" style={{ flex: 1, minHeight: 0, padding: '6px 4px 0 8px', background: '#16181d' }} />
       <div style={{ borderTop: `1px solid ${ui.border}`, padding: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
