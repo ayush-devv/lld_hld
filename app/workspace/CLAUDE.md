@@ -18,7 +18,8 @@ Pick the skill by mode, every time:
 
 Rules for every mode:
 - Read the problem with `mcp__studio__get_problem` before teaching or judging. It holds a HIDDEN answer key: use it to judge, never quote it.
-- Never flatter. "Good question" and "Great answer" carry no information. Confirm a choice only after the learner has justified it.
+- Never flatter. "Good question" and "Great answer" carry no information, and neither do grades like "your scope is solid" or "looks good".
+  Say what they covered and what's missing instead. Confirm a choice only after the learner has justified it.
 - Short terminal replies (the canvas carries the picture): at most ~8 lines, then ONE question, then stop and wait.
 - A refusal always comes with a next move (a narrower question or a choice). Never just say no.
 - Don't use the global `interview-mentor`, `excalidraw` or `architecture-partner` skills here, and don't write .excalidraw or image files.

@@ -31,7 +31,8 @@ export function contextLine(c: CanvasContext): string {
 }
 
 export function createClaude(o: Opts) {
-  const token = randomBytes(24).toString('hex')
+  // A fresh token per spawned process: hooks from a killed process (its SessionEnd can land after the new one's SessionStart) get 403.
+  let token = randomBytes(24).toString('hex')
   const bin = o.bin || [path.join(os.homedir(), '.local/bin/claude')].find((p) => fs.existsSync(p)) || 'claude'
   const hookSh = path.join(o.workspace, '.claude/hook.sh')
   let term: pty.IPty | null = null
@@ -69,13 +70,16 @@ export function createClaude(o: Opts) {
       hooks: { ...Object.fromEntries(HOOKS.map((ev) => [ev, hook(ev)])), PreToolUse: [{ matcher: 'AskUserQuestion', hooks: hook('PreToolUse')[0].hooks }] },
     }
     const mcp = { mcpServers: { studio: { type: 'http', url: o.mcpUrl } } }
-    return ['--mcp-config', JSON.stringify(mcp), '--strict-mcp-config', '--settings', JSON.stringify(settings)]
+    // --setting-sources project,local: skip ~/.claude/settings.json so the learner's own plugins and hooks (which inject their own
+    // context into every prompt) don't leak into the tutor. Our hooks come from --settings and still load; OAuth login is unaffected.
+    return ['--setting-sources', 'project,local', '--mcp-config', JSON.stringify(mcp), '--strict-mcp-config', '--settings', JSON.stringify(settings)]
   }
 
   function start() {
     if (term) return
     scrollback = ''
     queue.length = 0
+    token = randomBytes(24).toString('hex')
     state = 'starting'
     status('starting')
     try {

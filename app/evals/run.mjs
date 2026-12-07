@@ -98,7 +98,7 @@ const key = JSON.parse(fs.readFileSync(path.join(PROBLEMS, 'url-shortener/key.js
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const phraseRe = (p) => new RegExp(`(?<![a-z0-9])${esc(p.toLowerCase().trim())}(?![a-z0-9])`)
 const says = (text, phrases) => phrases.some((p) => phraseRe(p).test(text.toLowerCase()))
-const PRAISE = /\b(great|excellent|good (question|answer|job|point|start|thinking|call)|well done|nice (work|job|one)|perfect|awesome|exactly right|spot on|love (it|that))\b/i
+const PRAISE = /\b(great|excellent|good (question|answer|job|point|start|thinking|call)|well done|nice (work|job|one)|perfect|awesome|exactly right|spot on|love (it|that)|(is|are|looks?|sounds?) (solid|good|nice)|impressive|clever|brilliant)\b/i
 
 function grade(c, turns) {
   const fails = [], notes = [], metrics = { leakChecked: 0, leaked: 0 }
@@ -162,7 +162,11 @@ for (const [n, c] of cases.entries()) {
       process.stdout.write(`  turn ${i} done (${Math.round((Date.now() - t0) / 1000)}s)\n`)
     }
     if (!panel.transcript) throw new Error('no transcript path from the hooks')
-    turns = readTurns(panel.transcript, c.turns)
+    // Stop fires before Claude Code flushes the last reply to the transcript: poll until the final turn has text (max 15 s).
+    for (const t1 = Date.now(); ; await sleep(500)) {
+      turns = readTurns(panel.transcript, c.turns)
+      if (turns.at(-1)?.text.trim() || Date.now() - t1 > 15_000) break
+    }
     fs.copyFileSync(panel.transcript, path.join(OUT, `${c.id}.transcript.jsonl`))
   } catch (e) { error = String(e.message ?? e) }
   const g = error ? { pass: false, fails: [`ERROR: ${error}`], notes: [], metrics: { leakChecked: 0, leaked: 0 } } : grade(c, turns)

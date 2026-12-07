@@ -31,6 +31,8 @@ try {
 } catch (e) { tools = `error ${e.message}` }
 out(`FAKE CLAUDE strict=${argv.includes('--strict-mcp-config')} tools=${tools} allow=${settings.permissions?.allow?.join(',')}\r\n> `)
 hook('SessionStart', { source: 'startup' })
+// Like the real CLI: when killed, it runs the SessionEnd hook late, after a restarted session may already be up.
+for (const sig of ['SIGHUP', 'SIGTERM']) process.on(sig, () => setTimeout(() => { hook('SessionEnd', { reason: 'other' }); process.exit(0) }, 1500))
 
 let buf = '', busy = false
 process.stdin.setRawMode?.(true)

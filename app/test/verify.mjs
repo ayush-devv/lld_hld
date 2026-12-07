@@ -395,6 +395,20 @@ await page.screenshot({ path: path.join(SHOTS, 'chat-dark.png') })
 check('server: no rejected or failed saves', !serverProblems.length, serverProblems.join(' | '))
 const realErrors = errors.filter((e) => !/unload is not allowed/.test(e))
 check('no page errors', !realErrors.length, realErrors.join(' | '))
+// Restarting a live Claude (the eval harness does this per case): the killed process's late SessionEnd must not
+// knock the new session back to "starting". Runs last: this client takes over the /pty panel.
+{
+  const w = new WebSocket(`ws://127.0.0.1:${PORT}/pty`, { headers: { origin: BASE } })
+  let st = ''
+  w.on('message', (raw) => { const m = JSON.parse(String(raw)); if (m.type === 'state') st = m.state })
+  await new Promise((r) => w.on('open', r))
+  await sleep(300)
+  w.send(JSON.stringify({ type: 'restart' }))
+  await sleep(5000) // new SessionStart (~1 s) and the old process's SessionEnd (1.5 s after the kill) have both landed
+  check('restart of a live Claude ends idle (stale hooks from the killed process are refused)', st === 'idle', st)
+  w.close()
+}
+
 await mcp.close(); await browser.close(); await stopServer()
 console.log(failures.length ? `\n${failures.length} FAILED: ${failures.join('; ')}` : '\nALL PASS')
 process.exit(failures.length ? 1 : 0)
