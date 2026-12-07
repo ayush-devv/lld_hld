@@ -233,9 +233,17 @@ every change and the full suite runs weekly.
 | **P0 Spikes** (≈2–3 days) | (a) `claude` runs in xterm.js via node-pty with your login; (b) injecting text while Claude is busy or a dialog is open is safely queued; (c) tldraw + ELK renders the dense L1 master diagram cleanly at every step; (d) Claude calls one MCP tool on the studio server and the canvas updates live; (e) our UserPromptSubmit hook works alongside lean-ctx's; (f) in the embedded session, "teach me caching" / "draw this" fire *our* skills, not the global `interview-mentor` / `excalidraw`; (g) `claude plugin eval` runs one case with a mocked tool. Also apply for the tldraw hobby key | All pass, or we switch to the documented fallback |
 | **P1 Canvas** (**done 7 Dec**, `app/`, 36/36 checks) | Studio server + tldraw app: light/dark theme, icon shapes, frames, spec validator, ELK pipeline (Web Worker), step slider, WebSocket sync, persistence | Hand-written L1 master spec renders aligned; nothing moves between steps |
 | **P2 Bridge** (**one screen built 7 Dec**: canvas + embedded claude panel, Ask chips, queue, selection hook, 49/49 checks; left: click-node → Ask → highlight with the real Claude) | MCP tools (canvas + utility), embedded terminal, Ask button, selection hook, snapshot | Click a node → Ask → Claude names the node and highlights it |
-| **P3 Tutor** | Plugin: Learn + Review skills, teaching policy, progress store + FSRS, KB v1 (Basic level), first eval suites | Lesson 1.1 end to end; evals green |
-| **P4 Design + Mock** | Mind-map tab, stage-gated Design mode, answer keys, Mock mode reading *your* drawing, rubric scoring | URL shortener mock scored, with evidence |
-| **P5 Content** | HLD Medium/Advanced, then LLD track (class-box shapes) | Level exit bars met |
+
+**Revised 7 Dec 2026 after research 04 + PRODUCT.md:** build one vertical slice first (the URL shortener through every mode), with evals from the start. Numbers in brackets refer to the ideas in PRODUCT.md §3.
+
+| Phase | Deliverable | Exit test |
+|---|---|---|
+| **P3 Slice: Learn + tutor core** | Answer-key format [1] + the URL-shortener key · interviewer contract [2] and hint ladder [3] in the `studio-tutor` / `studio-design` skills · canvas roles by mode [9] · Learn lesson for its concepts · progress store · **mini eval harness** [5]: 3 simulated learners, leak rate + alternative acceptance on this one problem | The lesson runs end to end with the real Claude; leak rate < 10%; the valid-alternative pair scores the same |
+| **P4 Slice: Design + Mock + grader** | Stage-gated Design (mind-map tab) · timed Mock: server clock + hints used in the context hook, curveball from a scenario card · **grader subagent** [4] (`.claude/agents/grader.md`, restricted tools, gets only the transcript, canvas timeline and key; enum scores, a quote per score, total computed in code) · two references + diff [13] · red callouts on your drawing · mistakes → FSRS cards [11] | A URL-shortener mock is scored with evidence; the grader reaches κ ≥ 0.6 against 10 hand-labelled transcripts (grow the set to 30–50 later) |
+| **P5 Differentiators** | Napkin-math overlay [6] · failure drills [7] · canvas quality: lints, user-edit diff, `view_canvas`, then row/col hints [10] if our blind A/B on L1 says ELK loses | You find the bottleneck and the failure blast radius on your own drawing, and code agrees |
+| **P6 Breadth** | HLD Basic → Medium → Advanced problems and lessons, each with an answer key and eval cases; Review mode daily | Level exit bars met on unseen problems |
+| **P7 LLD** | Class-box shapes, LLD mind map, LLD with executable tests [8] (concurrency included) | Parking lot + LRU + elevator pass their test suites; LLD mock scored |
+| **Later** | Replay [12], 10-minute drills [14], reverse mode [15], confidence calibration [16], voice [17]: each behind the cheap test in PRODUCT.md §4 | – |
 
 ## 10a. Risks
 
