@@ -16,7 +16,7 @@ export type CanvasContext = {
   diagram?: string; title?: string; step?: number; maxStep?: number; stepTitle?: string
   selected?: { id: string; label?: string; kind?: string }[]
 }
-type Opts = { port: number; workspace: string; bin?: string; mcpUrl: string }
+type Opts = { port: number; workspace: string; bin?: string; mcpUrl: string; sessionLine?: () => string }
 
 const QUIET_MS = 1500 // the PTY must be quiet this long before typing in (the spinner animates while Claude works)
 const HOOKS = ['SessionStart', 'UserPromptSubmit', 'PermissionRequest', 'Notification', 'PostToolUse', 'Stop', 'SessionEnd'] as const
@@ -139,7 +139,9 @@ export function createClaude(o: Opts) {
         break
       }
       case 'force_idle': if (term) setState('idle', 'manual'); break // after Esc-interrupt, where Stop does not fire
-      case 'restart': if (!term) start(); break
+      case 'restart': { // also on a running session: a clean conversation (the eval harness uses this between cases)
+        const t = term; term = null; state = 'off'; t?.kill(); start(); break
+      }
     }
   }
 
@@ -162,12 +164,12 @@ export function createClaude(o: Opts) {
     hook(ev: string, given: string | undefined, body: Record<string, unknown>): [number, unknown] {
       const a = Buffer.from(given ?? ''), b = Buffer.from(token)
       if (a.length !== b.length || !timingSafeEqual(a, b)) return [403, { error: 'bad token' }]
-      send({ type: 'hook', ev })
+      send({ type: 'hook', ev, transcript: typeof body.transcript_path === 'string' ? body.transcript_path : undefined })
       switch (ev) {
         case 'SessionStart': setState('idle', ev); break
         case 'UserPromptSubmit':
           setState('busy', ev)
-          return [200, { hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: contextLine(context) } }]
+          return [200, { hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: [o.sessionLine?.(), contextLine(context)].filter(Boolean).join('\n') } }]
         case 'PermissionRequest': setState('dialog', ev); break
         case 'Notification': {
           const nt = String(body.notification_type ?? ''), msg = String(body.message ?? '')

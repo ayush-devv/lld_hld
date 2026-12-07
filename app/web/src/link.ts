@@ -11,6 +11,11 @@ type Diagram = { id: string; spec: DiagramSpec; canvas: CanvasState | null }
 export type Status = 'connected' | 'offline'
 export const diagrams$ = atom<{ id: string; title: string }[]>('diagrams', [])
 export const currentId$ = atom<string>('currentId', '')
+export type Mode = 'free' | 'learn' | 'design' | 'mock'
+export type Session = { mode: Mode; problem?: string; stage?: string; scenario?: string; startedAt?: string; hints: number }
+export type ProblemInfo = { id: string; title: string; level: string; unit: string; minutes: number }
+/** The learning session (mode, problem, stage, hints) as the server holds it, and the problems it knows. */
+export const session$ = atom<{ session: Session; problems: ProblemInfo[]; floor: string; error?: string }>('session', { session: { mode: 'free', hints: 0 }, problems: [], floor: 'worked' })
 
 declare global { interface Window { studioReady?: boolean } }
 
@@ -73,6 +78,8 @@ export function connectStudio(editor: Editor, onStatus: (s: Status) => void) {
     ws.onclose = () => { onStatus('offline'); if (!stopped) setTimeout(connect, 2000) }
     ws.onmessage = (ev) => {
       const msg = JSON.parse(ev.data as string)
+      if (msg.type === 'session') { session$.set({ session: msg.session, problems: msg.problems, floor: msg.floor }); return }
+      if (msg.type === 'error') { session$.set({ ...session$.get(), error: msg.error }); return }
       if (msg.type === 'open') {
         diagrams$.set(msg.list)
         if (msg.diagram) busy = busy.then(() => open(msg.diagram))
@@ -91,6 +98,7 @@ export function connectStudio(editor: Editor, onStatus: (s: Status) => void) {
   connect()
   return {
     openRequest: (id: string) => { saveNow(); ws?.send(JSON.stringify({ type: 'open_request', id })) },
+    modeRequest: (mode: Mode, problem?: string) => { saveNow(); ws?.send(JSON.stringify({ type: 'mode_request', mode, problem })) },
     stop: () => { stopped = true; saveNow(); stopDoc(); stopStep(); stopCtx(); ws?.close() },
   }
 }

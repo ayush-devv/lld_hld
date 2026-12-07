@@ -3,6 +3,12 @@
 // it reads --mcp-config and lists the studio tools over it, runs the hook commands from --settings (hook.sh + the token
 // in its env), echoes keystrokes, and on Enter "works" for ~2 s (spinner output) before firing Stop.
 import { execFileSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+// A transcript in Claude Code's JSONL shape, so evals/run.mjs can be dry-run without spending real usage.
+const transcript = path.join(os.tmpdir(), `fake-claude-${process.pid}.jsonl`)
+const record = (type, content) => fs.appendFileSync(transcript, JSON.stringify({ type, message: { role: type, content } }) + '\n')
 
 const argv = process.argv.slice(2)
 const arg = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined }
@@ -13,7 +19,7 @@ const mcp = JSON.parse(arg('--mcp-config') ?? '{}')
 function hook(ev, body) {
   const cmd = (ev === 'PreToolUse' ? settings.hooks?.PreToolUse?.[0] : settings.hooks?.[ev]?.[0])?.hooks?.[0]?.command
   if (!cmd) return ''
-  try { return execFileSync('/bin/sh', ['-c', cmd], { input: JSON.stringify({ hook_event_name: ev, ...body }), encoding: 'utf8', timeout: 5000 }) } catch { return '' }
+  try { return execFileSync('/bin/sh', ['-c', cmd], { input: JSON.stringify({ hook_event_name: ev, transcript_path: transcript, ...body }), encoding: 'utf8', timeout: 5000 }) } catch { return '' }
 }
 
 const url = mcp.mcpServers?.studio?.url
@@ -39,7 +45,9 @@ process.stdin.on('data', async (d) => {
     busy = true
     let ctx = ''
     try { ctx = JSON.parse(hook('UserPromptSubmit', { prompt })).hookSpecificOutput.additionalContext } catch {}
-    out(`\r\nPROMPT: ${prompt}\r\nCONTEXT: ${ctx}\r\n`)
+    record('user', prompt)
+    record('assistant', [{ type: 'text', text: `Okay. What do you think? (${prompt.length} chars)` }])
+    out(`\r\nPROMPT: ${prompt}\r\nCONTEXT: ${ctx.replace(/\n/g, ' | ')}\r\n`)
     for (let i = 0; i < 10; i++) { out(`\r${'|/-\\'[i % 4]} working`); await new Promise((r) => setTimeout(r, 200)) }
     out(`\r\nANSWER: done (${prompt.length} chars)\r\n> `)
     busy = false

@@ -69,7 +69,7 @@ export function App() {
         <div data-testid="splitter" onPointerDown={startDrag} title="Drag to resize"
           style={{ width: 5, cursor: 'col-resize', background: ui.border, flex: 'none' }} />
         <div style={{ width, flex: 'none', minWidth: 0 }}>
-          <ClaudePanel editor={editor} dark={dark} onCollapse={() => togglePanel(false)} />
+          <ClaudePanel editor={editor} dark={dark} onCollapse={() => togglePanel(false)} onMode={(m, p) => studio.current?.modeRequest(m, p)} />
         </div>
       </>}
     </div>

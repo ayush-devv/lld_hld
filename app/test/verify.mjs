@@ -14,7 +14,9 @@ const here = path.dirname(new URL(import.meta.url).pathname)
 const APP = path.join(here, '..')
 const PORT = Number(process.env.STUDIO_PORT || 4410) // never the user's 4400
 const BASE = `http://127.0.0.1:${PORT}`
-const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-verify-'))
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-verify-'))
+const DATA = path.join(TMP, 'diagrams') // progress goes to TMP/progress; problems are the real course/problems (read-only)
+const PROGRESS = path.join(TMP, 'progress')
 const SHOTS = path.join(here, 'shots')
 fs.mkdirSync(SHOTS, { recursive: true })
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -25,7 +27,7 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
 let srv = null
 const serverProblems = [] // server-side save errors: must stay empty
 async function startServer() {
-  srv = spawn(process.execPath, [path.join(APP, 'dist/server.mjs')], { env: { ...process.env, STUDIO_PORT: String(PORT), STUDIO_DATA: DATA, CLAUDE_BIN: path.join(here, 'fake-claude.mjs') }, stdio: ['ignore', 'pipe', 'pipe'] })
+  srv = spawn(process.execPath, [path.join(APP, 'dist/server.mjs')], { env: { ...process.env, STUDIO_PORT: String(PORT), STUDIO_DATA: DATA, STUDIO_PROBLEMS: path.join(APP, '../course/problems'), CLAUDE_BIN: path.join(here, 'fake-claude.mjs') }, stdio: ['ignore', 'pipe', 'pipe'] })
   let early = null
   srv.on('exit', (c) => { early = c })
   srv.stderr.on('data', (d) => process.stdout.write(`[server!] ${d}`))
@@ -38,7 +40,7 @@ async function startServer() {
   throw new Error('server did not come up')
 }
 const stopServer = () => new Promise((r) => { srv.once('exit', r); srv.kill() })
-process.on('exit', () => { srv?.kill(); fs.rmSync(DATA, { recursive: true, force: true }) })
+process.on('exit', () => { srv?.kill(); fs.rmSync(TMP, { recursive: true, force: true }) })
 
 await startServer()
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
@@ -177,7 +179,7 @@ const mcp = new Client({ name: 'verify', version: '0' })
 await mcp.connect(new StreamableHTTPClientTransport(new URL(`${BASE}/mcp`)))
 const call = async (name, args = {}) => { const r = await mcp.callTool({ name, arguments: args }); let body; try { body = JSON.parse(r.content[0].text) } catch { body = r.content[0].text } return { isError: !!r.isError, body } }
 const tools = (await mcp.listTools()).tools.map((t) => t.name).sort()
-check('6 tools', JSON.stringify(tools) === JSON.stringify(['apply_diagram', 'get_canvas', 'highlight', 'list_diagrams', 'open_diagram', 'reveal_step']), tools.join(', '))
+check('13 tools (canvas 6 + course 7)', JSON.stringify(tools) === JSON.stringify(['apply_diagram', 'get_canvas', 'get_problem', 'get_progress', 'highlight', 'list_diagrams', 'list_problems', 'log_event', 'log_hint', 'open_diagram', 'reveal_step', 'set_stage', 'start_session']), tools.join(', '))
 
 const g = (await call('get_canvas')).body
 check('get_canvas: L1 graph + the user card', g.diagram.id === 'L1-master' && g.nodes.filter((n) => n.source === 'tutor').length === 14 && g.nodes.filter((n) => n.source === 'user').length === 1, `${g.nodes.length} nodes`)
@@ -285,7 +287,7 @@ const pill = () => page.getAttribute('[data-testid=claude-state]', 'data-state')
 const layout = await page.evaluate(() => { const r = (s) => document.querySelector(s)?.getBoundingClientRect(); const c = r('[data-testid=canvas-pane]'), p = r('[data-testid=claude-panel]'); return c && p && { canvasRight: c.right, panelLeft: p.left, panelW: p.width } })
 check('one screen: canvas left, Claude panel right', !!layout && layout.panelLeft >= layout.canvasRight && layout.panelW >= 340, JSON.stringify(layout))
 const banner = await waitTerm(/FAKE CLAUDE/)
-check('claude starts in the panel with studio tools via --mcp-config (strict) and pre-allowed', /strict=true tools=6 allow=mcp__studio__\*/.test(banner), banner.split('\n').find((l) => l.includes('FAKE')) ?? 'no banner')
+check('claude starts in the panel with studio tools via --mcp-config (strict) and pre-allowed', /strict=true tools=13 allow=mcp__studio__\*/.test(banner), banner.split('\n').find((l) => l.includes('FAKE')) ?? 'no banner')
 for (let t = 0; t < 50 && (await pill()) !== 'idle'; t++) await sleep(200)
 check('SessionStart hook (hook.sh + token) → ready', (await pill()) === 'idle', await pill())
 
@@ -325,6 +327,67 @@ const w1 = await canvasW()
 await page.click('[data-testid=claude-open]'); await sleep(500)
 const replay = await waitTerm(/ANSWER: done \(15/, 5000)
 check('panel hides (canvas goes full width) and comes back with its history', w1 > w0 + 300 && (await canvasW()) === w0 && /PROMPT: second question/.test(replay), `${w0} → ${w1} → ${await canvasW()}`)
+
+// ================= F. Course: problems, modes, guardrails enforced in code =================
+console.log('\n# F. course')
+const lp = (await call('list_problems')).body
+check('list_problems: the URL shortener loads (schema-valid key, lesson, diagrams)', lp.problems.some((x) => x.id === 'url-shortener') && lp.session.mode === 'free', JSON.stringify(lp.problems.map((x) => x.id)))
+// Learn, started from the UI like a user would.
+await page.click('[data-testid=mode-learn]'); await page.selectOption('[data-testid=problem-picker]', 'url-shortener'); await page.click('[data-testid=session-start]')
+await page.waitForFunction(() => document.querySelector('[data-testid=step-panel]')?.textContent?.includes('URL shortener (lesson)'), null, { timeout: 15000 })
+const tl = await waitTerm(/PROMPT: Start the lesson: Design a URL shortener\./, 20000)
+const ctxL = tl.split('\n').filter((l) => l.startsWith('CONTEXT:')).at(-1) ?? ''
+check('Start (Learn) opens the lesson diagram and tells Claude, with the session in the context', /mode learn · problem url-shortener/.test(ctxL) && /diagram "URL shortener \(lesson\)"/.test(ctxL), ctxL.slice(0, 200))
+check('a lesson starts at step 1 (the finished diagram would give the answers away)', /step 1\/7/.test(ctxL), ctxL.match(/step \d+\/\d+/)?.[0])
+check('session bar shows the Learn session', /Learn.*URL shortener/.test(await page.textContent('[data-testid=session-status]')))
+const lmax = await page.evaluate(() => Number(document.querySelector('[data-testid=step]').max))
+let lcross = [], lmoved = [], lbase = null
+for (let n = 1; n <= lmax; n++) {
+  await page.locator('[data-testid=step]').fill(String(n)); await sleep(250)
+  const bx = await boxes(); lbase ??= bx
+  lmoved.push(...sameBoxes(lbase, bx, Object.keys(bx)).map((k) => `step ${n}: ${k}`))
+  lcross.push(...(await crossings()).map((c) => `step ${n}: ${c}`))
+}
+await page.screenshot({ path: path.join(SHOTS, 'lesson-url-shortener.png') })
+check(`lesson diagram: ${lmax} steps, no edge through a card, nothing moves, no overlaps`, lmax === 7 && !lcross.length && !lmoved.length && !(await overlapsAll()).length, [...lcross, ...lmoved].join('; '))
+const gpL = (await call('get_problem')).body
+check('get_problem (Learn): lesson beats + recall, reference answers withheld', gpL.lesson?.beats.length === 7 && gpL.lesson.recall.length >= 3 && !JSON.stringify(gpL).includes('in-the-room'))
+check('Learn allows a worked example (floor: worked)', !(await call('log_hint', { rung: 'worked', topic: 'base62' })).isError)
+await waitTerm(/ANSWER: done \(41/, 20000)
+
+// Design: Claude scribes; stage gates; floor = partial.
+const sd = await call('start_session', { mode: 'design', problem: 'url-shortener' })
+await page.waitForFunction(() => document.querySelector('[data-testid=step-panel]')?.textContent?.includes('your design'), null, { timeout: 15000 })
+check('Design opens the learner\'s own blank canvas at stage "requirements"', !sd.isError && sd.body.diagram === 'url-shortener-design' && sd.body.stage === 'requirements')
+check('Design refuses a worked example (below the floor)', (await call('log_hint', { rung: 'worked', topic: 'x' })).isError && !(await call('log_hint', { rung: 'partial', topic: 'id generation' })).isError)
+const ss = await call('set_stage', { stage: 'estimation', summary: 'create + redirect, read-heavy' })
+await sleep(300)
+check('set_stage moves the gate and the session bar shows it', !ss.isError && /stage estimation/.test(await page.textContent('[data-testid=session-status]')))
+const scribe = await call('apply_diagram', { spec: { id: 'url-shortener-design', title: 'URL shortener: your design', steps: [{ n: 1, title: 'Your design' }], groups: [],
+  nodes: [{ id: 'c', type: 'client', label: 'Client', step: 1 }, { id: 'api', type: 'service', label: 'API', step: 1 }], edges: [{ id: 'e', from: 'c', to: 'api', step: 1 }] } })
+check('Design: Claude can scribe on the learner\'s canvas', !scribe.isError && scribe.body.drawn === true)
+const gpD = (await call('get_problem')).body
+check('get_problem (Design): active scenario + stages, references withheld', !!gpD.scenario?.numbers && gpD.key.stages.length === 7 && !JSON.stringify(gpD).includes('in-the-room'))
+
+// Mock: observe only; floor = binary; clock in the context.
+const sm = await call('start_session', { mode: 'mock', problem: 'url-shortener' })
+await page.waitForFunction(() => document.querySelector('[data-testid=step-panel]')?.textContent?.includes('mock interview'), null, { timeout: 15000 })
+const noDraw = await call('apply_diagram', { spec: { id: 'url-shortener-mock', title: 'x', steps: [{ n: 1, title: 'x' }], groups: [], nodes: [{ id: 'a', type: 'service', label: 'A', step: 1 }, { id: 'b', type: 'database', label: 'B', step: 1 }], edges: [{ id: 'e', from: 'a', to: 'b', step: 1 }] } })
+check('Mock: Claude is blocked from drawing (enforced by the server)', !sm.isError && noDraw.isError && /only observe/.test(JSON.stringify(noDraw.body)))
+check('Mock: hints stop at a binary choice', (await call('log_hint', { rung: 'partial', topic: 'x' })).isError && !(await call('log_hint', { rung: 'binary', topic: 'cache' })).isError)
+await page.fill('[data-testid=ask-input]', 'clarify'); await page.press('[data-testid=ask-input]', 'Enter')
+const tm = await waitTerm(/PROMPT: clarify/, 20000)
+const ctxM = tm.split('\n').filter((l) => l.startsWith('CONTEXT:')).at(-1) ?? ''
+check('Mock context carries the server clock and hint count', /mode mock · problem url-shortener .* · stage requirements · elapsed \d+:\d\d of 45:00 · hints used 1 \(floor: binary\)/.test(ctxM), ctxM.slice(0, 220))
+const chipsM = await page.locator('[data-testid=ask-chip]').allTextContents()
+check('Mock: no "explain" help chips', chipsM.length > 0 && !chipsM.some((c) => /explain/i.test(c)), chipsM.join(' | '))
+await call('log_event', { type: 'recall', detail: 'why read-heavy matters', correct: true })
+await call('log_event', { type: 'mistake', detail: 'truncated hash, no collision handling' })
+const pr = (await call('get_progress')).body.problems['url-shortener']
+check('progress: sessions, modes, hints, mistakes and recall are tracked on disk', pr?.sessions === 3 && pr.modes.join() === 'learn,design,mock' && pr.hints === 3 && pr.mistakes.length === 1 && pr.recall.ok === 1 && fs.readdirSync(path.join(PROGRESS, 'sessions')).length === 3, JSON.stringify(pr))
+await page.click('[data-testid=session-end]'); await sleep(300)
+check('End returns to free mode', (await call('list_problems')).body.session.mode === 'free')
+await page.screenshot({ path: path.join(SHOTS, 'session-bar.png') })
 
 await page.evaluate(() => window.editor.user.updateUserPreferences({ colorScheme: 'dark' })); await page.evaluate(() => window.fit()); await sleep(300)
 await page.screenshot({ path: path.join(SHOTS, 'chat-dark.png') })

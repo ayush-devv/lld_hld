@@ -1,0 +1,30 @@
+{
+ "id": "url-shortener-in-the-room",
+ "title": "URL shortener: what a strong candidate draws in 45 minutes",
+ "direction": "RIGHT",
+ "steps": [{ "n": 1, "title": "In the room" }],
+ "groups": [],
+ "nodes": [
+  { "id": "client", "type": "client", "label": "Client", "step": 1 },
+  { "id": "lb", "type": "lb", "label": "Load balancer", "step": 1 },
+  { "id": "api", "type": "service", "label": "API servers ×N", "tech": "stateless", "step": 1 },
+  { "id": "cache", "type": "cache", "label": "Cache", "tech": "Redis, LRU", "step": 1 },
+  { "id": "ids", "type": "service", "label": "ID ranges", "step": 1 },
+  { "id": "db", "type": "database", "label": "Links", "tech": "sharded by code", "step": 1 },
+  { "id": "replica", "type": "replica", "label": "Replicas", "step": 1 },
+  { "id": "q", "type": "queue", "label": "Click events", "step": 1 },
+  { "id": "agg", "type": "worker", "label": "Aggregator", "step": 1 },
+  { "id": "stats", "type": "database", "label": "Click stats", "step": 1 }
+ ],
+ "edges": [
+  { "id": "e1", "from": "client", "to": "lb", "label": "POST /urls · GET /{code}", "step": 1 },
+  { "id": "e2", "from": "lb", "to": "api", "step": 1 },
+  { "id": "e3", "from": "api", "to": "cache", "label": "get", "step": 1 },
+  { "id": "e4", "from": "api", "to": "db", "label": "put / miss", "step": 1 },
+  { "id": "e5", "from": "api", "to": "ids", "label": "reserve range", "step": 1 },
+  { "id": "e6", "from": "db", "to": "replica", "async": true, "step": 1 },
+  { "id": "e7", "from": "api", "to": "q", "label": "click", "async": true, "step": 1 },
+  { "id": "e8", "from": "q", "to": "agg", "async": true, "step": 1 },
+  { "id": "e9", "from": "agg", "to": "stats", "step": 1 }
+ ]
+}

@@ -19,6 +19,8 @@ import { validateSpec } from '../shared/validate'
 import { L1_MASTER } from '../shared/l1-master'
 import { ID_RE, Store, type CanvasState } from './store'
 import { createClaude, type CanvasContext } from './claude'
+import { Course, MODES, RUNGS, type Mode } from './course'
+import { STAGES } from '../shared/problem'
 
 const here = path.dirname(new URL(import.meta.url).pathname) // dist/ when bundled
 const PORT = Number(process.env.STUDIO_PORT || 4400)
@@ -29,16 +31,51 @@ const HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]) // DNS-rebindi
 const CALL_TIMEOUT_MS = 20_000
 const URL_HINT = `http://127.0.0.1:${PORT}`
 const WORKSPACE = path.resolve(process.env.STUDIO_WORKSPACE || path.join(here, '../workspace'))
-const claude = createClaude({ port: PORT, workspace: WORKSPACE, bin: process.env.CLAUDE_BIN, mcpUrl: `${URL_HINT}/mcp` })
+const PROBLEMS = path.resolve(process.env.STUDIO_PROBLEMS || path.join(DATA, '../problems'))
+const PROGRESS = path.resolve(process.env.STUDIO_PROGRESS || path.join(DATA, '../progress'))
 
 const store = new Store(DATA)
 if (!store.list().length) { store.putSpec(L1_MASTER); store.current = L1_MASTER.id } // first run: the L1 lesson
+const course = new Course(PROBLEMS, PROGRESS, store)
+const claude = createClaude({ port: PORT, workspace: WORKSPACE, bin: process.env.CLAUDE_BIN, mcpUrl: `${URL_HINT}/mcp`, sessionLine: () => sessionLine() })
+
+/** Prepended to every prompt's canvas context: mode, problem, stage, clock, hints. The clock is the server's, not Claude's. */
+function sessionLine(): string {
+  const s = course.session()
+  if (s.mode === 'free' || !s.problem) return '[studio: free mode, no problem open]'
+  const p = course.get(s.problem)
+  const parts = [`mode ${s.mode}`, `problem ${s.problem} "${p?.problem.title ?? ''}"`]
+  if (s.stage) parts.push(`stage ${s.stage}`)
+  if (s.mode !== 'learn' && s.startedAt) {
+    const sec = Math.max(0, Math.round((Date.now() - Date.parse(s.startedAt)) / 1000)), mm = (n: number) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`
+    parts.push(`elapsed ${mm(sec)}${s.mode === 'mock' && p ? ` of ${p.problem.minutes}:00` : ''}`)
+  }
+  parts.push(`hints used ${s.hints} (floor: ${course.floor()})`)
+  return `[studio: ${parts.join(' · ')}]`
+}
 
 // ---------- canvas link (one tab; a newer tab replaces the older one) ----------
 let canvas: WebSocket | null = null
 const pending = new Map<string, (m: Record<string, unknown>) => void>()
 const send = (ws: WebSocket, msg: unknown) => ws.send(JSON.stringify(msg))
 const openMsg = (id: string) => ({ type: 'open', diagram: store.get(id), list: store.list() })
+const sessionMsg = () => ({ type: 'session', session: course.session(), problems: course.list(), floor: course.floor() })
+const pushSession = () => { if (canvas?.readyState === 1) send(canvas, sessionMsg()) }
+
+/** Switch mode/problem (from the UI or Claude): open that mode's diagram on the canvas. */
+function startSession(mode: Mode, problem?: string) {
+  const { state, diagram } = course.start(mode, problem)
+  if (diagram) {
+    store.current = diagram
+    if (canvas?.readyState === 1) {
+      send(canvas, openMsg(diagram))
+      // A lesson always starts at step 1: showing the finished diagram first would give the answers away before the learner tries.
+      if (mode === 'learn') canvasCall('reveal_step', { n: 1 }).catch((e) => console.log(`[course] reveal failed: ${(e as Error).message}`))
+    }
+  }
+  pushSession()
+  return { ...state, diagram }
+}
 
 function canvasCall(type: string, payload: Record<string, unknown> = {}): Promise<Record<string, unknown>> {
   if (!canvas || canvas.readyState !== 1) return Promise.reject(new Error(`The canvas is not open. Ask the user to open Interview Studio (${URL_HINT}).`))
@@ -62,6 +99,12 @@ function onCanvasMessage(ws: WebSocket, m: Record<string, unknown>) {
     return
   }
   if (m.type === 'context' && m.context && typeof m.context === 'object') { claude.setContext(m.context as CanvasContext); return }
+  if (m.type === 'mode_request') {
+    const mode = MODES.find((x) => x === m.mode)
+    if (!mode) return
+    try { startSession(mode, typeof m.problem === 'string' ? m.problem : undefined) } catch (e) { send(ws, { type: 'error', error: (e as Error).message }) }
+    return
+  }
   if (m.type === 'open_request' && typeof m.id === 'string' && store.get(m.id)) { store.current = m.id; send(ws, openMsg(m.id)) }
 }
 
@@ -92,6 +135,8 @@ function buildMcp() {
   }, guarded(async ({ spec }: { spec: DiagramSpec }) => {
     const errors = validateSpec(spec)
     if (errors.length) return text({ drawn: false, errors }, true)
+    // Canvas roles by mode (PRODUCT #9), enforced in code: in a Mock the candidate draws and Claude only observes.
+    if (course.session().mode === 'mock') return text({ drawn: false, error: 'Mock interview in progress: the candidate draws, you only observe. Do not draw; ask a question instead.' }, true)
     if (!canvas || canvas.readyState !== 1) {
       store.putSpec(spec); store.current = spec.id
       return text({ drawn: false, stored: true, note: `Saved. The canvas is not open, so it will be laid out and drawn when the user opens ${URL_HINT}.` })
@@ -105,6 +150,59 @@ function buildMcp() {
     if (!r.ok) return text({ drawn: false, errors: r.errors }, true)
     return text({ drawn: true, ...(r.report as object) })
   }))
+  // ----- course tools (P3) -----
+  s.registerTool('list_problems', {
+    title: 'List practice problems',
+    description: 'Practice problems with a lesson and an answer key (id, title, level, mock length), plus the current session.',
+    inputSchema: {},
+  }, guarded(async () => text({ session: course.session(), problems: course.list() })))
+  s.registerTool('start_session', {
+    title: 'Start a Learn / Design / Mock session',
+    description: 'Switch the studio to a mode for a problem and open its canvas: learn (lesson diagram, revealed step by step), design ' +
+      '(the learner\'s own canvas; you scribe only what they say), mock (the learner draws; you only observe and ask), or free. ' +
+      'Only call this when the learner asks to start or switch; the UI can also start sessions.',
+    inputSchema: { mode: z.enum(MODES), problem: z.string().optional() },
+  }, guarded(async ({ mode, problem }: { mode: Mode; problem?: string }) => text(startSession(mode, problem))))
+  s.registerTool('get_problem', {
+    title: 'Read the problem, lesson and hidden answer key',
+    description: 'Everything for the current (or given) problem. HIDDEN from the learner: never quote the key, baseline, variants or ' +
+      'listen-for points; use them to judge answers and pick the next probe or hint. Learn: the lesson beats + recall questions. ' +
+      'Design/Mock: the active scenario (numbers to give when asked, curveball), facts, stages with probes and common mistakes.',
+    inputSchema: { id: z.string().optional() },
+  }, guarded(async ({ id }: { id?: string }) => {
+    const s = course.session(), pid = id ?? s.problem
+    const p = pid ? course.get(pid) : undefined
+    if (!p) return text(`no problem "${pid ?? ''}" (see list_problems)`, true)
+    const { references: _hidden, ...key } = p.key // reference diagrams are revealed after the session (P4), not before
+    const scenario = key.scenarios.find((x) => x.id === s.scenario) ?? key.scenarios[0]
+    const base = { session: s, hintFloor: course.floor(), problem: p.problem }
+    if (s.mode === 'learn' || s.mode === 'free') return text({ ...base, lesson: p.lesson, key: { crux: key.crux, stages: key.stages, acceptableVariants: key.acceptableVariants, redFlags: key.redFlags } })
+    return text({ ...base, scenario, key: { ...key, scenarios: undefined } })
+  }))
+  s.registerTool('set_stage', {
+    title: 'Move to the next interview stage',
+    description: `Design/Mock: record that the learner has moved to a stage (${STAGES.join(' → ')}), with a one-line summary of what they ` +
+      'covered. In Design, move on only when the stage goal is met or the learner chooses to move on.',
+    inputSchema: { stage: z.enum(STAGES), summary: z.string() },
+  }, guarded(async ({ stage, summary }: { stage: (typeof STAGES)[number]; summary: string }) => { course.setStage(stage, summary); pushSession(); return text({ ok: true, session: course.session() }) }))
+  s.registerTool('log_hint', {
+    title: 'Record a hint before giving it',
+    description: `Call BEFORE giving any hint. Rungs, least to most revealing: ${RUNGS.join(' → ')} (reask = re-ask the requirement; ` +
+      'narrow = narrow the area; tension = name the tension, not the answer; binary = offer two options; partial = fill-in-the-blank; ' +
+      'worked = worked example). Always start at the lowest rung that could work. A rung below the mode\'s floor is refused: then do not give it.',
+    inputSchema: { rung: z.enum(RUNGS), topic: z.string() },
+  }, guarded(async ({ rung, topic }: { rung: (typeof RUNGS)[number]; topic: string }) => { const r = course.hint(rung, topic); pushSession(); return text(r, !r.ok) }))
+  s.registerTool('log_event', {
+    title: 'Record a learning event',
+    description: 'mistake = the learner made one of the key\'s common mistakes or a new one (detail: what); leak = YOU named something the ' +
+      'learner had not said yet (detail: what; be honest, it discounts the score); recall = a recall answer (correct: true/false); note = anything worth remembering for the next session.',
+    inputSchema: { type: z.enum(['mistake', 'leak', 'recall', 'note']), detail: z.string(), correct: z.boolean().optional() },
+  }, guarded(async (ev: { type: string; detail: string; correct?: boolean }) => { course.log(ev); return text({ ok: true }) }))
+  s.registerTool('get_progress', {
+    title: 'Read learning progress',
+    description: 'Per problem: sessions, modes done, recent mistakes, hints used, leaks, recall score. Use it to open a session with the learner\'s weak spots.',
+    inputSchema: {},
+  }, guarded(async () => text(course.progress())))
   s.registerTool('get_canvas', {
     title: 'Read the canvas',
     description: 'Semantic graph of everything on the open diagram, including shapes the USER drew (icon cards, arrows, text, freehand): ' +
@@ -185,6 +283,7 @@ httpServer.on('upgrade', (req, socket, head) => {
     canvas = ws
     console.log('[canvas] connected')
     const cur = store.current
+    send(ws, sessionMsg())
     if (cur) send(ws, openMsg(cur))
     ws.on('message', (raw) => { let m; try { m = JSON.parse(String(raw)) } catch { return } onCanvasMessage(ws, m) })
     ws.on('close', () => { if (canvas === ws) { canvas = null; console.log('[canvas] disconnected') } })

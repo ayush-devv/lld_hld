@@ -1,0 +1,104 @@
+{
+ "diagram": "diagrams/lesson.json",
+ "beats": [
+  {
+   "step": 1,
+   "concept": "The core is a key→value mapping",
+   "askFirst": "If you had to build this in an afternoon on one machine, what is the smallest thing that works?",
+   "teach": [
+    "Create = store (code → long URL); the code is the key.",
+    "The API only ever looks a link up by its code: a point lookup, no joins.",
+    "That access pattern is why both a key-value store and a SQL table keyed by code work."
+   ],
+   "numbers": ["~500 bytes per record including metadata"],
+   "realSystems": ["bit.ly", "TinyURL", "go/ links inside companies"],
+   "followUp": "What does your table look like, and which query does the hot path run?"
+  },
+  {
+   "step": 2,
+   "concept": "The redirect is the hot path; 301 vs 302",
+   "askFirst": "When someone opens a short link, what exactly should the server send back?",
+   "teach": [
+    "The server answers with an HTTP redirect and a Location header pointing to the long URL.",
+    "301 (permanent) lets browsers remember it: fewer requests to you, but you stop seeing repeat clicks.",
+    "302 (temporary) sends every click through you: more load, but every click is countable.",
+    "So the redirect code is a trade-off between cache offload and analytics."
+   ],
+   "numbers": ["reads outnumber writes ~10:1 to 100:1 in typical scenarios"],
+   "realSystems": ["Most public shorteners use 301 or 302 depending on whether they sell analytics"],
+   "followUp": "Your product team wants click counts. Which redirect code do you pick, and what does it cost you?"
+  },
+  {
+   "step": 3,
+   "concept": "Scale out with stateless servers",
+   "askFirst": "At 100,000 redirects a second, what happens to the single API server?",
+   "teach": [
+    "Keep API servers stateless: any server can answer any request, state lives in the store.",
+    "A load balancer spreads requests; add servers as traffic grows.",
+    "Stateless also means a dead server costs nothing but capacity."
+   ],
+   "numbers": ["100M creates/day ≈ 1.2k writes/s average", "at 100:1 ≈ 116k reads/s average, 2–3x at peak"],
+   "realSystems": ["NGINX, HAProxy, AWS ALB as load balancers"],
+   "followUp": "What did you have to move out of the server to make it stateless?"
+  },
+  {
+   "step": 4,
+   "concept": "Cache the hot links",
+   "askFirst": "Do all links get the same number of clicks?",
+   "teach": [
+    "Clicks are heavily skewed: a small share of links gets most of the traffic.",
+    "A cache (cache-aside, LRU eviction) in front of the store absorbs most redirects.",
+    "Links never change, so invalidation is only needed on delete or expiry."
+   ],
+   "numbers": ["Redis GET ≈ well under 1 ms in-datacenter", "memory reference ≈ 100 ns vs datacenter round trip ≈ 0.5 ms"],
+   "realSystems": ["Redis", "Memcached"],
+   "followUp": "How big should the cache be, and how would you know it is working?"
+  },
+  {
+   "step": 5,
+   "concept": "Mint unique codes without a global lock",
+   "askFirst": "Two servers create a link at the same moment. How do you make sure they never get the same code?",
+   "teach": [
+    "Turn a unique integer into a code with base62 (a–z, A–Z, 0–9): 62^7 ≈ 3.5 trillion codes.",
+    "Unique integers without a hot counter: each server reserves a range (say a million IDs) from a small coordination store.",
+    "Alternatives: a pre-generated key service, Snowflake-style IDs, or hashing the URL plus a collision check.",
+    "A raw auto-increment as the code is guessable and makes one database row the bottleneck."
+   ],
+   "numbers": ["62^6 ≈ 57 billion, 62^7 ≈ 3.5 trillion", "100M/day for 5 years ≈ 183 billion links"],
+   "realSystems": ["etcd or ZooKeeper for ranges", "Twitter Snowflake IDs"],
+   "followUp": "A server that reserved a range crashes halfway through it. What happens to the unused IDs, and does it matter?"
+  },
+  {
+   "step": 6,
+   "concept": "Replicate for availability, shard for size",
+   "askFirst": "How much data do you have after five years, and does it fit on one machine?",
+   "teach": [
+    "Tens of terabytes over the retention period: shard by the code (hash of the code spreads load evenly).",
+    "Replicas keep links readable when a node dies and can serve reads.",
+    "Replication lag is harmless here for old links; a link just created should be read from the primary or the cache."
+   ],
+   "numbers": ["183B links × ~500 B ≈ 90 TB"],
+   "realSystems": ["Cassandra, DynamoDB (built-in partitioning)", "PostgreSQL/MySQL with application-level sharding"],
+   "followUp": "Someone creates a link and opens it 100 ms later. Can they get a 404? How do you prevent it?"
+  },
+  {
+   "step": 7,
+   "concept": "Analytics off the hot path",
+   "askFirst": "If you record every click in the database during the redirect, what happens to redirect latency?",
+   "teach": [
+    "Redirects publish a small click event to a queue and return immediately.",
+    "Workers aggregate events into per-link counts in a separate store.",
+    "Analytics can lag by seconds or minutes; redirects never wait for them."
+   ],
+   "numbers": ["~100k click events/s at peak in the big scenario"],
+   "realSystems": ["Kafka or Kinesis for events", "Flink or a simple consumer for aggregation"],
+   "followUp": "The analytics pipeline is down for an hour. What do users notice, and what do you lose?"
+  }
+ ],
+ "recall": [
+  { "q": "Why does the read:write ratio matter so much in this design?", "a": "Reads dominate (10–100x), so the design is about serving lookups fast: stateless servers, a cache for hot codes, replicas." },
+  { "q": "Name two ways to mint unique short codes and one trade-off of each.", "a": "Counter ranges + base62 (needs a coordination store), hash + collision check (extra lookup per write), KGS (extra service), Snowflake (longer codes)." },
+  { "q": "301 or 302 if you need click counts, and why?", "a": "302: browsers don't cache it, so every click reaches you; 301 would hide repeat clicks." },
+  { "q": "How many characters of base62 do you need for ~180 billion links?", "a": "7 (62^7 ≈ 3.5 trillion; 62^6 ≈ 57 billion is not enough)." }
+ ]
+}

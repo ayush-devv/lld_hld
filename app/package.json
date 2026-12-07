@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "start": "node dist/server.mjs",
     "verify": "node test/verify.mjs",
-    "postinstall": "chmod +x node_modules/node-pty/prebuilds/darwin-*/spawn-helper 2>/dev/null || true"
+    "postinstall": "chmod +x node_modules/node-pty/prebuilds/darwin-*/spawn-helper 2>/dev/null || true",
+    "eval": "node evals/run.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32",

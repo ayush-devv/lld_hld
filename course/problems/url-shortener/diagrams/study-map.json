@@ -1,0 +1,51 @@
+{
+ "id": "url-shortener-study-map",
+ "title": "URL shortener: full study map",
+ "direction": "RIGHT",
+ "steps": [{ "n": 1, "title": "Full map" }],
+ "groups": [
+  { "id": "edge", "label": "Edge" },
+  { "id": "api", "label": "API tier (stateless)" },
+  { "id": "storage", "label": "Storage (sharded by code)" },
+  { "id": "analytics", "label": "Analytics (async)" }
+ ],
+ "nodes": [
+  { "id": "client", "type": "client", "label": "Browser / app", "step": 1 },
+  { "id": "dns", "type": "dns", "label": "DNS", "group": "edge", "step": 1 },
+  { "id": "cdn", "type": "cdn", "label": "CDN", "tech": "optional redirect cache", "group": "edge", "step": 1 },
+  { "id": "lb", "type": "lb", "label": "Load balancer", "group": "edge", "step": 1 },
+  { "id": "gw", "type": "gateway", "label": "Gateway", "tech": "rate limit creates", "group": "api", "step": 1 },
+  { "id": "write", "type": "service", "label": "Create API", "group": "api", "step": 1 },
+  { "id": "read", "type": "service", "label": "Redirect API", "group": "api", "step": 1 },
+  { "id": "ids", "type": "service", "label": "ID ranges", "tech": "etcd / ZooKeeper", "step": 1 },
+  { "id": "scan", "type": "external", "label": "Safe-browsing check", "step": 1 },
+  { "id": "cache", "type": "cache", "label": "Hot links", "tech": "Redis cluster, LRU", "step": 1 },
+  { "id": "shardA", "type": "database", "label": "Shard A", "group": "storage", "step": 1 },
+  { "id": "shardB", "type": "database", "label": "Shard B", "group": "storage", "step": 1 },
+  { "id": "repA", "type": "replica", "label": "Replica A", "group": "storage", "step": 1 },
+  { "id": "repB", "type": "replica", "label": "Replica B", "group": "storage", "step": 1 },
+  { "id": "q", "type": "queue", "label": "Click events", "tech": "Kafka", "group": "analytics", "step": 1 },
+  { "id": "agg", "type": "worker", "label": "Aggregator", "group": "analytics", "step": 1 },
+  { "id": "stats", "type": "database", "label": "Click stats", "tech": "columnar", "group": "analytics", "step": 1 }
+ ],
+ "edges": [
+  { "id": "e-client-dns", "from": "client", "to": "dns", "label": "resolve", "step": 1 },
+  { "id": "e-client-cdn", "from": "client", "to": "cdn", "label": "GET /{code}", "step": 1 },
+  { "id": "e-cdn-lb", "from": "cdn", "to": "lb", "label": "miss", "step": 1 },
+  { "id": "e-lb-gw", "from": "lb", "to": "gw", "step": 1 },
+  { "id": "e-gw-write", "from": "gw", "to": "write", "label": "POST /urls", "step": 1 },
+  { "id": "e-gw-read", "from": "gw", "to": "read", "label": "GET /{code}", "step": 1 },
+  { "id": "e-write-ids", "from": "write", "to": "ids", "label": "reserve range", "step": 1 },
+  { "id": "e-write-scan", "from": "write", "to": "scan", "label": "check target", "step": 1 },
+  { "id": "e-write-a", "from": "write", "to": "shardA", "label": "put", "step": 1 },
+  { "id": "e-write-b", "from": "write", "to": "shardB", "step": 1 },
+  { "id": "e-read-cache", "from": "read", "to": "cache", "label": "get", "step": 1 },
+  { "id": "e-read-a", "from": "read", "to": "repA", "label": "miss", "step": 1 },
+  { "id": "e-read-b", "from": "read", "to": "repB", "step": 1 },
+  { "id": "e-a-repA", "from": "shardA", "to": "repA", "async": true, "step": 1 },
+  { "id": "e-b-repB", "from": "shardB", "to": "repB", "async": true, "step": 1 },
+  { "id": "e-read-q", "from": "read", "to": "q", "label": "click", "async": true, "step": 1 },
+  { "id": "e-q-agg", "from": "q", "to": "agg", "async": true, "step": 1 },
+  { "id": "e-agg-stats", "from": "agg", "to": "stats", "step": 1 }
+ ]
+}

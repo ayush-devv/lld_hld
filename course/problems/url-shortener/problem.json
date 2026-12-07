@@ -1,0 +1,15 @@
+{
+ "id": "url-shortener",
+ "title": "Design a URL shortener",
+ "unit": "H20",
+ "level": "hld-basic",
+ "statement": "Design a service like bit.ly: people paste a long link and get a short one; anyone who opens the short link lands on the original page.",
+ "minutes": 45,
+ "prerequisites": ["H2", "H3", "H4", "H8", "H10", "H19"],
+ "sources": [
+  "xu: 8 (System Design Interview vol. 1, ch. 8: Design a URL shortener) — link only",
+  "primer: Design Pastebin.com (or Bit.ly) — CC BY 4.0",
+  "karan: URL Shortener — link only",
+  "algomaster-hld: Design URL Shortener like TinyURL — link only"
+ ]
+}

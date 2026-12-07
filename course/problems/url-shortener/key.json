@@ -1,0 +1,193 @@
+{
+ "crux": "A read-heavy key→value lookup: the design is driven by the read:write ratio and by how you mint short, unique codes without a global bottleneck.",
+ "scenarios": [
+  {
+   "id": "big-public",
+   "numbers": {
+    "new links per day": "100 million",
+    "read:write ratio": "100:1",
+    "keep links for": "5 years",
+    "average long URL": "~100 bytes (≈500 bytes per record with metadata)",
+    "redirect latency target": "p99 under 50 ms server-side",
+    "availability target": "99.99% for redirects",
+    "custom aliases": "nice to have, not required",
+    "analytics": "click counts per link, minutes of delay is fine"
+   },
+   "curveball": "Marketing now wants per-link click analytics (country, referrer) visible within a minute. What changes?"
+  },
+  {
+   "id": "company-internal",
+   "numbers": {
+    "new links per day": "10 million",
+    "read:write ratio": "10:1",
+    "keep links for": "2 years",
+    "average long URL": "~100 bytes (≈500 bytes per record with metadata)",
+    "redirect latency target": "p99 under 100 ms server-side",
+    "availability target": "99.9%",
+    "custom aliases": "required (e.g. go/payroll)",
+    "analytics": "not needed"
+   },
+   "curveball": "A celebrity posts one of your links: 1 million clicks in one minute on a single code. What breaks, and what do you do?"
+  }
+ ],
+ "facts": [
+  { "ask": "Who uses it?", "answer": "Anyone on the internet can create and open links; signed-in users can also list and delete their links." },
+  { "ask": "Can the same long URL get the same short code twice?", "answer": "Not required. Each create may return a new code; deduplication is optional." },
+  { "ask": "Do links expire?", "answer": "By default they live for the scenario's retention period; an optional expiry date per link is nice to have." },
+  { "ask": "Can links be edited?", "answer": "No editing of the target. Owners can delete a link." },
+  { "ask": "Should codes be hard to guess?", "answer": "Preferably not trivially enumerable, but it is not a security feature." },
+  { "ask": "How short must the code be?", "answer": "As short as practical; around 7 characters is acceptable." },
+  { "ask": "What does opening a short link return?", "answer": "An HTTP redirect to the original URL. Which redirect code is the candidate's call." }
+ ],
+ "stages": [
+  {
+   "stage": "requirements",
+   "goal": "Scope the core (create + redirect), quantify the non-functionals, and say what is out of scope.",
+   "listenFor": [
+    { "id": "fr-create", "point": "Create a short link from a long URL", "say": ["shorten", "create a short", "generate a short"], "why": "First functional requirement." },
+    { "id": "fr-redirect", "point": "Opening a short link redirects to the original", "say": ["redirect"], "why": "Second functional requirement; the hot path." },
+    { "id": "nfr-read-heavy", "point": "Reads dominate writes by a large factor", "say": ["read-heavy", "read heavy", "reads dominate", "read to write", "read:write", "more reads than writes"], "why": "The single fact that shapes the design (caching, replicas)." },
+    { "id": "nfr-latency-availability", "point": "Redirects must be fast and highly available", "say": ["low latency", "highly available", "high availability"], "why": "Quantified NFRs drive the deep dives." },
+    { "id": "scope", "point": "Explicitly decides custom aliases, expiry and analytics as in or out", "say": ["out of scope", "custom alias", "expiry", "expiration"], "why": "Scoping is evaluated; unscoped features creep in later." }
+   ],
+   "probes": [
+    "What should the system do for the people using it?",
+    "Is anything about the traffic pattern unusual here?",
+    "What are you deliberately leaving out?"
+   ],
+   "commonMistakes": [
+    { "mistake": "Jumps to components before stating requirements.", "response": "Before we draw anything: what exactly must it do, and how well?" },
+    { "mistake": "Lists features but no numbers for the non-functionals.", "response": "How fast is fast enough, and how often may it be down?" },
+    { "mistake": "Never mentions the read:write ratio.", "response": "Which happens more often here, and by roughly how much?" }
+   ]
+  },
+  {
+   "stage": "estimation",
+   "goal": "Turn the scenario's numbers into write QPS, read QPS, storage and code length, and let them drive later choices.",
+   "listenFor": [
+    { "id": "write-qps", "point": "Write rate ≈ 1.2k/s average for 100M/day (peak 2–3x)", "say": ["writes per second", "write qps", "writes/s"], "why": "Sizes the ID generator and the write path." },
+    { "id": "read-qps", "point": "Read rate ≈ 100k+/s at 100:1", "say": ["reads per second", "read qps", "reads/s"], "why": "Shows one database cannot serve reads alone." },
+    { "id": "storage", "point": "≈180 billion links ≈ tens of TB over 5 years", "say": ["terabyte", " tb"], "why": "Shows the data will not fit one machine comfortably → sharding." },
+    { "id": "code-length", "point": "62^7 ≈ 3.5 trillion codes, enough for 180B links", "say": ["62^", "62 ^", "3.5 trillion", "62 characters", "base62", "base 62"], "why": "Justifies a 7-character code." }
+   ],
+   "probes": [
+    "Roughly how many requests per second at peak, for each kind of request?",
+    "How much data after the retention period?",
+    "How long does a code need to be, and why?"
+   ],
+   "commonMistakes": [
+    { "mistake": "Computes numbers but never uses them later.", "response": "Which of those numbers changes your design?" },
+    { "mistake": "Forgets peak versus average.", "response": "Is traffic flat across the day?" }
+   ]
+  },
+  {
+   "stage": "api",
+   "goal": "One endpoint per functional requirement, with the redirect semantics made explicit.",
+   "listenFor": [
+    { "id": "api-create", "point": "POST /urls {longUrl, alias?, expiresAt?} → {code, shortUrl}", "say": ["post /"], "why": "The create contract." },
+    { "id": "api-redirect", "point": "GET /{code} → redirect with a Location header", "say": ["get /", "location header"], "why": "The hot path contract." },
+    { "id": "redirect-code", "point": "Chooses 301 or 302 and explains the effect on caching and analytics", "say": ["301", "302", "permanent redirect", "temporary redirect"], "why": "A classic follow-up; the trade-off is cache load versus visibility of clicks." }
+   ],
+   "probes": [
+    "Walk me through the calls a client makes.",
+    "What exactly comes back when someone opens a short link? Does that choice affect anything else?"
+   ],
+   "commonMistakes": [
+    { "mistake": "Uses 301 while also promising click analytics.", "response": "If the browser remembers that redirect, what does your click counter see on the second click?" },
+    { "mistake": "Puts the long URL in a GET query string for creation.", "response": "What happens with very long URLs and with retries?" }
+   ]
+  },
+  {
+   "stage": "data-model",
+   "goal": "A simple record keyed by the code; pick a store that fits point lookups by key.",
+   "listenFor": [
+    { "id": "record", "point": "code → long URL, created_at, expires_at, owner", "say": ["primary key", "partition key", "key-value", "key value"], "why": "Access is by code only." },
+    { "id": "store-choice", "point": "SQL or a key-value store, justified by access pattern and scale", "say": ["nosql", "dynamodb", "cassandra", "postgres", "mysql"], "why": "Either is fine if justified." }
+   ],
+   "probes": [
+    "What do you store per link, and how is it looked up?",
+    "Which kind of database fits that access pattern at your scale?"
+   ],
+   "commonMistakes": [
+    { "mistake": "Designs joins and secondary indexes the API never needs.", "response": "Which query does the hot path actually run?" }
+   ]
+  },
+  {
+   "stage": "high-level",
+   "goal": "Trace both requests end to end through a horizontally scalable path.",
+   "listenFor": [
+    { "id": "lb-stateless", "point": "Load balancer in front of stateless API servers", "say": ["load balancer", "stateless"], "why": "Horizontal scale for 100k+ reads/s." },
+    { "id": "cache", "point": "A cache in front of the store for hot codes", "say": ["cache", "redis", "memcached"], "why": "Reads are skewed; a cache absorbs most of them." },
+    { "id": "id-source", "point": "A component that mints unique codes", "say": ["id generator", "id generation", "counter", "key generation"], "why": "Uniqueness without collisions is the core problem." }
+   ],
+   "probes": [
+    "Trace a redirect from the browser to the data and back.",
+    "Trace a create.",
+    "What happens to your design at your peak read rate?"
+   ],
+   "commonMistakes": [
+    { "mistake": "One app server and one database, no read scaling.", "response": "What is the read load on that database at peak?" },
+    { "mistake": "Adds components no requirement needs (event bus, microservices) on the redirect path.", "response": "Which requirement needs that?" }
+   ]
+  },
+  {
+   "stage": "deep-dives",
+   "goal": "Unique code generation, read scaling, storage scaling, and failure handling, each argued with numbers.",
+   "listenFor": [
+    { "id": "encode", "point": "Encode a unique integer ID in base62 (or hash + collision handling)", "say": ["base62", "base 62", "base-62"], "why": "Turns IDs into short codes." },
+    { "id": "unique-ids", "point": "Unique IDs without a single hot counter: ranges per server, a key-generation service, or Snowflake-style IDs", "say": ["range", "ticket server", "key generation service", "kgs", "snowflake", "zookeeper", "etcd"], "why": "Avoids a global lock at ~1–3k writes/s and survives restarts." },
+    { "id": "collisions", "point": "If hashing: detect collisions with a conditional insert and retry", "say": ["collision"], "why": "Truncated hashes collide; ignoring it loses links." },
+    { "id": "hot-reads", "point": "Cache hot codes (LRU), most traffic goes to a small share of links", "say": ["lru", "hot link", "hot key", "80/20", "eviction"], "why": "Skewed reads make caching very effective." },
+    { "id": "sharding", "point": "Shard storage by code; replicate for availability and reads", "say": ["shard", "partition", "replica", "replication"], "why": "Tens of TB and 99.99% availability." },
+    { "id": "async-analytics", "point": "Click events go async (queue) so analytics never slow redirects", "say": ["queue", "kafka", "asynchronous", "async"], "why": "Keeps the hot path fast; only needed if analytics are in scope." }
+   ],
+   "probes": [
+    "How do you produce a short code that is unique?",
+    "Two servers create a link at the same moment. What happens?",
+    "One link gets a huge spike of clicks. What breaks first?",
+    "A storage node dies. What does the user see?"
+   ],
+   "commonMistakes": [
+    { "mistake": "Hashes the long URL, keeps 7 characters, and never handles collisions.", "response": "What happens when two different URLs produce the same 7 characters?" },
+    { "mistake": "Uses a database auto-increment directly as the code.", "response": "Can someone walk through every link you have ever created? And who hands out the next number when there are 20 servers?" },
+    { "mistake": "Caches everything with no eviction policy.", "response": "Your cache holds how much, out of how much data?" }
+   ]
+  },
+  {
+   "stage": "wrap-up",
+   "goal": "Name the weakest part, how to operate it, and what changes at 10x.",
+   "listenFor": [
+    { "id": "abuse", "point": "Abuse: rate limiting creates, scanning for malicious targets", "say": ["rate limit", "abuse", "spam", "malicious", "phishing"], "why": "Public write endpoints get abused." },
+    { "id": "ops", "point": "What to monitor: redirect latency, error rate, cache hit ratio", "say": ["monitor", "metrics", "hit ratio", "alert"], "why": "Shows production thinking." }
+   ],
+   "probes": [
+    "What is the weakest part of your design?",
+    "What would you watch in production?",
+    "What breaks first at 10 times the traffic?"
+   ],
+   "commonMistakes": [
+    { "mistake": "Claims the design has no weaknesses.", "response": "If you had to bet on what pages you at 3 a.m., what would it be?" }
+   ]
+  }
+ ],
+ "baseline": "Stateless API servers behind a load balancer. Codes are 7-character base62 encodings of unique 64-bit IDs; each server reserves a block of IDs (e.g. a million at a time) from a small coordination store, so there is no per-write global lock. Records (code → long URL, owner, created/expiry) live in a key-value store or SQL table keyed by code, sharded by code and replicated. A Redis LRU cache in front absorbs hot codes. Redirects use 302 when clicks must be counted (301 when cache offload matters more). Click events go to a queue and are aggregated asynchronously.",
+ "acceptableVariants": [
+  { "name": "Hash + collision retry", "when": "Wants the same long URL to map to the same code, or no coordination at all.", "tradeoff": "Needs a conditional insert and retries on collision; an extra lookup per write." },
+  { "name": "Pre-generated key service (KGS)", "when": "Wants writes to be a single fast insert.", "tradeoff": "An extra service to run; must never hand out a key twice; keys handed out but unused are lost on a crash (acceptable)." },
+  { "name": "Snowflake-style IDs (time + machine + sequence)", "when": "Wants no coordination per ID at all.", "tradeoff": "Longer codes (around 11 characters) unless bits are trimmed; depends on sane clocks." },
+  { "name": "SQL with the code as primary key", "when": "Prefers strong uniqueness guarantees and familiar tooling.", "tradeoff": "Sharding is manual; fine for point lookups." },
+  { "name": "Edge or CDN caching of redirects instead of (or in addition to) Redis", "when": "Global audience, latency-sensitive.", "tradeoff": "Harder to invalidate on delete; hides clicks from origin analytics." }
+ ],
+ "redFlags": [
+  { "approach": "A truncated hash with no collision handling.", "why": "Silently overwrites or loses links." },
+  { "approach": "A single database instance with no cache or replicas at 100k+ reads per second.", "why": "Cannot meet the latency or availability targets." },
+  { "approach": "One global counter row incremented on every create, without batching.", "why": "A write hotspot and a single point of failure." },
+  { "approach": "Components with no requirement behind them (Kafka, microservices) on the redirect path.", "why": "Over-engineering; adds latency and failure modes." }
+ ],
+ "alternativePairs": [
+  { "choiceA": "Counter ranges per server + base62", "choiceB": "Hash of the long URL + collision retry", "bothValidBecause": "Both give unique 7-character codes at ~1–3k writes/s; they trade coordination for an extra lookup per write." },
+  { "choiceA": "Cassandra or DynamoDB keyed by code", "choiceB": "Sharded PostgreSQL with the code as primary key", "bothValidBecause": "The access pattern is point lookups by a single key; both scale to tens of TB when sharded by code." },
+  { "choiceA": "Redis cache-aside in front of the store", "choiceB": "CDN/edge caching of redirect responses", "bothValidBecause": "Both absorb skewed reads; the choice depends on audience geography and analytics needs." }
+ ],
+ "references": { "studyMap": "diagrams/study-map.json", "inTheRoom": "diagrams/in-the-room.json" }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "url-shortener-lesson",
+ "title": "URL shortener (lesson)",
+ "direction": "RIGHT",
+ "steps": [
+  { "n": 1, "title": "Write path: create a short link" },
+  { "n": 2, "title": "Read path: the redirect" },
+  { "n": 3, "title": "Scale out: stateless servers behind a load balancer" },
+  { "n": 4, "title": "Cache the hot links" },
+  { "n": 5, "title": "Mint unique codes without a global lock" },
+  { "n": 6, "title": "Replicate and shard the store" },
+  { "n": 7, "title": "Click analytics off the hot path" }
+ ],
+ "groups": [
+  { "id": "api", "label": "API tier (stateless)" },
+  { "id": "storage", "label": "Storage (sharded by code)" },
+  { "id": "analytics", "label": "Analytics (async)" }
+ ],
+ "nodes": [
+  { "id": "creator", "type": "client", "label": "Creator", "step": 1 },
+  { "id": "clicker", "type": "mobile", "label": "Clicker", "step": 2 },
+  { "id": "lb", "type": "lb", "label": "Load balancer", "step": 3 },
+  { "id": "api1", "type": "service", "label": "URL API", "tech": "stateless", "group": "api", "step": 1 },
+  { "id": "api2", "type": "service", "label": "URL API", "tech": "stateless", "group": "api", "step": 3 },
+  { "id": "cache", "type": "cache", "label": "Hot links", "tech": "Redis, LRU", "step": 4 },
+  { "id": "ids", "type": "service", "label": "ID ranges", "tech": "etcd / ZooKeeper", "step": 5 },
+  { "id": "db", "type": "database", "label": "Links", "tech": "code → long URL", "group": "storage", "step": 1 },
+  { "id": "replica", "type": "replica", "label": "Replica", "group": "storage", "step": 6 },
+  { "id": "q", "type": "queue", "label": "Click events", "tech": "Kafka", "group": "analytics", "step": 7 },
+  { "id": "agg", "type": "worker", "label": "Aggregator", "group": "analytics", "step": 7 },
+  { "id": "stats", "type": "database", "label": "Click stats", "group": "analytics", "step": 7 }
+ ],
+ "edges": [
+  { "id": "e-creator-api1", "from": "creator", "to": "api1", "label": "POST /urls", "step": 1, "until": 3 },
+  { "id": "e-api1-db", "from": "api1", "to": "db", "label": "put code → URL", "step": 1 },
+  { "id": "e-clicker-api1", "from": "clicker", "to": "api1", "label": "GET /abc123 → 302", "step": 2, "until": 3 },
+  { "id": "e-creator-lb", "from": "creator", "to": "lb", "label": "POST /urls", "step": 3 },
+  { "id": "e-clicker-lb", "from": "clicker", "to": "lb", "label": "GET /abc123", "step": 3 },
+  { "id": "e-lb-api1", "from": "lb", "to": "api1", "step": 3 },
+  { "id": "e-lb-api2", "from": "lb", "to": "api2", "step": 3 },
+  { "id": "e-api2-db", "from": "api2", "to": "db", "step": 3 },
+  { "id": "e-api1-cache", "from": "api1", "to": "cache", "label": "get code", "step": 4 },
+  { "id": "e-api2-cache", "from": "api2", "to": "cache", "step": 4 },
+  { "id": "e-api1-ids", "from": "api1", "to": "ids", "label": "reserve 1M IDs", "step": 5 },
+  { "id": "e-api2-ids", "from": "api2", "to": "ids", "step": 5 },
+  { "id": "e-db-replica", "from": "db", "to": "replica", "label": "replicate", "async": true, "step": 6 },
+  { "id": "e-api1-q", "from": "api1", "to": "q", "label": "click", "async": true, "step": 7 },
+  { "id": "e-api2-q", "from": "api2", "to": "q", "async": true, "step": 7 },
+  { "id": "e-q-agg", "from": "q", "to": "agg", "async": true, "step": 7 },
+  { "id": "e-agg-stats", "from": "agg", "to": "stats", "label": "counts", "step": 7 }
+ ]
+}
